@@ -3,6 +3,8 @@
 
 Current checkpoint (2026-12-10, new chat 1/10): runtime 85e36c1966312e2631a7d18d903cc68dbc869791; verified documentation HEAD 6673e4e99dba1fa9e90a39ce592b02dc8bd5895f; full CI 48557651877 SUCCESS (all local-package steps). This checkpoint supersedes older status lines below. Next: two individual evidence replacements 002:hale_coat and 003:note, independent review, then review HTTPS only with author approval. Main 3202991b and HTTPS a56eee2f remain unchanged.
 
+Current checkpoint (2026-12-10): final two evidence artworks independently accepted and integrated at runtime 8b06b7545f1f9dc314b3ad744c9b67914fdb62ac. All 58/58 approved; no remaining required art replacements. Local 29/29 Case003 Node, both exports and integrity, 58/58 RGB decode PASS. Latest full CI for prior runtime 48557651877 SUCCESS; new integration CI must be checked before review deployment. Main and HTTPS unchanged. Next: final CI, author approval for review HTTPS, phone acceptance, then decision on stable release.
+
 ## 1. Сейчас / обязательный старт
 - Рабочая ветка: feat/case003-campaign-integration-v1. Последний проверенный runtime — `08e26688b00fa0d50e8adce5bf59d413fa3e0054`. Последующие документационные коммиты допустимы; точный HEAD получать из GitHub и локального Git. Не переключаться обратно на устаревшие ветки арта или прототипа.
 - Защищённый main / V107 STABLE: 3202991bac2bfb86cc3cec151f7b8026c5a19172. Не менять main, стабильные домены и публикации, production основной игры без явного согласия автора. Не делать merge, force-push, reset --hard, clean -fd или удаление пользовательских файлов ради удобства.

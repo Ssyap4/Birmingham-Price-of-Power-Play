@@ -3,6 +3,8 @@
 
 Current checkpoint (2026-12-10, new chat 1/10): runtime 85e36c1966312e2631a7d18d903cc68dbc869791; verified documentation HEAD 6673e4e99dba1fa9e90a39ce592b02dc8bd5895f. Full CI https://github.com/Ssyap4/Birmingham-Price-of-Power-Play/actions/runs/48557651877 SUCCESS, all local-package steps. This checkpoint supersedes older status lines below. Alina-PC online, local and remote refs matched, clean checkout. Two evidence replacements remain; see revision 11 of detective-evidence-parity-v1.md. Main and review HTTPS unchanged.
 
+Current checkpoint (2026-12-10): final two evidence artworks independently accepted and integrated at runtime 8b06b7545f1f9dc314b3ad744c9b67914fdb62ac. All 58/58 approved, no pending art. Local 29/29 Case003 Node, both exports and integrity, 58/58 RGB decode PASS. New full CI pending; previous full CI 48557651877 SUCCESS. Main 3202991b and HTTPS a56eee2f unchanged. Next: confirm CI, obtain approval for review HTTPS deployment, author phone acceptance, then stable decision.
+
 ## A. Старт и приёмочная версия
 - Репозиторий Ssyap4/Birmingham-Price-of-Power-Play.
 - Текущая ветка `feat/case003-campaign-integration-v1`. Проверенный runtime `08e26688b00fa0d50e8adce5bf59d413fa3e0054`, игровой коммит `a95c57d3648e86954427d546801ee74b4c9c4908`. Точный HEAD с документацией проверять через `git rev-parse HEAD` и GitHub.
