@@ -317,18 +317,14 @@
     "kind": "document",
     "brief": "Записанное описание шинели Хейла, нейтральный карандашный эскиз ткани и шинели; оригинал у полиции.",
     "path": "assets/detective-evidence/002/hale_coat.webp",
-    "sha256": "e283278e4ba7fc7f065c4f64d379609c65e482dc7de48953e4f0cabe181e3e99",
+    "sha256": "cfad91a68d56cd130cd448bdc2152f9453242e37e823ee9fd5cd44f495a9f7b3",
     "width": 660,
     "height": 450,
-    "origin": "reviewed-scene-detail",
-    "source": "assets/case002/scenes/case002-a06-scene--mobile.webp",
-    "sourceSha256": "39ccfd3ef6652bb3c101033ba9d599f82fb681dd3a744c6e71954bad6ecbd686",
-    "crop": [
-      0,
-      130,
-      720,
-      900
-    ]
+    "origin": "individual-reviewed",
+    "sourceSha256": "60c425498b258f8b5cd356c97ef5ce06652f2d40f0c660d2a630aef18ec6e2bf",
+    "generator": "openai-imagegen",
+    "generatorOutput": "exec-3fb864a9-4bdb-4cbb-bf25-afb8e79f9227.png",
+    "gitBlobSha1": "29586cc8b3adde6a9f2c4ad94b59ccaaf4b74b73"
   },
   "002:brackett_wire": {
     "title": "Заверенная телеграмма Брэкетта",
@@ -659,18 +655,14 @@
     "brief": "Контрольная копия Коула: список и пометы о невыдаче, не личное письмо или портрет.",
     "fact": "Коул сверял наличие вещей; у заявленных возвратов пометы о невыдаче.",
     "path": "assets/detective-evidence/003/note.webp",
-    "sha256": "49f9514f45e2e8324f4ba8c63524d594d8fb9786cf15f704e1e71078d028f3c4",
+    "sha256": "f0de7619ec07eca4f0bc9bfc63039f6e0ff878137609677764ee40d588633bde",
     "width": 660,
     "height": 450,
-    "origin": "reviewed-scene-detail",
-    "source": "assets/case003/scenes/case003-c01.webp",
-    "sourceSha256": "2abd649fe23fbc804182c5347899a532619261445417d3c1161aed6344d6cfa3",
-    "crop": [
-      0,
-      290,
-      720,
-      781
-    ]
+    "origin": "individual-reviewed",
+    "sourceSha256": "7a0bed7efa7fc2b18c211fd9944dc9b3b06d6aa2371e78771d817a20f1ecf8a4",
+    "generator": "openai-imagegen",
+    "generatorOutput": "exec-9c88b4de-9396-4035-a29c-99dbd70095ea.png",
+    "gitBlobSha1": "e8104078600366d484c84dcbfdbbe02dc14006e0"
   },
   "003:ida": {
     "title": "Отдельная ведомость Иды",

@@ -57,9 +57,9 @@ if __name__ == "__main__":
     OUT.mkdir(parents=True, exist_ok=True)
     for case in ("002", "003"):
         new = [row for row in rows if row["caseId"] == case and row.get("generator") == "openai-imagegen"]
-        assert len(new) == {"002": 18, "003": 13}[case]
+        assert len(new) == {"002": 19, "003": 14}[case]
         contact(new, f"contact-new-{case}.jpg")
     prior = [row for row in rows if row.get("origin") == "reviewed-scene-detail"]
-    assert len(prior) == 15
+    assert len(prior) == 13
     contact(prior, "contact-prior-scene-details.jpg")
     print("PASS 58/58 WebPs decoded as RGB 660x450; unique decoded images and exact bytes in both exports")
