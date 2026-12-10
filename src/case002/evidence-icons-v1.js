@@ -114,9 +114,11 @@ function kind(id){
    throw Error("Unsupported Case 002 evidence art ID: "+String(id));
  return kinds[id];
 }
-function create(id,doc=typeof document!=="undefined"?document:null){
+function create(id,doc=typeof document!=="undefined"?document:null){return createKind(kind(id),doc);}
+function createKind(typ,doc=typeof document!=="undefined"?document:null){
  if(!doc||!doc.createElementNS)throw Error("SVG icons require a document");
- const ns="http://www.w3.org/2000/svg",typ=kind(id),svg=doc.createElementNS(ns,"svg");
+ if(!Object.hasOwn(commands,typ))throw Error("Unknown illustration family: "+typ);
+ const ns="http://www.w3.org/2000/svg",svg=doc.createElementNS(ns,"svg");
  const assign=(el,attrs)=>{for(const [key,value] of Object.entries(attrs)){
    const name=key==="strokeWidth"?"stroke-width":key;
    el.setAttribute(name,String(value));
@@ -131,5 +133,5 @@ function create(id,doc=typeof document!=="undefined"?document:null){
  for(const [tag,attrs] of commands[typ])svg.append(assign(doc.createElementNS(ns,tag),attrs));
  return svg;
 }
-return {kinds,commands,kind,create};
+return {kinds,commands,kind,create,createKind};
 });

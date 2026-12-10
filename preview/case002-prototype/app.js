@@ -51,6 +51,7 @@ const evidenceLabels={
  mabel_confession:"Признание Мэйбл Кросс",clerk_witness:"Показания ночного клерка"
 };
 const evidenceName=id=>evidenceLabels[id]||id.replaceAll("_"," ");
+const evidenceMedia=id=>window.BirminghamDetectiveEvidence.create("002",id,{base:"../../",fallback:row=>window.BirminghamCase002EvidenceArt.createKind(row.kind)});
 const evidenceHints={
  dispatch_manifest:"Сравните строку отправления с показаниями того, кто её заполнял.",
  mabel_confession:"Сопоставьте признание с документом отправления.",
@@ -1894,7 +1895,7 @@ function renderTools(){
      btn.type="button";btn.dataset.evidenceId=id;
      btn.setAttribute("aria-pressed",String(pairFirst===id||pairSecond===id));
      btn.setAttribute("aria-label",evidenceName(id)+(pairFirst===id?", выбрана первая улика":pairSecond===id?", выбрана вторая улика":""));
-     const icon=window.BirminghamCase002EvidenceArt.create(id);
+     const icon=evidenceMedia(id);
      icon.setAttribute("aria-hidden","true");
      const copy=make("span",undefined,"pair-item-copy");
      copy.append(make("strong",evidenceName(id)));
@@ -2125,12 +2126,14 @@ function renderTools(){
       li.dataset.evidenceId=item.id;
       li.dataset.holder=item.holder;
       if(item.id===evidenceFocus)li.classList.add("is-focused");
-      const icon=window.BirminghamCase002EvidenceArt.create(item.id);
+      const icon=evidenceMedia(item.id);
       icon.classList.add("evidence-symbol");
       icon.setAttribute("aria-hidden","true");
       const description=make("div",undefined,"evidence-description");
       description.append(make("strong",evidenceName(item.id)));
       description.append(make("span",place,"evidence-custody"));
+      if(icon.dataset.artStatus!=="approved")description.append(make("small","Условное изображение","evidence-origin"));
+      else if(window.BirminghamDetectiveEvidence.get("002",item.id).origin==="reviewed-scene-detail")description.append(make("small","Деталь сцены получения","evidence-origin"));
       const source=data.graph.nodes.find(node=>node.id===item.source);
       if(source)description.append(make("small","Получено: "+source.title,"evidence-origin"));
       else if(item.source==="legacy-save")description.append(

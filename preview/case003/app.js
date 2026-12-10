@@ -434,6 +434,10 @@
     return true;
   }
 
+  function evidenceMedia(id) {
+    return window.BirminghamDetectiveEvidence.create("003", id, {base:"../../",
+      fallback:row=>window.BirminghamCase002EvidenceArt.createKind(row.kind)});
+  }
   function evidenceCards(state, target) {
     if (!state.evidence.length) {
       target.append(element("p", "Пока нет найденных улик.", "empty"));
@@ -445,19 +449,15 @@
       const card = element("li", undefined, "evidence-card");
       card.dataset.clue = id;
       card.tabIndex = -1;
-      const picture = art.evidenceArt(state, id);
-      if (picture) {
-        const thumb = frame(picture, "evidence-symbol case003-evidence-image",
-          picture === "cole" ? "Архивный портрет Натана Коула" : "");
-        thumb.loading = "lazy";
-        thumb.addEventListener("error", () => { thumb.hidden = true; });
-        card.append(thumb);
-      }
+      const thumb = evidenceMedia(id);
+      thumb.classList.add("evidence-symbol");
+      card.append(thumb);
       const words = element("div", undefined, "evidence-description");
       words.append(element("strong", evidenceTitles[id]), element("span", clueFacts[id], "evidence-custody"));
       const source = state.visited.find(node => nodes[node]?.grants.includes(id));
       if (source) words.append(element("small", "Получено: " + nodes[source].title, "evidence-origin"));
-      if (picture === "cole") words.append(element("small", "Архивный портрет", "evidence-origin"));
+      if (thumb.dataset.artStatus !== "approved") words.append(element("small", "Условное изображение", "evidence-origin"));
+      else if (window.BirminghamDetectiveEvidence.get("003", id).origin === "reviewed-scene-detail") words.append(element("small", "Деталь сцены получения", "evidence-origin"));
       card.append(words);
       const open = button("НА ДОСКУ", "evidence-to-board", () => {
         const relevant = contract.claims.filter(c => !state.claims.includes(c.id) &&
@@ -559,13 +559,9 @@
         check.disabled = !selected.size;
       });
       pick.dataset.evidence = clue;
-      const picture = art.evidenceArt(state, clue);
-      if (picture) {
-        const thumb = frame(picture, "evidence-symbol case003-evidence-image");
-        thumb.loading = "lazy";
-        thumb.addEventListener("error", () => { thumb.hidden = true; });
-        pick.append(thumb);
-      }
+      const thumb = evidenceMedia(clue);
+      thumb.classList.add("evidence-symbol");
+      pick.append(thumb);
       pick.append(copy);
       pick.setAttribute("aria-pressed", String(selected.has(clue)));
       choices.append(pick);

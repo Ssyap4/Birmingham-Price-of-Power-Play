@@ -22,7 +22,11 @@ function store(title){
  document.dispatchEvent(new CustomEvent('birmingham:case-findings-changed',{detail:{heroId:hero,started:state.started}}));
  return true;
 }
-function photo(id){const img=document.createElement('img');img.src='assets/evidence-cinematic/'+id+'.webp';img.alt='';img.draggable=false;img.onerror=()=>{img.onerror=null;img.src='assets/case-v17/icon-'+id+'.svg'};return img}
+function photo(id){
+ return window.BirminghamDetectiveEvidence.create('001',id,{fallback:()=>{
+  const img=document.createElement('img');img.src='assets/case-v17/icon-'+id+'.svg';img.alt='';return img;
+ }});
+}
 const shade=document.createElement('div');shade.className='v33-shade';shade.hidden=true;shade.innerHTML='<section class="v33-window" role="dialog" aria-modal="true" aria-label="Инвентарь расследования"><header class="v33-head"><div><small>ДЕЛО №001 · БЛИЖНИЙ КРУГ</small><h2>ИНВЕНТАРЬ УЛИК</h2><p>Перетащи улику на подсвеченный предмет. На телефоне — выбери две карточки по очереди.</p></div><button class="v33-close" type="button" aria-label="Закрыть инвентарь">✕</button></header><div class="v33-stats"></div><p class="v33-selection-note" role="status" aria-live="polite"></p><div class="v33-board"></div><div class="v33-solved"><h3>Разгаданные · собранные в выводы</h3><p>Они остаются доступными для повторного сопоставления.</p><div class="v33-solved-board"></div></div><div class="v33-findings"><h3>Установленные связи</h3><div class="v33-findings-list"></div></div></section>';
 root.append(shade);
 const board=shade.querySelector('.v33-board'), solvedBoard=shade.querySelector('.v33-solved-board'), stats=shade.querySelector('.v33-stats'), findings=shade.querySelector('.v33-findings-list');

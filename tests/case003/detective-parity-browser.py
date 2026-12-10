@@ -61,6 +61,7 @@ def run(browser,engine,origin,width):
     assert p.locator(".v33-shade").evaluate("e=>getComputedStyle(e).position")=="relative"
     assert p.locator(".v33-window").evaluate("e=>getComputedStyle(e).overflowY")=="visible"
     assert p.locator(".v33-tile .v33-clue-fact").first.is_visible()
+    assert p.locator(".v33-tile [data-art-status=approved]").count()==2
     snap(p,f"{engine}-{width}-001-evidence")
     tap(p,".v33-tile")
     assert p.locator(".v33-shade").get_attribute("data-mode")=="deduction"
@@ -83,6 +84,8 @@ def run(browser,engine,origin,width):
     scene_at_top(p,"#storyPanel")
     raw=saved(p,"birmingham_case002_draft_v3_jack")
     tap(p,"#quickNav [data-go=evidence]")
+    assert p.locator(".evidence-card .detective-evidence-media").count()==1
+    assert p.locator(".evidence-card .detective-evidence-media").get_attribute("data-art-id")=="old_excursion_ticket"
     snap(p,f"{engine}-{width}-002-evidence")
     tap(p,".evidence-to-board")
     assert p.locator(".pair-item[aria-pressed=true]").count()==1
@@ -122,7 +125,11 @@ def run(browser,engine,origin,width):
     tap(p,"[data-clue=glass] .evidence-to-board")
     assert p.locator("[data-evidence=glass]").get_attribute("aria-pressed")=="true"
     assert p.locator(".case003-connection-slots .pair-connection-slot").count()==2
-    assert p.locator("[data-evidence=glass] img").count()==1
+    media=p.locator("[data-evidence=glass] .detective-evidence-media")
+    assert media.count()==1
+    assert media.get_attribute("data-art-id")=="glass"
+    assert media.get_attribute("data-art-status") in ("approved","schematic")
+    assert p.locator("[data-evidence=glass] img[src*='/scenes/']").count()==0
     assert p.locator(".case003-pair-builder .pair-items").evaluate(
         "e=>getComputedStyle(e).gridTemplateColumns.split(' ').length") == 1
     assert p.locator(".case003-pair-builder .pair-item").evaluate_all(

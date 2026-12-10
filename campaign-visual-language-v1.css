@@ -1131,3 +1131,20 @@ body.v34-dossier-open #caseHealthToasts{display:none!important}
  #caseGame .v33-shade[data-inline="true"] .v33-stats{margin:8px 0 12px!important}
  #caseGame .v33-shade[data-inline="true"] .v33-clue-source{grid-column:2}
 }
+
+/* Shared evidence media: approved item images and explicit schematic fallbacks. */
+#game .evidence-card .detective-evidence-media,
+#game .pair-item .detective-evidence-media,
+#caseGame .v33-tile .detective-evidence-media{
+ box-sizing:border-box;flex:0 0 70px;width:70px!important;height:52px!important;
+ object-fit:contain!important;border:1px solid #896540!important;border-radius:4px;
+ background:#21180f;padding:2px!important;align-self:start;
+}
+#game .detective-evidence-media[data-art-status="schematic"]{object-fit:contain!important}
+#caseGame .v33-tile .detective-evidence-media{grid-row:1 / span 5}
+@media(orientation:portrait) and (max-width:700px){
+ #caseGame .v33-shade .v33-tile{grid-template-columns:70px minmax(0,1fr)!important}
+ #game .pair-item .detective-evidence-media,#game .evidence-card .detective-evidence-media{
+  flex:0 0 70px;width:70px!important;height:52px!important;
+ }
+}

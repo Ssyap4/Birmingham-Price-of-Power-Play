@@ -54,7 +54,7 @@ function recurseAssets(relative){
   const item=relative+"/"+entry.name;
   if(entry.isSymbolicLink())throw Error("Symlink in published assets: "+item);
   if(entry.isDirectory()){
-   if(["assets/case002","assets/case003","assets/criminal"].includes(item))continue; // only approved manifest assets may enter this subtree
+   if(["assets/case002","assets/case003","assets/criminal","assets/detective-evidence"].includes(item))continue; // only approved manifest assets may enter this subtree
    recurseAssets(item);continue;
   }
   if(entry.name===".gitkeep")continue; // source marker, never a web resource
@@ -100,6 +100,8 @@ for(const name of fs.readdirSync(ROOT)){
 // All historic Case 001 visual families remain available, including
 // dynamically constructed scene/image/audio paths. Never ship drafts.
 recurseAssets("assets");
+const evidence=require("./verify-detective-evidence-v1.js").verify(ROOT);
+for(const row of evidence)if(row.caseId!=="001")copy(row.path,row.sha256);
 copy("src/audio/playlist-v27.js");
 copy("docs/criminal-operations/MUSIC-CREDITS-v30.txt",null,"MUSIC-CREDITS.txt");
 const soundtrack=require("../docs/criminal-operations/soundtrack-proof-v30.json");

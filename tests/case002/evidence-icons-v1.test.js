@@ -46,7 +46,7 @@ const root=path.resolve(__dirname,"../..");
 const html=fs.readFileSync(path.join(root,"preview/case002-prototype/index.html"),"utf8");
 const app=fs.readFileSync(path.join(root,"preview/case002-prototype/app.js"),"utf8");
 assert(html.includes('src="../../src/case002/evidence-icons-v1.js"'));
-assert(app.includes("BirminghamCase002EvidenceArt.create(item.id)"));
+assert(app.includes("evidenceMedia(item.id)")&&app.includes("BirminghamDetectiveEvidence.create"));
 assert(app.includes("data")||app.includes("dataset.holder"),"Custody is missing");
 for(const id of contract.supportedEvidence){
  assert(!id.includes(".webp"),"Icon ID is accidentally an external image path");
