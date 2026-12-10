@@ -30,6 +30,21 @@ const allTiles=()=>shade.querySelectorAll('.v33-tile');
 let selected=null,drag=null,suppressClick=false,opener=null;
 const match=(a,b)=>pairs.find(p=>(p.a===a&&p.b===b)||(p.a===b&&p.b===a));
 const selectionNote=shade.querySelector('.v33-selection-note');
+const tabs=document.createElement('div');
+tabs.className='v33-dossier-tabs';
+tabs.setAttribute('role','group');
+tabs.setAttribute('aria-label','Разделы досье');
+for(const [mode,label] of [['inventory','УЛИКИ'],['deduction','ДОСКА']]){
+ const tab=document.createElement('button');tab.type='button';tab.dataset.dossierMode=mode;tab.textContent=label;
+ tab.addEventListener('click',()=>{setMode(mode);clear()});tabs.append(tab);
+}
+shade.querySelector('.v33-head').after(tabs);
+function setMode(mode){
+ shade.dataset.mode=mode;
+ shade.querySelector('.v33-head h2').textContent=mode==='deduction'?'ДОСКА СВЯЗЕЙ':'УЛИКИ ДЕЛА';
+ shade.querySelector('.v33-head p').textContent=mode==='deduction'?'Выберите первую улику, затем вторую. Повторное нажатие снимает выбор.':'Рассмотрите найденные материалы. Нажмите на карточку, чтобы сопоставить её на доске.';
+ for(const tab of tabs.children)tab.setAttribute('aria-pressed',String(tab.dataset.dossierMode===mode));
+}
 function tileState(t,status){
  const mark=t.querySelector('.v33-tile-state');
  const label=status==='selected'?'Выбрана':status==='compatible'?'Можно сопоставить':'';
@@ -48,16 +63,16 @@ function refreshFindings(){const done=new Set(saved().deductions||[]);findings.r
 function explain(p,already,committed){const layer=document.createElement('div');layer.className='v33-result-layer';layer.innerHTML='<section class="v33-result" role="alertdialog" aria-modal="true" aria-labelledby="v33ResultTitle"><div class="v33-seal">✦</div><small>ДЕДУКТИВНОЕ ЗАКЛЮЧЕНИЕ</small><h3 id="v33ResultTitle"></h3><div class="v33-result-photos"></div><p></p><div class="v33-result-status"></div><button type="button">ПРОДОЛЖИТЬ РАССЛЕДОВАНИЕ</button></section>';
 layer.querySelector('h3').textContent=p.title;layer.querySelector('p').textContent=p.text;const status=layer.querySelector('.v33-result-status');status.dataset.saved=String(committed);status.textContent=!committed?'Не удалось сохранить вывод. Попробуйте сопоставить улики ещё раз.':already?'Связь уже внесена в досье':'Новая связь установлена и сохранена в досье';const photos=layer.querySelector('.v33-result-photos');photos.append(photo(p.a),photo(p.b));const closeResult=()=>close();const resultButton=layer.querySelector('button');if(!committed)resultButton.textContent='ВЕРНУТЬСЯ К УЛИКАМ';resultButton.onclick=committed?closeResult:dismissResult;layer.addEventListener('click',e=>{if(e.target===layer)closeResult()});shade.append(layer);layer.querySelector('button').focus()}
 function combine(a,b){if(a===b){clear();return}const p=match(a,b);if(!p){clear();return}const already=(saved().deductions||[]).includes(p.title);const committed=already||store(p.title);explain(p,already,committed)}
-function choose(id){if(selected===id){clear();return}if(selected){if(match(selected,id)){combine(selected,id);return}selected=id;illuminate(id);return}selected=id;illuminate(id)}
-function render(){const ids=found();board.replaceChildren();solvedBoard.replaceChildren();clear();const done=new Set(saved().deductions||[]);const solvedIds=new Set(pairs.filter(p=>done.has(p.title)).flatMap(p=>[p.a,p.b]));stats.textContent='Найдено предметов: '+ids.length+' / 11    ·    Установлено связей: '+pairs.filter(p=>done.has(p.title)).length+' / '+pairs.length;
-for(const id of ids){const tile=document.createElement('button');tile.type='button';tile.className='v33-tile';tile.dataset.id=id;tile.setAttribute('aria-label','Улика: '+names[id]);tile.setAttribute('aria-pressed','false');tile.append(photo(id));const label=document.createElement('span');label.textContent=names[id];tile.append(label);const mark=document.createElement('small');mark.className='v33-tile-state';tile.append(mark);tile.dataset.linked=String(solvedIds.has(id));tileState(tile,'idle');tile.addEventListener('click',()=>{if(suppressClick){suppressClick=false;return}choose(id)});
+function choose(id){if(shade.dataset.mode==='inventory')setMode('deduction');if(selected===id){clear();return}if(selected){if(match(selected,id)){combine(selected,id);return}selected=id;illuminate(id);return}selected=id;illuminate(id)}
+function render(){const ids=found();board.replaceChildren();solvedBoard.replaceChildren();clear();const done=new Set(saved().deductions||[]);const solvedIds=new Set(pairs.filter(p=>done.has(p.title)).flatMap(p=>[p.a,p.b]));stats.textContent='Найдено улик: '+ids.length+' / 11    ·    Установлено связей: '+pairs.filter(p=>done.has(p.title)).length+' / '+pairs.length;
+for(const id of ids){const tile=document.createElement('button');tile.type='button';tile.className='v33-tile';tile.dataset.id=id;tile.setAttribute('aria-label','Улика: '+names[id]);tile.setAttribute('aria-pressed','false');tile.append(photo(id));const label=document.createElement('span');label.textContent=names[id];tile.append(label);const facts=document.createElement('small');facts.className='v33-clue-fact';facts.textContent=window.BirminghamCase001EvidenceInfo?.(id)?.fact||'';tile.append(facts);const action=document.createElement('small');action.className='v33-clue-action';action.textContent='НА ДОСКУ';tile.append(action);const mark=document.createElement('small');mark.className='v33-tile-state';tile.append(mark);tile.dataset.linked=String(solvedIds.has(id));tileState(tile,'idle');tile.addEventListener('click',()=>{if(suppressClick){suppressClick=false;return}choose(id)});
  tile.addEventListener('pointerdown',e=>{if(e.button!==0||e.pointerType==='touch')return;drag={id,x:e.clientX,y:e.clientY,moved:false,pointer:e.pointerId};tile.setPointerCapture?.(e.pointerId)});
  tile.addEventListener('pointermove',e=>{if(!drag||drag.id!==id||drag.pointer!==e.pointerId)return;if(Math.hypot(e.clientX-drag.x,e.clientY-drag.y)>9){drag.moved=true;illuminate(id);tile.classList.add('v33-dragging');const over=document.elementFromPoint(e.clientX,e.clientY)?.closest('.v33-tile');allTiles().forEach(t=>t.classList.toggle('v33-target',t===over&&t.dataset.id!==id&&!!match(id,t.dataset.id)))}});
  tile.addEventListener('pointerup',e=>{if(!drag||drag.id!==id)return;const wasMoved=drag.moved;drag=null;tile.classList.remove('v33-dragging');if(wasMoved){suppressClick=true;const over=document.elementFromPoint(e.clientX,e.clientY)?.closest('.v33-tile');if(over&&over!==tile&&match(id,over.dataset.id))combine(id,over.dataset.id);else clear();setTimeout(()=>suppressClick=false,0)}});
  tile.addEventListener('pointercancel',()=>{drag=null;clear()});(solvedIds.has(id)?solvedBoard:board).append(tile)}
 shade.querySelector('.v33-solved').hidden=!solvedBoard.children.length;
 if(!ids.length){const p=document.createElement('p');p.className='v33-empty';p.textContent='Пока улик нет. Начни расследование — найденные предметы появятся здесь.';board.append(p)}else if(!board.children.length){const p=document.createElement('p');p.className='v33-empty';p.textContent='Все найденные улики уже участвуют в заключениях. Новые находки появятся здесь.';board.append(p)}refreshFindings()}
-function open(mode='inventory',trigger=document.activeElement){opener=trigger;render();shade.dataset.mode=mode;shade.querySelector('.v33-head h2').textContent=mode==='deduction'?'ДЕДУКЦИЯ · СВЯЗИ УЛИК':'ИНВЕНТАРЬ УЛИК';shade.querySelector('.v33-head p').textContent=mode==='deduction'?'Выбери улику. Совместимые находки получат отметку «Можно сопоставить». Повторное нажатие снимает выбор.':'Выбери улику, затем карточку с отметкой «Можно сопоставить». Повторное нажатие отменяет выбор.';shade.hidden=false;document.body.classList.add('v34-board-open');shade.querySelector('.v33-window').scrollTop=0;shade.querySelector('.v33-close').focus({preventScroll:true})}
+function open(mode='inventory',trigger=document.activeElement,clueId=null){opener=trigger;setMode(mode);render();shade.hidden=false;document.body.classList.add('v34-board-open');shade.querySelector('.v33-window').scrollTop=0;const clue=clueId&&[...allTiles()].find(tile=>tile.dataset.id===clueId);if(clue){clue.focus({preventScroll:true});clue.scrollIntoView({block:'nearest',behavior:'instant'})}else shade.querySelector('.v33-close').focus({preventScroll:true})}
 function close(){
  shade.querySelector('.v33-result-layer')?.remove();
  shade.hidden=true;document.body.classList.remove('v34-board-open');
@@ -100,7 +115,8 @@ new MutationObserver(()=>{
 // Capture existing menu actions before legacy dialogs open. Preserve all other tools.
 root.addEventListener('click',e=>{const button=e.target.closest('button[data-tool="evidence"],button[data-tool="deduction"]');if(!button)return;e.preventDefault();e.stopImmediatePropagation();const mode=button.dataset.tool==='deduction'?'deduction':'inventory';const trigger=button.classList.contains('case001-board-bridge')?document.querySelector('#case001QuickNav [data-go="'+(mode==='deduction'?'deduction':'evidence')+'"]'):button;open(mode,trigger)},true);
 // Sidebar opens the same complete inventory, instead of only a single evidence detail.
-root.addEventListener('click',e=>{const tile=e.target.closest('#caseInventory .case-item');if(!tile)return;e.preventDefault();e.stopImmediatePropagation();open('inventory',tile)},true);
+root.addEventListener('click',e=>{const tile=e.target.closest('#caseInventory .case-item');if(!tile)return;e.preventDefault();e.stopImmediatePropagation();open('inventory',tile,tile.dataset.evidenceId)},true);
+root.addEventListener('keydown',e=>{const tile=e.target.closest('#caseInventory .case-item');if(!tile||!['Enter',' '].includes(e.key))return;e.preventDefault();e.stopImmediatePropagation();open('inventory',tile,tile.dataset.evidenceId)},true);
 // Persistent, discoverable button beneath the right-hand evidence collection.
 const evidence=document.getElementById('caseInventory');
 if(evidence){const bar=document.createElement('div');bar.className='v34-sidebar-actions';bar.innerHTML='<button type="button" class="v34-open-inventory">▤ &nbsp; ОТКРЫТЬ ИНВЕНТАРЬ</button>';evidence.insertAdjacentElement('afterend',bar);bar.querySelector('.v34-open-inventory').addEventListener('click',()=>open('inventory'));}

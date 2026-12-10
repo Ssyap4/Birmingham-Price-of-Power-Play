@@ -53,6 +53,8 @@
   let tool = "evidence";
   let readerY = null;
   let claimOpen = null;
+  let dossierBack = null;
+  const pendingFinds = new Set();
   const claimSelections = new Map();
   let freshReward = false;
   let chapterChanged = true;
@@ -143,12 +145,13 @@
     top($("launchTitle"));
   }
 
-  function load(slot) {
+  function load(slot, newlyStarted = false) {
     active = slot;
     freshReward = false;
     chapterChanged = true;
     show("game");
-    renderScene();
+    pendingFinds.clear();
+    renderScene(newlyStarted ? slot.slot.state.evidence : []);
   }
 
   function updateNavigation() {
@@ -173,6 +176,7 @@
       readerY = window.scrollY;
     }
     section = target;
+    if (!["evidence", "deductions"].includes(target)) dossierBack = null;
     $("notice").hidden = true;
     if (target === "scene") {
       const point = readerY;
@@ -191,9 +195,15 @@
       return;
     }
     tool = target;
+    if (target === "evidence") {
+      pendingFinds.clear();
+      $("sceneFinds").hidden = true;
+      $("sceneFindLinks").replaceChildren();
+    }
     renderTools();
     updateNavigation();
-    const card = clue && $("toolContent").querySelector('[data-clue="' + clue + '"]');
+    const card = clue && Array.from($("toolContent").querySelectorAll("[data-clue],[data-claim-card]"))
+      .find(node => node.dataset.clue === clue || node.dataset.claimCard === clue);
     focusAt(card || $("caseTools"));
   }
 
@@ -261,7 +271,8 @@
   }
 
   function renderFinds(state, gained) {
-    const ids = nodes[state.node].grants.filter(id => state.evidence.includes(id));
+    for (const id of gained) pendingFinds.add(id);
+    const ids = [...pendingFinds].filter(id => state.evidence.includes(id));
     $("sceneFinds").hidden = !ids.length;
     $("sceneFindLinks").replaceChildren(...ids.map(id =>
       button(evidenceTitles[id], "scene-finds-link", () => go("evidence", id))));
@@ -368,6 +379,7 @@
     tool = "evidence";
     readerY = null;
     claimOpen = null;
+    dossierBack = null;
     claimSelections.clear();
     $("chapterLabel").textContent = chapter;
     $("sceneId").textContent = chapterNames.get(node.chapter);
@@ -442,8 +454,23 @@
       }
       const words = element("div", undefined, "evidence-description");
       words.append(element("strong", evidenceTitles[id]), element("span", clueFacts[id], "evidence-custody"));
-      if (picture === "cole") words.append(element("span", "Архив", "evidence-origin"));
+      const source = state.visited.find(node => nodes[node]?.grants.includes(id));
+      if (source) words.append(element("small", "Получено: " + nodes[source].title, "evidence-origin"));
+      if (picture === "cole") words.append(element("small", "Архивный портрет", "evidence-origin"));
       card.append(words);
+      const open = button("НА ДОСКУ", "evidence-to-board", () => {
+        const relevant = contract.claims.filter(c => !state.claims.includes(c.id) &&
+          c.alternatives.some(group => group.includes(id)));
+        const first = relevant.length === 1 ? relevant[0] : null;
+        dossierBack = {section: "evidence", id};
+        if (!state.ending) {
+          for (const claim of relevant) claimSelections.set(claim.id, new Set([id]));
+          claimOpen = first?.id || null;
+        }
+        go("deductions", first?.id);
+      });
+      open.setAttribute("aria-label", "Сопоставить улику: " + evidenceTitles[id]);
+      card.append(open);
       list.append(card);
     }
     target.append(list);
@@ -451,13 +478,29 @@
 
   function deductionCards(state, target) {
     const list = element("div", undefined, "deduction-gallery");
-    for (const {id} of contract.claims) {
+    for (const {id, alternatives} of contract.claims) {
       const proven = state.claims.includes(id);
+      if (!proven && !alternatives.some(group => group.some(clue => state.evidence.includes(clue)))) continue;
       const card = element("section", undefined, "deduction-card");
       card.classList.toggle("is-proven", proven);
+      card.dataset.claimCard = id;
+      card.tabIndex = -1;
       card.append(element("span", proven ? "ПОДТВЕРЖДЕНО" : "ОТКРЫТЫЙ ВОПРОС", "deduction-status"),
         element("h4", claims[id][0]));
-      if (proven) card.append(element("p", confirmed(id, state), "deduction-explanation"));
+      if (proven) {
+        card.append(element("p", confirmed(id, state), "deduction-explanation"));
+        const proof = state.history.find(action => action.type === "prove" && action.id === id);
+        if (proof) {
+          const sources = element("div", undefined, "deduction-sources");
+          for (const clue of proof.evidence.filter(clue => state.evidence.includes(clue))) {
+            sources.append(button(evidenceTitles[clue], "deduction-source", () => {
+              dossierBack = {section: "deductions", id};
+              go("evidence", clue);
+            }));
+          }
+          card.append(sources);
+        }
+      }
       if (!proven && !state.ending) {
         const expanded = claimOpen === id;
         const toggle = button(expanded ? "СКРЫТЬ УЛИКИ" : "СОПОСТАВИТЬ УЛИКИ", "deduction-source", () => {
@@ -472,7 +515,8 @@
       }
       list.append(card);
     }
-    target.append(list);
+    if (!list.childElementCount) target.append(element("p", "Пока нет зацепок для сопоставления. Продолжайте расследование.", "empty"));
+    else target.append(list);
   }
 
   function deductionForm(state, id) {
@@ -482,6 +526,17 @@
     box.append(hint);
     if (!claimSelections.has(id)) claimSelections.set(id, new Set());
     const selected = claimSelections.get(id);
+    const required = [...new Set(contract.claims.find(claim => claim.id === id).alternatives.map(group => group.length))];
+    const count = element("p", undefined, "pair-instruction");
+    const slots = element("div", undefined, "case003-connection-slots");
+    slots.setAttribute("aria-live", "polite");
+    function selectionSummary() {
+      count.textContent = "Выберите " + required.join(" или ") + " улики · выбрано: " + selected.size;
+      slots.replaceChildren(...Array.from({length: Math.max(...required)}, (_, i) =>
+        element("span", evidenceTitles[[...selected][i]] || "УЛИКА " + (i + 1), "pair-connection-slot" + (i < selected.size ? " is-filled" : ""))));
+    }
+    selectionSummary();
+    box.append(count, slots);
     const choices = element("div", undefined, "pair-items");
     for (const clue of state.evidence) {
       const copy = element("span", undefined, "pair-item-copy");
@@ -490,12 +545,26 @@
       copy.append(element("strong", evidenceTitles[clue]), marker);
       const pick = button(undefined, "pair-item", () => {
         if (selected.has(clue)) selected.delete(clue);
-        else selected.add(clue);
+        else if (selected.size < Math.max(...required)) selected.add(clue);
+        else {
+          feedback.hidden = false;
+          feedback.textContent = "Все места заполнены. Снимите одну из выбранных улик.";
+          return;
+        }
+        feedback.hidden = true;
+        selectionSummary();
         pick.setAttribute("aria-pressed", String(selected.has(clue)));
         marker.hidden = !selected.has(clue);
         check.disabled = !selected.size;
       });
       pick.dataset.evidence = clue;
+      const picture = art.evidenceArt(state, clue);
+      if (picture) {
+        const thumb = frame(picture, "evidence-symbol case003-evidence-image");
+        thumb.loading = "lazy";
+        thumb.addEventListener("error", () => { thumb.hidden = true; });
+        pick.append(thumb);
+      }
       pick.append(copy);
       pick.setAttribute("aria-pressed", String(selected.has(clue)));
       choices.append(pick);
@@ -526,6 +595,13 @@
     const target = $("toolContent");
     target.replaceChildren();
     $("toolsSectionLabel").textContent = labels[tool];
+    if (dossierBack && dossierBack.section !== tool && ["evidence", "deductions"].includes(tool)) {
+      target.append(button(dossierBack.section === "evidence" ? "← К УЛИКЕ" : "← К ВЫВОДУ", "reader-return", () => {
+        const back = dossierBack;
+        dossierBack = null;
+        go(back.section, back.id);
+      }));
+    }
     if (tool === "evidence") evidenceCards(state, target);
     if (tool === "deductions") deductionCards(state, target);
     if (tool === "witnesses") {
@@ -601,7 +677,7 @@
       renderHeroes();
       return;
     }
-    load(saved);
+    load(saved, true);
   });
 
   $("artRetry").addEventListener("click", () => showArtwork(nodes[active.slot.state.node]));

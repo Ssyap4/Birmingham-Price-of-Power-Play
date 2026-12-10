@@ -81,3 +81,16 @@
 #game #pulseSafe[hidden] { display: none !important; }
 #game .case003-finale-metrics { grid-template-columns: repeat(2, minmax(0,1fr)); }
 #game .case003-witness-status { color: #e4c294; line-height: 1.5; margin: 8px 0; }
+
+/* Evidence and deduction use the existing V107 card and connection vocabulary. */
+#game .case003-connection-slots {
+ display:grid;grid-template-columns:repeat(auto-fit,minmax(78px,1fr));gap:6px;margin:8px 0 12px;
+}
+#game .case003-connection-slots .pair-connection-slot {
+ padding:8px 4px;border:1px solid #795a3a;border-radius:5px;background:#211a13;
+}
+#game .case003-pair-builder .pair-item .case003-evidence-image {
+ object-fit:contain;
+}
+
+#game .case003-evidence-image[hidden],#game .pair-item-state[hidden]{display:none!important}

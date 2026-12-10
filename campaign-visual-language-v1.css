@@ -985,3 +985,74 @@
  .campaign-hub .campaign-return{display:block;width:100%;text-align:center}
  .campaign-hub #campaignFirstCaseAchievements>.campaign-section-return{width:calc(100% - 20px);margin:8px 10px 12px}
 }
+
+/* Detective evidence parity: common visual card grammar across the three
+   existing controllers. Evidence contents and art remain case-owned. */
+#caseGame .v33-dossier-tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}
+#caseGame .v33-dossier-tabs button{
+ min-height:48px;border:1px solid #9a764b;border-radius:5px;
+ background:#251b14;color:#e9cda3;font:750 .8rem system-ui,sans-serif;
+}
+#caseGame .v33-dossier-tabs button[aria-pressed="true"]{background:#c9a572;color:#2d2014}
+#caseGame .v33-clue-fact,#caseGame .v33-clue-action{display:none}
+#caseGame .v33-shade[data-mode="inventory"] .v33-clue-fact,
+#caseGame .v33-shade[data-mode="inventory"] .v33-clue-action{
+ display:block;color:#e4c9a5;font:400 .8rem/1.5 system-ui,sans-serif;
+}
+#caseGame .v33-shade[data-mode="inventory"] .v33-clue-action{font-weight:750;color:#efcf97}
+@media(orientation:portrait) and (max-width:700px){
+ #caseGame .v33-shade .v33-board,#caseGame .v33-shade .v33-solved-board{
+  grid-template-columns:minmax(0,1fr)!important;
+ }
+ #caseGame .v33-shade .v33-tile{
+  display:grid!important;grid-template-columns:60px minmax(0,1fr)!important;
+  min-height:88px!important;align-content:center!important;align-items:start!important;gap:5px 11px!important;
+  padding:11px!important;text-align:left!important;
+ }
+ #caseGame .v33-shade .v33-tile img{
+  grid-row:1 / span 4; width:60px!important;height:68px!important;
+  object-fit:contain!important;padding:3px!important;
+ }
+ #caseGame .v33-shade .v33-tile span{
+  grid-column:2;min-height:0!important;margin:0!important;padding:0!important;text-align:left!important;
+  font-size:.94rem!important;
+ }
+ #caseGame .v33-shade .v33-tile small{grid-column:2;text-align:left}
+ #caseGame .v33-shade[data-mode="inventory"] .v33-tile{
+  background:linear-gradient(145deg,#2c2118,#191510)!important;
+  border-color:#80623f!important;color:#edddc3!important;
+ }
+ #caseGame .v33-shade[data-mode="inventory"] .v33-tile span{color:#edddc3!important}
+ #game .evidence-card{gap:9px 11px;align-items:start;padding:11px}
+ #game .evidence-card .evidence-symbol{
+  box-sizing:border-box;flex:0 0 60px;width:60px;height:68px;
+  padding:3px;border:1px solid #896540;border-radius:5px;background:#201711;
+  object-fit:contain;
+ }
+ #game .evidence-description strong{font:700 .94rem/1.4 Georgia,serif}
+ #game .evidence-custody,#game .evidence-origin{line-height:1.5}
+ #game .evidence-to-board{flex:1 0 100%;margin:2px 0 0}
+ #game .pair-items,#game .case003-pair-builder .pair-items{
+  display:grid;grid-template-columns:minmax(0,1fr)!important;
+ }
+ #game .pair-item{box-sizing:border-box;width:100%;gap:11px;min-height:88px;padding:11px;transform:none}
+ #game .pair-item .pair-item-copy{flex:1 1 0;min-width:0;overflow-wrap:anywhere}
+ #caseGame .v33-shade[data-mode="deduction"] .v33-tile{
+  background:linear-gradient(145deg,#ead6b4,#bd9f78)!important;
+  color:#2d2015!important;border-color:#644629!important;
+ }
+ #caseGame .v33-shade[data-mode="deduction"] .v33-tile span{color:#2d2015!important}
+ #caseGame .v33-shade[data-mode="deduction"] .v33-tile[data-selection="selected"]{
+  background:linear-gradient(145deg,#f7e2b9,#d1b183)!important;border-color:#f3dba8!important;
+ }
+ #caseGame .v33-shade[data-mode="deduction"] .v33-tile[data-selection="compatible"]{
+  border-color:#497951!important;box-shadow:0 0 0 2px #497951!important;
+ }
+ #game .pair-item:nth-child(2n){transform:none;background:linear-gradient(145deg,#ead6b4,#bd9f78)}
+ #game .pair-item[aria-pressed="true"]{background:linear-gradient(145deg,#f7e2b9,#d1b183)}
+ #game .pair-item strong{font:700 .94rem/1.4 Georgia,serif}
+ #game .pair-board .pair-items .pair-item svg,#game .case003-pair-builder .pair-item .case003-evidence-image{
+  box-sizing:border-box;flex:0 0 60px;width:60px;height:68px;
+  border:1px solid #896540;border-radius:5px;background:#201711;padding:3px;object-fit:contain;
+ }
+}
