@@ -1927,7 +1927,7 @@ function renderTools(){
      copy.append(make("strong",evidenceName(id)));
      if(pairFirst===id){
        copy.append(make("small","ВЫБРАНА · ПЕРВАЯ УЛИКА","pair-item-state"));
-       copy.append(make("small",evidenceHints[id]||"Сравните с независимым свидетельством.","pair-item-hint"));
+       copy.append(ui.hint(make("small",evidenceHints[id]||"Сравните с независимым свидетельством.","pair-item-hint")));
      }
      if(pairSecond===id)copy.append(make("small","ВЫБРАНА · ВТОРАЯ УЛИКА","pair-item-state"));
      ui.tile(btn,icon,copy);
@@ -1955,7 +1955,7 @@ function renderTools(){
      if(!pairFirst||!pairSecond)return;
      pairFeedback=compare.comparePair(data.contract,engine.view().state.evidence,pairFirst,pairSecond);
      pairFeedback.first=pairFirst;pairFeedback.second=pairSecond;
-     pairFirst=null;pairSecond=null;
+     if(pairFeedback.kind==="match"){pairFirst=null;pairSecond=null;}
      renderTools();const result=root.querySelector(".pair-result");
      result?.focus({preventScroll:true});result?.scrollIntoView({block:"nearest",behavior:"auto"});
     });
@@ -1965,11 +1965,10 @@ function renderTools(){
      result.dataset.kind=pairFeedback.kind||"hint";
      result.setAttribute("role","status");result.setAttribute("aria-live","polite");
      result.tabIndex=-1;
-     result.append(make("span",pairFeedback.kind==="match"?"СВЯЗЬ ПОДТВЕРЖДЕНА":
-       pairFeedback.kind==="unrelated"?"ЕСТЬ ДРУГОЙ ПУТЬ":"ПОДСКАЗКА","pair-result-status"));
-     if(pairFeedback.first&&pairFeedback.second)
-       result.append(make("div",evidenceName(pairFeedback.first)+" + "+evidenceName(pairFeedback.second),"pair-result-sources"));
-     result.append(make("strong",pairFeedback.title),make("span",pairFeedback.message));
+     ui.feedback(result,{kind:pairFeedback.kind==="match"?"confirmed":pairFeedback.kind==="unrelated"?"unrelated":pairFeedback.kind==="partial"?"partial":"hint",
+       title:pairFeedback.title,message:pairFeedback.message,sources:pairFeedback.first&&pairFeedback.second?[evidenceName(pairFeedback.first),evidenceName(pairFeedback.second)]:[]});
+     result.querySelector(".detective-ui-result-label").classList.add("pair-result-status");
+     result.querySelector(".detective-ui-result-sources")?.classList.add("pair-result-sources");
      panel.append(result);
     }
     root.append(panel);
@@ -1993,8 +1992,9 @@ function renderTools(){
      const card=make("article",undefined,"deduction-card"+(lead.verified?" is-proven":" is-lead"));
      card.dataset.deductionId=lead.id;
      card.dataset.verified=String(lead.verified);
-     const status=make("span",lead.status,"deduction-status");
-     card.append(status,make("h4",lead.title),make("p",lead.explanation,"deduction-explanation"));
+     ui.conclusion(card,{kind:lead.verified?"confirmed":"open",status:lead.status,title:lead.title,message:lead.explanation});
+     card.querySelector(".detective-ui-result-label").classList.add("deduction-status");
+     card.querySelector(".detective-ui-result-text").classList.add("deduction-explanation");
      const caption=make("span",lead.verified?"Подтверждающие материалы":"Обнаруженная зацепка","deduction-caption");
      card.append(caption);
      const sources=make("div",undefined,"deduction-sources");
@@ -2009,7 +2009,7 @@ function renderTools(){
           targetSection:"evidence"};
          jumpTo("evidence",id);
        });
-       sources.append(btn);
+       ui.source(btn);sources.append(btn);
      }
      card.append(sources);listing.append(card);
    }
@@ -2017,45 +2017,16 @@ function renderTools(){
  }
  if(tab==="journal"){
    const entries=window.BirminghamCase002Journal.entries(v.state,evidenceName);
-   const header=make("header",undefined,"case-journal-heading");
-   header.append(make("span","АРХИВ РАССЛЕДОВАНИЯ · ДЕЛО №002","case-journal-eyebrow"));
-   header.append(make("h3","Ход расследования"));
-   header.append(make("p",entries.length?
-     entries.length+" значимых записей. Новые события расположены первыми.":"Здесь будут только события, которые действительно произошли.","case-journal-intro"));
-   root.append(header);
-   // Present-tense case state, derived from the live attempt, never a hint
-   // about a future ending or an unearned witness.
    const held=v.state.evidence||[];
    const knownPeople=window.BirminghamCase002Cast.discovered(v.state);
    const verified=Object.values(v.facts).filter(Boolean).length;
-   const compass=make("section",undefined,"journal-compass");
-   compass.setAttribute("aria-label","Состояние расследования сейчас");
-   compass.append(make("span","ТЕКУЩАЯ СЦЕНА · "+v.scene.title,"journal-compass-kicker"));
-   const figures=make("div",undefined,"journal-compass-stats");
-   for(const [number,title] of [
-    [held.length,"Улик в деле"],[verified,"Доказанных выводов"],
-    [knownPeople.length,"Известных людей"]
-   ]){
-    const cell=make("div",undefined,"journal-compass-stat");
-    cell.append(make("strong",number),make("span",title));figures.append(cell);
-   }
-   compass.append(figures);
-   const links=make("div",undefined,"journal-compass-actions");
-   for(const [section,title,enabled] of [
-    ["evidence","К УЛИКАМ",held.length>0],
-    ["deductions","К ВЫВОДАМ",held.length>0],
-    ["witnesses","К ЛЮДЯМ",knownPeople.length>0],
-    ["choices",v.state.finished?"К ИТОГУ":"К ТЕКУЩЕМУ ВЫБОРУ",true]
-   ]){
-    if(!enabled)continue;
-    const action=make("button",title,"journal-compass-action");
-    action.type="button";action.dataset.go=section;
-    action.addEventListener("click",()=>jumpTo(section));
-    links.append(action);
-   }
-   compass.append(links);
-   compass.append(make("p","Ниже — уже совершённые действия. Старые записи можно открыть для справки, но повторить их из журнала нельзя.","journal-compass-note"));
-   root.append(compass);
+   ui.journalSummary(root,{caseId:"002",scene:v.scene.title,
+     description:entries.length?entries.length+" значимых записей. Новые события расположены первыми.":"Здесь будут только события, которые действительно произошли.",
+     metrics:[[held.length,"Улик в деле"],[verified,"Доказанных выводов"],[knownPeople.length,"Известных людей"]],
+     actions:[["evidence","К УЛИКАМ",held.length>0],["deductions","К ВЫВОДАМ",held.length>0],
+       ["witnesses","К ЛЮДЯМ",knownPeople.length>0],["choices",v.state.finished?"К ИТОГУ":"К ТЕКУЩЕМУ ВЫБОРУ",true]]
+       .filter(row=>row[2]).map(([section,title])=>[section,title,()=>jumpTo(section)]),
+     note:"Записи доступны для справки. События нельзя повторить из журнала."});
    if(!entries.length){
      root.append(make("p","Важные решения появятся здесь после первого значимого поступка.","empty"));
      return;
@@ -2070,12 +2041,8 @@ function renderTools(){
      li.dataset.scene=item.to;
      li.dataset.journalIndex=String(index);
      const number=entries.length-index;
-     const entryHeader=make("div",undefined,"journal-event-header");
-     entryHeader.append(make("span","ЗАПИСЬ "+String(number).padStart(2,"0"),"journal-event-number"));
      const scene=data.graph.nodes.find(node=>node.id===item.to);
-     if(index===0)entryHeader.append(make("span","ПОСЛЕДНЯЯ ЗАПИСЬ","journal-event-scene"));
-     li.append(entryHeader);
-     li.append(make("h4",scene?.title||"Событие расследования","journal-event-title"));
+     ui.journalEntry(li,{label:"ЗАПИСЬ "+String(number).padStart(2,"0"),title:scene?.title||"Событие расследования",latest:index===0});
      const notes=make("ul",undefined,"journal-event-notes");
      for(const [noteIndex,line] of item.notes.entries()){
        const note=make("li",line,"journal-event-note");
@@ -2105,7 +2072,7 @@ function renderTools(){
           targetSection:destination};
          jumpTo(destination,record);
         });
-        note.append(link);
+        ui.source(link);note.append(link);
        }
        notes.append(note);
      }

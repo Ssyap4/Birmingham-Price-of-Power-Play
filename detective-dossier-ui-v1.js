@@ -40,5 +40,56 @@
   if(back)mark(back,"return");
   tabs.setAttribute("aria-label","Разделы досье");
  }
- return Object.freeze({labels,copy,mark,make,count,card,tile,slots,check,header});
+ // Shared visual language; caller owns evidence, persistence and navigation.
+ function conclusion(node,{kind,title,message,status,sources=[]}){
+  const doc=node.ownerDocument;
+  mark(node,"conclusion");node.dataset.result=kind;
+  node.tabIndex=-1;
+  node.append(make(doc,"span","result-label",status||({confirmed:"СВЯЗЬ ПОДТВЕРЖДЕНА",unrelated:"СВЯЗЬ НЕ ПОДТВЕРЖДЕНА",partial:"НУЖНЫ ЕЩЁ ДОКАЗАТЕЛЬСТВА",hint:"ПОДСКАЗКА",error:"НЕ УДАЛОСЬ СОХРАНИТЬ",open:"ОТКРЫТЫЙ ВОПРОС"}[kind]||"ВЫВОД")));
+  if(title)node.append(make(doc,"h4","result-title",title));
+  if(sources.length)node.append(make(doc,"p","result-sources",sources.join(" + ")));
+  if(message)node.append(make(doc,"p","result-text",message));
+  return node;
+ }
+ function feedback(node,model){
+  node.replaceChildren();mark(node,"feedback");node.setAttribute("role","status");
+  node.setAttribute("aria-live","polite");node.hidden=false;
+  return conclusion(node,model);
+ }
+ function hint(node){mark(node,"hint");return node;}
+ function journalSummary(target,{caseId,scene,description,metrics,actions,note}){
+  const doc=target.ownerDocument,el=(tag,role,value,cls)=>{
+   const n=make(doc,tag,role,value);if(cls)n.classList.add(cls);return n;
+  };
+  const head=el("header","journal-heading",undefined,"case-journal-heading");
+  head.append(el("span","journal-label","АРХИВ РАССЛЕДОВАНИЯ · ДЕЛО №"+caseId,"case-journal-eyebrow"),
+   el("h3","journal-title","Ход расследования"),el("p","journal-intro",description,"case-journal-intro"));
+  const compass=el("section","journal-compass",undefined,"journal-compass");
+  compass.setAttribute("aria-label","Состояние расследования сейчас");
+  compass.append(el("span","journal-current","ТЕКУЩАЯ СЦЕНА · "+scene,"journal-compass-kicker"));
+  const figures=el("div","journal-metrics",undefined,"journal-compass-stats");
+  for(const [number,label] of metrics){
+   const cell=el("div","journal-metric",undefined,"journal-compass-stat");
+   cell.append(el("strong","metric-value",String(number)),el("span","metric-label",label));figures.append(cell);
+  }
+  compass.append(figures);
+  const links=el("div","journal-actions",undefined,"journal-compass-actions");
+  for(const [where,title,handler] of actions){
+   const btn=el("button","journal-action",title,"journal-compass-action");
+   btn.type="button";btn.dataset.go=where;btn.addEventListener("click",handler);links.append(btn);
+  }
+  compass.append(links);
+  if(note)compass.append(el("p","journal-note",note,"journal-compass-note"));
+  target.append(head,compass);
+ }
+ function journalEntry(node,{label,title,latest=false}){
+  const doc=node.ownerDocument;mark(node,"journal-entry");node.tabIndex=-1;
+  const h=make(doc,"div","journal-entry-header");h.classList.add("journal-event-header");
+  const number=make(doc,"span","journal-entry-label",label);number.classList.add("journal-event-number");h.append(number);
+  if(latest){const last=make(doc,"span","journal-last","ПОСЛЕДНЯЯ ЗАПИСЬ");last.classList.add("journal-event-scene");h.append(last);}
+  const heading=make(doc,"h4","journal-entry-title",title);heading.classList.add("journal-event-title");
+  node.append(h,heading);return node;
+ }
+ function source(node){mark(node,"source");return node;}
+ return Object.freeze({labels,copy,mark,make,count,card,tile,slots,check,header,conclusion,feedback,hint,journalSummary,journalEntry,source});
 });

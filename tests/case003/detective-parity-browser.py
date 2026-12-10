@@ -85,6 +85,26 @@ def proof_contract(p,case,count):
     bottom=tiles.evaluate_all("els=>Math.max(...els.map(e=>e.getBoundingClientRect().bottom))")
     assert check.bounding_box()["y"]>=bottom-1
 
+def journal_contract(p):
+    header=p.locator(".detective-ui-journal-heading:visible")
+    assert header.count()==1
+    assert header.locator("h3").inner_text()=="Ход расследования"
+    metrics=p.locator(".detective-ui-journal-metric:visible")
+    assert metrics.count()==3
+    assert metrics.locator(".detective-ui-metric-label").all_text_contents()==["Улик в деле","Доказанных выводов","Известных людей"]
+    assert p.locator(".detective-ui-journal-action[data-go=choices]").is_visible()
+    assert p.locator(".detective-ui-journal-entry:visible").count()>0
+    assert p.locator(".detective-ui-journal-entry:visible").first.locator(".detective-ui-journal-last").count()==1
+    assert p.locator(".detective-ui-journal-action:visible").evaluate_all("els=>els.every(e=>e.getBoundingClientRect().height>=44)")
+
+def result_contract(p,kind,selector):
+    result=p.locator(selector)
+    assert result.count()==1
+    assert result.get_attribute("data-result")==kind
+    assert result.locator(".detective-ui-result-label").is_visible()
+    assert result.locator(".detective-ui-result-title").is_visible()
+    assert result.evaluate("e=>e.scrollWidth<=e.clientWidth+1")
+
 def scene_at_top(p,selector):
     p.wait_for_function("s=>{const r=document.querySelector(s).getBoundingClientRect();return r.top>=-5&&r.top<160}",arg=selector)
 
@@ -104,18 +124,34 @@ def run(browser,engine,origin,width):
     p.wait_for_function("() => BirminghamCase.dossierView()?.node === 'widow'")
     scene_at_top(p,"#caseScene")
     raw=saved(p,"birmingham_case_smol_heath_v1_jack")
-    y=p.evaluate("scrollY")
+    # Wait until story image/layout has settled and measure the actual
+    # position at the moment of leaving the reader, not an earlier frame.
+    p.evaluate("""async()=>{await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));
+      window.__qaScrollCalls=[];const original=window.scrollTo;
+      window.scrollTo=function(...args){const result=original.apply(this,args);window.__qaScrollCalls.push({args,y:scrollY,top:document.querySelector('#caseScene').getBoundingClientRect().top});return result};
+      document.querySelector('#case001QuickNav [data-go=witnesses]').addEventListener('click',()=>{
+        window.__qaReadingPoint={y:scrollY,top:document.querySelector('#caseScene').getBoundingClientRect().top};
+      },{capture:true,once:true});}""")
     tap(p,"#case001QuickNav [data-go=witnesses]")
+    point=p.evaluate("window.__qaReadingPoint")
+    assert point is not None
     expect(p.locator(".v33-shade[data-inline=true] .case001-dossier-person")).to_have_count(1)
     expect(p.locator("#case001QuickNav")).to_be_visible()
     tap(p,"#case001QuickNav [data-go=journal]")
     assert p.locator(".case001-dossier-event").count()>=3
+    journal_contract(p)
+    snap(p,f"{engine}-{width}-001-journal")
     tap(p,".case001-dossier-event button")
     assert p.locator(".v33-shade").get_attribute("data-mode")=="inventory"
     tap(p,".case001-dossier-back")
     assert p.locator(".v33-shade").get_attribute("data-mode")=="journal"
     tap(p,".v33-close")
-    p.wait_for_function("y=>Math.abs(scrollY-y)<5",arg=y)
+    try:
+        p.wait_for_function("point=>Math.abs(document.querySelector('#caseScene').getBoundingClientRect().top-point.top)<5",arg=point)
+    except Exception:
+        print("READING RETURN DEBUG",point,p.evaluate("""()=>({y:scrollY,top:document.querySelector('#caseScene').getBoundingClientRect().top,hidden:document.querySelector('.v33-shade').hidden,mode:document.querySelector('.v33-shade').dataset.mode,active:document.activeElement?.outerHTML.slice(0,200),height:document.documentElement.scrollHeight,viewport:innerHeight,scrollCalls:window.__qaScrollCalls})"""),flush=True)
+        raise
+    assert p.locator(".v33-shade").is_hidden()
     assert saved(p,"birmingham_case_smol_heath_v1_jack")==raw
     tap(p,"#case001QuickNav [data-go=evidence]")
     assert p.locator(".v33-shade").get_attribute("data-mode")=="inventory"
@@ -140,9 +176,20 @@ def run(browser,engine,origin,width):
     assert saved(p,"birmingham_case_v20_findings_jack")==meta
     tap(p,".case001-check-proof")
     assert p.locator(".v33-result-status").get_attribute("data-saved")=="true"
+    result_contract(p,"confirmed",".v33-result-layer .detective-ui-conclusion")
+    assert p.locator(".v33-result-layer").evaluate("e=>getComputedStyle(e).position")=="relative"
+    assert p.locator("#case001QuickNav").is_visible()
+    assert p.locator(".v33-findings-list [data-result=confirmed]").count()==1
+    assert p.locator(".v33-findings-list [data-result=confirmed]").is_hidden()
+    snap(p,f"{engine}-{width}-001-result")
     assert p.evaluate("JSON.parse(localStorage.getItem('birmingham_case_v20_findings_jack')).deductions.length")==1
     tap(p,".v33-result button")
     assert p.locator(".v33-shade").is_hidden()
+    assert saved(p,"birmingham_case_smol_heath_v1_jack")==raw
+    tap(p,"#case001QuickNav [data-go=journal]")
+    journal_contract(p)
+    assert p.locator(".case001-dossier-extra article[data-result=confirmed]").count()==1
+    assert p.locator(".detective-ui-journal-metric").nth(1).locator("strong").inner_text()=="1"
     assert saved(p,"birmingham_case_smol_heath_v1_jack")==raw
     print(engine,width,"PASS 001 real action, scene anchor, evidence, selection and saved bytes",flush=True)
     p.goto(origin+"/preview/case002-prototype/index.html",wait_until="load")
@@ -182,6 +229,13 @@ def run(browser,engine,origin,width):
     assert saved(p,"birmingham_case002_draft_v3_jack")==raw
     tap(p,".pair-check-proof")
     assert p.locator(".pair-result").is_visible()
+    result_contract(p,"unrelated",".pair-result.detective-ui-conclusion")
+    assert p.locator(".pair-item[aria-pressed=true]").count()==2
+    snap(p,f"{engine}-{width}-002-result")
+    assert saved(p,"birmingham_case002_draft_v3_jack")==raw
+    tap(p,"#quickNav [data-go=journal]")
+    journal_contract(p)
+    snap(p,f"{engine}-{width}-002-journal")
     assert saved(p,"birmingham_case002_draft_v3_jack")==raw
     for target in ("A10","B01","B05"):
         go_to_002(target)
@@ -194,6 +248,17 @@ def run(browser,engine,origin,width):
     expect_art(p,'.pair-item[data-evidence-id=freight_chalk][aria-pressed=true] img',"/002/freight_chalk.webp")
     assert saved(p,"birmingham_case002_draft_v3_jack")==raw
     snap(p,f"{engine}-{width}-002-new-selected")
+    # Two independent story branches provide the freight/guard proof.
+    for target in ("B06","B07","B01","B02","B03","B04","B11","B13"):
+        go_to_002(target)
+    raw=saved(p,"birmingham_case002_draft_v3_jack")
+    tap(p,"#quickNav [data-go=evidence]")
+    tap(p,".evidence-card[data-evidence-id=freight_chalk] .evidence-to-board")
+    tap(p,".pair-item[data-evidence-id=guard_payment]")
+    tap(p,".pair-check-proof")
+    result_contract(p,"confirmed",".pair-result.detective-ui-conclusion")
+    assert saved(p,"birmingham_case002_draft_v3_jack")==raw
+    snap(p,f"{engine}-{width}-002-confirmed")
     print(engine,width,"PASS 002 scene anchor, decoded evidence card, selected art and saved bytes",flush=True)
     p.goto(origin+"/preview/case003/index.html",wait_until="load")
     tap(p,"#briefContinue");tap(p,"#begin")
@@ -226,6 +291,8 @@ def run(browser,engine,origin,width):
     snap(p,f"{engine}-{width}-003-board")
     tap(p,"[data-prove=staged]")
     assert p.locator(".pair-result").is_visible()
+    result_contract(p,"partial",".pair-result.detective-ui-conclusion")
+    snap(p,f"{engine}-{width}-003-incomplete")
     assert saved(p,"birmingham_case003_draft_v1_jack")==raw
     tap(p,"#toolContent > .reader-return")
     assert p.locator("[data-clue=glass]").is_visible()
@@ -240,6 +307,8 @@ def run(browser,engine,origin,width):
     snap(p,f"{engine}-{width}-003-selected")
     tap(p,"[data-prove=staged]")
     assert p.locator(".deduction-card.is-proven").count()==1
+    result_contract(p,"confirmed",".deduction-card.is-proven")
+    snap(p,f"{engine}-{width}-003-result")
     raw=saved(p,"birmingham_case003_draft_v1_jack")
     tap(p,"[data-claim-card=staged] .deduction-sources button")
     assert p.locator("[data-clue=glass]").is_visible()
@@ -248,6 +317,8 @@ def run(browser,engine,origin,width):
     assert saved(p,"birmingham_case003_draft_v1_jack")==raw
     tap(p,"#quickNav [data-go=journal]")
     assert p.locator("[data-journal-entry]").count()==len(json.loads(raw)["state"]["history"])+1
+    journal_contract(p)
+    snap(p,f"{engine}-{width}-003-journal")
     assert p.locator("[data-journal-entry]").first.locator(".journal-source").count()>=2
     tap(p,"[data-journal-entry] .journal-source")
     assert p.locator("[data-clue=glass]").is_visible()

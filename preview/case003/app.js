@@ -487,18 +487,18 @@
       card.classList.toggle("is-proven", proven);
       card.dataset.claimCard = id;
       card.tabIndex = -1;
-      card.append(element("span", proven ? "ПОДТВЕРЖДЕНО" : "ОТКРЫТЫЙ ВОПРОС", "deduction-status"),
-        element("h4", claims[id][0]));
+      ui.conclusion(card,{kind:proven?"confirmed":"open",title:claims[id][0],message:proven?confirmed(id,state):null});
+      card.querySelector(".detective-ui-result-label").classList.add("deduction-status");
+      card.querySelector(".detective-ui-result-text")?.classList.add("deduction-explanation");
       if (proven) {
-        card.append(element("p", confirmed(id, state), "deduction-explanation"));
         const proof = state.history.find(action => action.type === "prove" && action.id === id);
         if (proof) {
           const sources = element("div", undefined, "deduction-sources");
           for (const clue of proof.evidence.filter(clue => state.evidence.includes(clue))) {
-            sources.append(button(evidenceTitles[clue], "deduction-source", () => {
+            sources.append(ui.source(button(evidenceTitles[clue], "deduction-source", () => {
               dossierBack = {section: "deductions", id};
               go("evidence", clue);
-            }));
+            })));
           }
           card.append(sources);
         }
@@ -523,7 +523,7 @@
 
   function deductionForm(state, id) {
     const box = element("div", undefined, "case003-pair-builder");
-    const hint = element("details", undefined, "case003-hint");
+    const hint = ui.hint(element("details", undefined, "case003-hint"));
     hint.append(element("summary", "Подсказка"), element("p", claims[id][1]));
     box.append(hint);
     if (!claimSelections.has(id)) claimSelections.set(id, new Set());
@@ -548,8 +548,7 @@
         if (selected.has(clue)) selected.delete(clue);
         else if (selected.size < Math.max(...required)) selected.add(clue);
         else {
-          feedback.hidden = false;
-          feedback.textContent = "Все места заполнены. Снимите одну из выбранных улик.";
+          ui.feedback(feedback,{kind:"hint",title:"Все места заполнены",message:"Снимите одну из выбранных улик."});
           return;
         }
         feedback.hidden = true;
@@ -565,7 +564,7 @@
       pick.setAttribute("aria-pressed", String(selected.has(clue)));
       choices.append(pick);
     }
-    const feedback = ui.mark(element("p", undefined, "pair-result"), "feedback");
+    const feedback = ui.mark(element("div", undefined, "pair-result"), "feedback");
     feedback.setAttribute("role", "status");
     feedback.hidden = true;
     const check = button("ПРОВЕРИТЬ ВЫВОД", "case003-prove", () => {
@@ -577,8 +576,10 @@
         const proved = $("toolContent").querySelector('[data-claim-card="' + id + '"]');
         focusAt(proved || $("toolContent"));
       } else if (accepted === false) {
-        feedback.hidden = false;
-        feedback.textContent = "Эти улики пока не образуют нужную цепочку. Попробуйте другой набор.";
+        ui.feedback(feedback,{kind:selected.size<Math.min(...required)?"partial":"unrelated",
+          title:selected.size<Math.min(...required)?"Нужно больше источников":"Попробуйте другую связку",
+          message:"Эти улики пока не образуют нужную цепочку. Ошибка не меняет расследование.",sources:[...selected].map(clue=>evidenceTitles[clue])});
+        feedback.focus({preventScroll:true});feedback.scrollIntoView({block:"nearest",behavior:"instant"});
       }
     });
     ui.check(check);
@@ -604,14 +605,7 @@
     if (tool === "evidence") evidenceCards(state, target);
     if (tool === "deductions") deductionCards(state, target);
     if (tool === "witnesses") {
-      const discovered = new Map();
-      for (const entry of replayEntries(state)) {
-        if (entry.kind !== "scene") continue;
-        for (const line of narrative.sceneText(entry.state)) {
-          const person = speaker(line)?.id;
-          if (person && !discovered.has(person)) discovered.set(person, nodes[entry.state.node].title);
-        }
-      }
+      const discovered = discoveredPeople(state);
       target.append(element("h3", "Участники расследования"));
       for (const [id, source] of discovered) {
         const card = portraitCard(id, false);
@@ -643,24 +637,26 @@
     return entries;
   }
 
+  function discoveredPeople(state) {
+      const discovered = new Map();
+      for (const entry of replayEntries(state)) {
+        if (entry.kind !== "scene") continue;
+        for (const line of narrative.sceneText(entry.state)) {
+          const person = speaker(line)?.id;
+          if (person && !discovered.has(person)) discovered.set(person, nodes[entry.state.node].title);
+        }
+      }
+    return discovered;
+  }
+
   function journalCards(state, target) {
-    const header = element("header", undefined, "case-journal-heading");
-    header.append(element("span", "АРХИВ РАССЛЕДОВАНИЯ · ДЕЛО №003", "case-journal-eyebrow"),
-      element("h3", "Ход расследования"), element("p", "Только совершённые действия и подтверждённые выводы. Новые записи первыми.", "case-journal-intro"));
-    target.append(header);
-    const compass = element("section", undefined, "journal-compass");
-    compass.append(element("span", "ТЕКУЩАЯ СЦЕНА · " + nodes[state.node].title, "journal-compass-kicker"));
-    const figures = element("div", undefined, "journal-compass-stats");
-    for (const [value, label] of [[state.evidence.length, "Улик в деле"], [state.claims.length, "Доказанных выводов"]]) {
-      const cell = element("div", undefined, "journal-compass-stat");
-      cell.append(element("strong", String(value)), element("span", label));
-      figures.append(cell);
-    }
-    compass.append(figures);
-    const actions = element("div", undefined, "journal-compass-actions");
-    for (const [where, title] of [["evidence", "К УЛИКАМ"], ["deductions", "К ВЫВОДАМ"], ["choices", state.ending ? "К ИТОГУ" : "К ТЕКУЩЕМУ ВЫБОРУ"]])
-      actions.append(button(title, "journal-compass-action", () => go(where)));
-    compass.append(actions);target.append(compass);
+    const people = discoveredPeople(state);
+    ui.journalSummary(target,{caseId:"003",scene:nodes[state.node].title,
+      description:"Только совершённые действия и подтверждённые выводы. Новые записи первыми.",
+      metrics:[[state.evidence.length,"Улик в деле"],[state.claims.length,"Доказанных выводов"],[people.size,"Известных людей"]],
+      actions:[["evidence","К УЛИКАМ"],["deductions","К ВЫВОДАМ"],["witnesses","К ЛЮДЯМ"],["choices",state.ending?"К ИТОГУ":"К ТЕКУЩЕМУ ВЫБОРУ"]]
+        .map(([where,title])=>[where,title,()=>go(where)]),
+      note:"Записи доступны для справки. События нельзя повторить из журнала."});
     const list = element("ol", undefined, "case-journal");
     const entries = replayEntries(state);
     for (let i = entries.length - 1; i >= 0; i--) {
@@ -668,21 +664,20 @@
       const card = element("li", undefined, "journal-event");
       card.dataset.journalEntry = key;card.tabIndex = -1;
       const title = entry.kind === "proof" ? claims[entry.id][0] : nodes[entry.state.node].title;
-      card.append(element("span", "ЗАПИСЬ " + String(i + 1).padStart(2, "0"), "journal-event-number"),
-        element("h4", title, "journal-event-title"));
+      ui.journalEntry(card,{label:"ЗАПИСЬ "+String(i+1).padStart(2,"0"),title,latest:i===entries.length-1});
       if (entry.kind === "proof") card.append(element("p", confirmed(entry.id, entry.state), "journal-event-note"));
       else {
         if (entry.action) card.append(element("p", entry.action, "journal-event-note"));
         card.append(element("small", "Глава " + nodes[entry.state.node].chapter, "evidence-origin"));
       }
       for (const id of entry.gained.filter(id => state.evidence.includes(id))) {
-        card.append(button(evidenceTitles[id], "journal-source", () => {
+        card.append(ui.source(button(evidenceTitles[id], "journal-source", () => {
           dossierBack = {section: "journal", id: key};go("evidence", id);
-        }));
+        })));
       }
-      if (entry.kind === "proof") card.append(button("К ВЫВОДУ", "journal-source", () => {
+      if (entry.kind === "proof") card.append(ui.source(button("К ВЫВОДУ", "journal-source", () => {
         dossierBack = {section: "journal", id: key};go("deductions", entry.id);
-      }));
+      })));
       list.append(card);
     }
     target.append(list);

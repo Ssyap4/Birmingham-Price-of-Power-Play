@@ -212,7 +212,7 @@ def run():
                 tap(page, '.v33-tile[data-id="invoice"]')
                 assert "Совместимых улик: 1" in page.locator(".v33-selection-note").inner_text()
                 assert page.locator('.v33-tile[data-id="invoice"]').get_attribute("aria-pressed")=="true"
-                assert page.locator('.v33-tile[data-id="invoice"] .v33-tile-state').inner_text()=="Выбрана"
+                assert page.locator('.v33-tile[data-id="invoice"] .v33-tile-state').inner_text().upper()=="ВЫБРАНА"
                 other=page.locator('.v33-tile[data-id="route"]')
                 assert other.get_attribute("data-selection")=="compatible"
                 assert "можно сопоставить" in other.get_attribute("aria-label")

@@ -43,7 +43,7 @@ tabs.setAttribute('role','group');
 tabs.setAttribute('aria-label','Разделы досье');
 for(const [mode,label] of [['inventory','УЛИКИ'],['deduction','ВЫВОДЫ'],['witnesses','ЛЮДИ'],['journal','ХОД ДЕЛА']]){
  const tab=document.createElement('button');tab.type='button';tab.dataset.dossierMode=mode;tab.textContent=label;
- tab.addEventListener('click',()=>{trailBack=null;setMode(mode);clear();renderExtra();focusPanel()});tabs.append(tab);
+ tab.addEventListener('click',()=>{trailBack=null;setMode(mode);render();renderExtra();focusPanel()});tabs.append(tab);
 }
 const back=shade.querySelector('.v33-close');
 const context=document.createElement('div');context.className='case001-dossier-context';
@@ -84,20 +84,39 @@ function renderExtra(){
   }
   if(!extra.children.length)extra.textContent='Знакомые участники появятся по ходу расследования.';
  }else if(mode==='journal'){
-  const intro=document.createElement('p');intro.textContent='Последние посещённые сцены. История старых сохранений может быть неполной.';extra.append(intro);
-  for(const [index,entry] of [...(view?.history||[])].reverse().entries()){
+  const held=found(),done=new Set(saved().deductions||[]);
+  ui.journalSummary(extra,{caseId:'001',scene:view?.title||'Расследование',
+   description:'Посещённые сцены и сохранённые выводы. История старых сохранений может быть неполной.',
+   metrics:[[held.length,'Улик в деле'],[pairs.filter(p=>done.has(p.title)).length,'Доказанных выводов'],[(view?.people||[]).length,'Известных людей']],
+   actions:[['evidence','К УЛИКАМ',()=>{trailBack=null;openSection('inventory')}],['deductions','К ВЫВОДАМ',()=>{trailBack=null;openSection('deduction')}],['witnesses','К ЛЮДЯМ',()=>{trailBack=null;openSection('witnesses')}],['choices',view?.finished?'К ИТОГУ':'К ТЕКУЩЕМУ ВЫБОРУ',()=>{close(false);document.querySelector('#case001QuickNav [data-go=choices]')?.click()}]],
+   note:'Записи доступны для справки. События нельзя повторить из журнала.'});
+  const history=view?.history||[];
+  for(const [index,entry] of [...history].reverse().entries()){
    const card=document.createElement('article');card.className='case001-dossier-event';card.dataset.journalId=String(index);
-   const label=document.createElement('small');label.textContent=index===0?'ТЕКУЩАЯ СЦЕНА':'ПОСЕЩЁННАЯ СЦЕНА';
-   const heading=document.createElement('strong');heading.textContent=entry.title;const place=document.createElement('p');place.textContent=entry.place;
-   card.append(label,heading,place);
+   ui.journalEntry(card,{label:'ЗАПИСЬ '+String(history.length-index).padStart(2,'0'),title:entry.title,latest:index===0});
+   const place=document.createElement('p');place.textContent=entry.place;ui.mark(place,'journal-entry-text');card.append(place);
    // A historic scene may grant an item more than once. Only link held items.
-   for(const id of entry.clues){const b=document.createElement('button');b.type='button';b.textContent=names[id]||id;b.addEventListener('click',()=>{trailBack={mode:'journal',id:String(index)};openSection('inventory',id)});card.append(b)}
+   for(const id of entry.clues){const b=document.createElement('button');b.type='button';b.textContent=names[id]||id;ui.source(b);b.addEventListener('click',()=>{trailBack={mode:'journal',id:String(index)};openSection('inventory',id)});card.append(b)}
    extra.append(card);
+  }
+  if(done.size){
+   const h=document.createElement('h3');h.textContent='Сохранённые выводы';extra.append(h);
+   for(const [i,p] of pairs.entries()){
+    if(!done.has(p.title))continue;
+    const card=document.createElement('article');card.dataset.journalId='proof-'+i;
+    ui.conclusion(card,{kind:'confirmed',title:p.title,message:p.text});
+    for(const id of [p.a,p.b].filter(id=>held.includes(id))){
+     const b=document.createElement('button');b.type='button';b.textContent=names[id];ui.source(b);
+     b.addEventListener('click',()=>{trailBack={mode:'journal',id:'proof-'+i};openSection('inventory',id)});card.append(b);
+    }
+    extra.append(card);
+   }
   }
  }
 }
 
 function setMode(mode){
+ if(shade.dataset.mode!==mode){shade.querySelector('.v33-result-layer')?.remove();}
  section.textContent=ui.labels[{inventory:'evidence',deduction:'deductions',witnesses:'witnesses',journal:'journal'}[mode]];
  shade.dataset.mode=mode;panel.setAttribute('aria-label',{inventory:'Улики',deduction:'Доска связей',witnesses:'Люди',journal:'Ход дела'}[mode]);
  shade.querySelector('.v33-head h2').textContent={deduction:'ДОСКА СВЯЗЕЙ',inventory:'УЛИКИ ДЕЛА',witnesses:'ЛЮДИ',journal:'ХОД ДЕЛА'}[mode]||'УЛИКИ ДЕЛА';
@@ -106,7 +125,8 @@ function setMode(mode){
  for(const t of allTiles())tileState(t,t.dataset.selection||'idle');
 }
 const slots=document.createElement('div');slots.className='case001-connection-slots';slots.setAttribute('aria-live','polite');selectionNote.after(slots);
-const check=document.createElement('button');check.type='button';check.className='case001-check-proof';check.textContent='ПРОВЕРИТЬ ВЫВОД';check.disabled=true;ui.check(check);shade.querySelector('.v33-solved').after(check);
+const wrong=document.createElement('div');wrong.className='case001-proof-feedback';wrong.hidden=true;
+const check=document.createElement('button');check.type='button';check.className='case001-check-proof';check.textContent='ПРОВЕРИТЬ ВЫВОД';check.disabled=true;ui.check(check);shade.querySelector('.v33-solved').after(check,wrong);
 check.addEventListener('click',()=>{if(inline&&selected&&second)combine(selected,second)});
 function updateSlots(first=null,second=null){
  check.disabled=!(first&&second);
@@ -118,20 +138,41 @@ function tileState(t,status){
  t.dataset.selection=status;
  mark.textContent=label;mark.hidden=!label;ui.mark(mark,'state');
  t.setAttribute('aria-label','Улика: '+names[t.dataset.id]+(t.dataset.linked==='true'?', связана с выводом':'')+(label?', '+label.toLowerCase():''));
- if(shade.dataset.mode==='inventory'){t.removeAttribute('aria-pressed');t.setAttribute('aria-label','Сопоставить улику: '+names[t.dataset.id]);}else t.setAttribute('aria-pressed',String(status==='selected'));
+ if(shade.dataset.mode==='inventory'){t.removeAttribute('aria-pressed');t.setAttribute('aria-label','Сопоставить улику: '+names[t.dataset.id]+(t.dataset.linked==='true'?', связана с выводом':''));}else t.setAttribute('aria-pressed',String(status==='selected'));
 }
-function clear(){selected=null;second=null;updateSlots();allTiles().forEach(t=>{t.classList.remove('v33-selected','v33-compatible','v33-target','v33-dragging');tileState(t,'idle')});selectionNote.textContent='Выберите улику, чтобы увидеть возможные связи.'}
+function clear(){wrong.hidden=true;selected=null;second=null;updateSlots();allTiles().forEach(t=>{t.classList.remove('v33-selected','v33-compatible','v33-target','v33-dragging');tileState(t,'idle')});selectionNote.textContent='Выберите улику, чтобы увидеть возможные связи.'}
 function illuminate(id){
- updateSlots(id);
+ wrong.hidden=true;updateSlots(id);
  let count=0;
  allTiles().forEach(t=>{const other=t.dataset.id,compatible=other!==id&&!!match(id,other);t.classList.toggle('v33-selected',other===id);t.classList.toggle('v33-compatible',compatible);tileState(t,other===id?'selected':compatible?'compatible':'idle');if(compatible)count++});
  selectionNote.textContent='Выбрано: '+names[id]+'. '+(count?'Совместимых улик: '+count+'. Выберите карточку с отметкой «Можно сопоставить».':'Пока нет совместимых найденных улик.')+' Повторное нажатие снимает выбор.';
 }
-function refreshFindings(){const done=new Set(saved().deductions||[]);findings.replaceChildren();for(const p of pairs){if(!done.has(p.title))continue;const article=document.createElement('article');article.innerHTML='<strong>✦ '+p.title+'</strong>';const desc=document.createElement('p');desc.textContent=p.text;article.append(desc);for(const id of [p.a,p.b].filter(id=>found().includes(id))){const b=document.createElement('button');b.type='button';b.className='case001-proof-source';b.textContent=names[id];b.addEventListener('click',()=>{trailBack={mode:'deduction',id:null};openSection('inventory',id)});article.append(b)}findings.append(article)}if(!findings.children.length){const empty=document.createElement('p');empty.textContent='Пока нет установленных связей. Совмести найденные доказательства.';findings.append(empty)}}
-function explain(p,already,committed){const layer=document.createElement('div');layer.className='v33-result-layer';layer.innerHTML='<section class="v33-result" role="alertdialog" aria-modal="true" aria-labelledby="v33ResultTitle"><div class="v33-seal">✦</div><small>ДЕДУКТИВНОЕ ЗАКЛЮЧЕНИЕ</small><h3 id="v33ResultTitle"></h3><div class="v33-result-photos"></div><p></p><div class="v33-result-status"></div><button type="button">ПРОДОЛЖИТЬ РАССЛЕДОВАНИЕ</button></section>';
+function refreshFindings(){const done=new Set(saved().deductions||[]);shade.querySelector('.v33-findings').hidden=false;findings.replaceChildren();for(const p of pairs){if(!done.has(p.title))continue;const article=document.createElement('article');article.dataset.proofTitle=p.title;ui.conclusion(article,{kind:'confirmed',title:p.title,message:p.text});for(const id of [p.a,p.b].filter(id=>found().includes(id))){const b=document.createElement('button');b.type='button';b.className='case001-proof-source';b.textContent=names[id];ui.source(b);b.addEventListener('click',()=>{trailBack={mode:'deduction',id:null};openSection('inventory',id)});article.append(b)}findings.append(article)}if(!findings.children.length){const empty=document.createElement('p');empty.textContent='Пока нет установленных связей. Совмести найденные доказательства.';findings.append(empty)}}
+function explain(p,already,committed){
+ if(inline){
+  shade.querySelector('.v33-result-layer')?.remove();
+  wrong.hidden=true;
+  if(committed){
+   render();
+   for(const article of findings.querySelectorAll('article'))article.hidden=article.dataset.proofTitle===p.title;
+   shade.querySelector('.v33-findings').hidden=![...findings.children].some(el=>!el.hidden);
+  }
+  const layer=document.createElement('div');layer.className='v33-result-layer';layer.dataset.inlineResult='true';
+  const result=document.createElement('section');result.className='v33-result';
+  ui.feedback(result,{kind:committed?'confirmed':'error',title:p.title,message:p.text,sources:[names[p.a],names[p.b]]});
+  const status=document.createElement('p');status.className='v33-result-status';status.dataset.saved=String(committed);
+  status.textContent=!committed?'Не удалось сохранить вывод. Попробуйте сопоставить улики ещё раз.':already?'Связь уже внесена в досье':'Новая связь установлена и сохранена в досье';
+  result.append(status);const btn=document.createElement('button');btn.type='button';ui.mark(btn,'result-action');
+  btn.textContent=committed?'ПРОДОЛЖИТЬ РАССЛЕДОВАНИЕ':'ВЕРНУТЬСЯ К УЛИКАМ';btn.onclick=committed?()=>close():dismissResult;
+  result.append(btn);layer.append(result);wrong.after(layer);
+  result.focus({preventScroll:true});result.scrollIntoView({block:'start',behavior:'instant'});return;
+ }
+ const layer=document.createElement('div');layer.className='v33-result-layer';layer.innerHTML='<section class="v33-result" role="alertdialog" aria-modal="true" aria-labelledby="v33ResultTitle"><div class="v33-seal">✦</div><small>ДЕДУКТИВНОЕ ЗАКЛЮЧЕНИЕ</small><h3 id="v33ResultTitle"></h3><div class="v33-result-photos"></div><p></p><div class="v33-result-status"></div><button type="button">ПРОДОЛЖИТЬ РАССЛЕДОВАНИЕ</button></section>';
 layer.querySelector('h3').textContent=p.title;layer.querySelector('p').textContent=p.text;const status=layer.querySelector('.v33-result-status');status.dataset.saved=String(committed);status.textContent=!committed?'Не удалось сохранить вывод. Попробуйте сопоставить улики ещё раз.':already?'Связь уже внесена в досье':'Новая связь установлена и сохранена в досье';const photos=layer.querySelector('.v33-result-photos');photos.append(photo(p.a),photo(p.b));const closeResult=()=>close();const resultButton=layer.querySelector('button');if(!committed)resultButton.textContent='ВЕРНУТЬСЯ К УЛИКАМ';resultButton.onclick=committed?closeResult:dismissResult;layer.addEventListener('click',e=>{if(e.target===layer)closeResult()});shade.append(layer);if(inline)document.body.classList.add('v34-board-open');layer.querySelector('button').focus()}
-function combine(a,b){if(a===b){clear();return}const p=match(a,b);if(!p){if(inline){selectionNote.textContent='Эти улики пока не подтверждают один вывод. Попробуйте другую связку.';selectionNote.scrollIntoView({block:'nearest',behavior:'instant'})}else clear();return}updateSlots(a,b);const already=(saved().deductions||[]).includes(p.title);const committed=already||store(p.title);explain(p,already,committed)}
+function combine(a,b){if(a===b){clear();return}const p=match(a,b);if(!p){if(inline){ui.feedback(wrong,{kind:'unrelated',title:'Попробуйте другую связку',message:'Эти улики пока не подтверждают один вывод. Ошибка не меняет расследование.',sources:[names[a],names[b]]});wrong.focus({preventScroll:true});wrong.scrollIntoView({block:'nearest',behavior:'instant'})}else clear();return}updateSlots(a,b);const already=(saved().deductions||[]).includes(p.title);const committed=already||store(p.title);explain(p,already,committed)}
 function choose(id){
+ if(inline&&shade.querySelector('.v33-result-layer'))dismissResult();
+ wrong.hidden=true;
  if(shade.dataset.mode==='inventory'){trailBack={mode:'inventory',id};setMode('deduction');renderExtra();}
  if(!inline){if(selected===id){clear();return}if(selected){if(match(selected,id)){combine(selected,id);return}selected=id;illuminate(id);return}selected=id;illuminate(id);return}
  if(id===selected){selected=second;second=null;}
@@ -145,7 +186,7 @@ function choose(id){
  updateSlots(selected,second);selectionNote.textContent='Выбраны две улики. Проверьте вывод.';
  check.focus({preventScroll:true});check.scrollIntoView({block:'nearest',behavior:'instant'});
 }
-function render(){const ids=found();ui.count(count,ids.length);board.replaceChildren();solvedBoard.replaceChildren();clear();const done=new Set(saved().deductions||[]);const solvedIds=new Set(pairs.filter(p=>done.has(p.title)).flatMap(p=>[p.a,p.b]));stats.textContent='Найдено улик: '+ids.length+' / 11    ·    Установлено связей: '+pairs.filter(p=>done.has(p.title)).length+' / '+pairs.length;
+function render(){shade.querySelector('.v33-result-layer')?.remove();const ids=found();ui.count(count,ids.length);board.replaceChildren();solvedBoard.replaceChildren();clear();const done=new Set(saved().deductions||[]);const solvedIds=new Set(pairs.filter(p=>done.has(p.title)).flatMap(p=>[p.a,p.b]));stats.textContent='Найдено улик: '+ids.length+' / 11    ·    Установлено связей: '+pairs.filter(p=>done.has(p.title)).length+' / '+pairs.length;
 for(const id of ids){const tile=document.createElement('button');tile.type='button';tile.className='v33-tile';tile.dataset.id=id;tile.setAttribute('aria-label','Улика: '+names[id]);tile.setAttribute('aria-pressed','false');const picture=photo(id);ui.mark(picture,'media');tile.append(picture);ui.mark(tile,'legacy-tile');const label=document.createElement('span');label.textContent=names[id];ui.mark(label,'title');tile.append(label);const facts=document.createElement('small');facts.className='v33-clue-fact';ui.mark(facts,'fact');facts.textContent=window.BirminghamCase001EvidenceInfo?.(id)?.fact||'';tile.append(facts);const origin=window.BirminghamCase?.dossierView?.()?.sources?.[id];if(origin){const source=document.createElement('small');source.className='v33-clue-source';source.textContent='Получено: '+origin;tile.append(source)}const action=document.createElement('small');action.className='v33-clue-action';action.textContent='НА ДОСКУ';ui.mark(action,'card-action');tile.append(action);const mark=document.createElement('small');mark.className='v33-tile-state';tile.append(mark);tile.dataset.linked=String(solvedIds.has(id));tileState(tile,'idle');tile.addEventListener('click',()=>{if(suppressClick){suppressClick=false;return}choose(id)});
  tile.addEventListener('pointerdown',e=>{if(inline||e.button!==0||e.pointerType==='touch')return;drag={id,x:e.clientX,y:e.clientY,moved:false,pointer:e.pointerId};tile.setPointerCapture?.(e.pointerId)});
  tile.addEventListener('pointermove',e=>{if(!drag||drag.id!==id||drag.pointer!==e.pointerId)return;if(Math.hypot(e.clientX-drag.x,e.clientY-drag.y)>9){drag.moved=true;illuminate(id);tile.classList.add('v33-dragging');const over=document.elementFromPoint(e.clientX,e.clientY)?.closest('.v33-tile');allTiles().forEach(t=>t.classList.toggle('v33-target',t===over&&t.dataset.id!==id&&!!match(id,t.dataset.id)))}});
@@ -155,7 +196,11 @@ shade.querySelector('.v33-solved').hidden=!solvedBoard.children.length;
 if(!ids.length){const p=document.createElement('p');p.className='v33-empty';p.textContent='Пока улик нет. Начни расследование — найденные предметы появятся здесь.';board.append(p)}else if(!board.children.length){const p=document.createElement('p');p.className='v33-empty';p.textContent='Все найденные улики уже участвуют в заключениях. Новые находки появятся здесь.';board.append(p)}refreshFindings()}
 function open(mode='inventory',trigger=document.activeElement,clueId=null){
  const wasOpen=!shade.hidden;
- if(!wasOpen){opener=trigger;bookmark=window.scrollY;}
+ if(!wasOpen){
+  opener=trigger;
+  const anchor=root.querySelector('#caseScene');
+  bookmark={y:window.scrollY,anchor,top:anchor?.getBoundingClientRect().top,node:window.BirminghamCase?.dossierView?.()?.node};
+ }
  trailBack=null;
  inline=compact.matches;
  if(inline){const paper=root.querySelector('.case-v18-middle .case-paper');if(paper&&paper.nextElementSibling!==shade)paper.after(shade)}else if(shade.parentElement!==root)root.append(shade);
@@ -176,12 +221,26 @@ function open(mode='inventory',trigger=document.activeElement,clueId=null){
 }
 function close(restore=true){
  if(shade.hidden)return;
+ if(restore&&inline&&bookmark)document.documentElement.classList.add('case001-dossier-restoring');
  shade.querySelector('.v33-result-layer')?.remove();
  shade.hidden=true;document.body.classList.remove('v34-board-open','v34-dossier-open');
  clear();drag=null;suppressClick=false;trailBack=null;
- const target=opener,y=bookmark,wasInline=inline;opener=null;bookmark=null;
- if(restore&&wasInline&&typeof y==='number'&&!root.hidden){window.scrollTo({top:y,behavior:'instant'});document.dispatchEvent(new CustomEvent('birmingham:dossier-returned'));}
- if(restore)requestAnimationFrame(()=>{if(!root.hidden&&shade.hidden&&target?.isConnected&&!target.closest('[hidden]'))target.focus({preventScroll:true});});
+ const target=opener,point=bookmark,wasInline=inline;opener=null;bookmark=null;
+ const canRestore=()=>!root.hidden&&shade.hidden&&(!point?.node||window.BirminghamCase?.dossierView?.()?.node===point.node);
+ const focusTrigger=()=>{if(canRestore()&&target?.isConnected&&!target.closest('[hidden]'))target.focus({preventScroll:true});};
+ if(restore&&wasInline&&point&&canRestore()){
+  // The dossier changes document height. Anchor to the actual story, not
+  // a stale absolute document offset after image/layout changes.
+  const restorePoint=()=>{
+   if(!canRestore())return;
+   const anchored=point.anchor?.isConnected&&point.anchor.getClientRects().length&&Number.isFinite(point.top);
+   const y=anchored?window.scrollY+point.anchor.getBoundingClientRect().top-point.top:point.y;
+   window.scrollTo({top:Math.max(0,y),behavior:'instant'});
+  };
+  focusTrigger();restorePoint();
+  document.dispatchEvent(new CustomEvent('birmingham:dossier-returned'));
+  requestAnimationFrame(()=>{restorePoint();document.documentElement.classList.remove('case001-dossier-restoring');});
+ }else{document.documentElement.classList.remove('case001-dossier-restoring');if(restore)requestAnimationFrame(focusTrigger);}
 }
 window.BirminghamCase001Dossier={open,close:()=>close(false),isOpen:()=>!shade.hidden,mode:()=>shade.dataset.mode};
 compact.addEventListener?.('change',()=>{if(!shade.hidden)close(false)});
@@ -203,7 +262,7 @@ document.addEventListener('keydown',e=>{
 shade.addEventListener('keydown',e=>{
  if(e.key!=='Tab'||shade.hidden)return;
  const layer=shade.querySelector('.v33-result-layer');
- if(inline&&!layer)return;
+ if(inline)return;
  const scope=layer||shade.querySelector('.v33-window');
  const focusable=[...scope.querySelectorAll('button:not([disabled])')]
   .filter(btn=>btn.getClientRects().length>0&&!btn.closest('[hidden]'));
