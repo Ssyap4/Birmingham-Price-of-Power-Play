@@ -1,5 +1,7 @@
 /* The decorative districts must leave all map pins touchable in WebKit. */
 #districts .districts-svg { pointer-events: none; }
+/* Keep the pin under the touch while the global button press effect runs. */
+#districts .map-pin:active { transform: translate(-50%, -50%) scale(.987); }
 
 /* Connected campaign save summary: the selected district has a readable
    status instead of suggesting an unfinished case has never been started. */
