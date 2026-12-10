@@ -112,3 +112,7 @@ Runtime `85e202ef70998352075c4fbca3711e61386cdab3`: общий сюжетный 
 ### Ревизия 10 (10.12.2026)
 
 Runtime `50af8fa0e6acfef7ca1e6aff8603a89c697b1d31`: общий финальный отчёт и проверка фактических записей архива, переходы к журналу/уликам и возврат к итогу 003. 001/002 финалы 8/8 итоговых комбинаций; 003 семь концовок на Chromium/WebKit 320/390 — 28 проверок и 28 повторов на промежуточной ревизии, после последних поправок 4/4 адресных проверок. 58/58 Node, обе сборки и 58 WebP проверены, ограничения описаны в docs/detective-evidence-parity-v1.md, ревизия 10. Предыдущий CI 48554369794 SUCCESS, новый ещё проверить. Следом комплексная приёмка и четыре арт-замечания. main/HTTPS прежние. Счётчик 9/10.
+
+### Revision 11 (2026-12-10) — comparative acceptance
+
+Runtime 85e36c1966312e2631a7d18d903cc68dbc869791. Evidence 58/58; improved 003:glass and 003:trace; two remaining art replacements 002:hale_coat, 003:note. Unified unread badge. Targeted Node 20/20, Chromium/WebKit 320/390 12/12, packages and WebP checks PASS. Last confirmed CI 48554369794 SUCCESS; newer CI unconfirmed. See docs/detective-evidence-parity-v1.md revision 11. Main/HTTPS unchanged; physical device test pending. Counter 10/10, next reply handoff only. Next work: two art replacements, CI, review deployment with approval, user acceptance.
