@@ -3,10 +3,11 @@
 const fs = require("node:fs");
 const path = require("node:path");
 const root = path.resolve(__dirname, "../..");
-const read = file => fs.readFileSync(path.join(root, file), "utf8");
+const read = file => fs.readFileSync(path.join(root, file), "utf8").replace(/\r\n/g, "\n");
 
-function source() {
-  const paths = require("./verify-art-v1").verify(root);
+const verifyArt = () => require("./verify-art-v1").verify(root);
+
+function source(paths) {
   const {scenes} = JSON.parse(read("docs/case003/art-plan-v1.json"));
   const locations = Object.fromEntries(scenes.map(({id, location}) => [id, location]));
   const modules = {
@@ -51,14 +52,16 @@ ${factories}
 `;
 }
 
+const dataFile = "src/case003/browser-v1.js";
+function check() {
+  const paths = verifyArt();
+  if (read(dataFile) !== source(paths)) throw Error("Case 003 browser data is stale");
+  return paths;
+}
+
 if (require.main === module) {
-  const file = path.join(__dirname, "browser-v1.js");
-  const expected = source();
-  if (process.argv.includes("--check")) {
-    if (fs.readFileSync(file, "utf8") !== expected) throw Error("Case 003 browser data is stale");
-  } else {
-    fs.writeFileSync(file, expected);
-  }
+  if (process.argv.includes("--check")) check();
+  else fs.writeFileSync(path.join(root, dataFile), source(verifyArt()));
   console.log("PASS Case 003 browser data and 83 approved WebPs");
 }
-module.exports = {source};
+module.exports = {check};

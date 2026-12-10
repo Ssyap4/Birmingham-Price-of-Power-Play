@@ -8,10 +8,8 @@ const fs=require("node:fs"),path=require("node:path"),crypto=require("node:crypt
 const ROOT=path.resolve(__dirname,"..");
 const DIST=path.join(ROOT,"campaign-unified-dist");
 const approved=require("../src/case002/approved-art-v1.js").manifest;
-const thirdArt=require("../src/case003/verify-art-v1").verify(ROOT);
+const thirdArt=require("../src/case003/build-browser.cjs").check();
 const thirdBrowser="src/case003/browser-v1.js";
-if(fs.readFileSync(path.join(ROOT,thirdBrowser),"utf8")!==require("../src/case003/build-browser.cjs").source())
- throw Error("Case 003 browser data is stale");
 const copied=new Set();let bytes=0;
 // The active menu is cinema-home-v1. Keep its retired cabinet sources in Git,
 // but never ship dead CSS/JS in the unified offline campaign.
