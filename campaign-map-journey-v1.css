@@ -1,3 +1,6 @@
+/* The decorative districts must leave all map pins touchable in WebKit. */
+#districts .districts-svg { pointer-events: none; }
+
 /* Connected campaign save summary: the selected district has a readable
    status instead of suggesting an unfinished case has never been started. */
 .campaign-district-state[hidden]{display:none!important}
