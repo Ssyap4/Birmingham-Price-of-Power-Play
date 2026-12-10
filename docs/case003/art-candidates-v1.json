@@ -1,0 +1,2266 @@
+{
+  "schemaVersion": 1,
+  "caseId": "003",
+  "sourceHead": "1a83590004e47184eb21e154670bed71eb7ac03f",
+  "status": "candidate",
+  "expectedCount": 83,
+  "candidateCount": 83,
+  "missingIds": [],
+  "summary": {
+    "totalBytes": 8893826,
+    "targetBytes": 13631488,
+    "excessBytes": 0,
+    "averageBytes": 107154.5,
+    "countsByCategory": {
+      "briefing": 1,
+      "portrait": 9,
+      "main": 38,
+      "additional": 13,
+      "ending": 7,
+      "hero": 15
+    }
+  },
+  "candidates": [
+    {
+      "id": "briefing",
+      "path": "assets/case003/briefing/case003-briefing.webp",
+      "category": "briefing",
+      "section": "briefing",
+      "title": "Ювелирный квартал на рассвете",
+      "encoding": "WebP",
+      "color": "RGB",
+      "width": 720,
+      "height": 900,
+      "bytes": 154152,
+      "sha256": "bd32e53e7c7d9d1505d6e07cb8c0384ea3eb14a602c22d46711ed6dc8a10bfe8",
+      "gitBlobSha1": "94985df223fbb3a79abec75be083dbad51e8f4a4",
+      "sourceSha256": "8a9bbade723e322047ddb4285e719d13f0a983615c648b6bedfad84a1eaf9e80",
+      "sourceDimensions": [
+        1122,
+        1402
+      ],
+      "webpQuality": 84,
+      "generationId": "5335d1d9-9c17-4cce-9543-bc1b93f9ead3",
+      "exportId": null,
+      "status": "candidate",
+      "review": {
+        "status": "passed",
+        "summary": "Восстановлен исходник второй редакции. Мастерская с разбитой пустой витриной слева, переплётная лавка напротив, дальний фонарь и мокрая брусчатка. В витрине видны пустые полки и подставки."
+      }
+    },
+    {
+      "id": "clara",
+      "path": "assets/case003/portraits/clara.webp",
+      "category": "portrait",
+      "section": "portraits",
+      "title": "Клара Хейт, 37",
+      "encoding": "WebP",
+      "color": "RGB",
+      "width": 720,
+      "height": 900,
+      "bytes": 122050,
+      "sha256": "4238fb318e9d94053c2baadf1e555d5d4bfcbaf804266cb245a4ed86109ec7a0",
+      "gitBlobSha1": "e0d03744601dad42879cb4b0ee7d4d7af05e0488",
+      "sourceSha256": "46bdadaede93bd6497018ea6669f7b8a542b98b8d0068872ace4624b6ee17397",
+      "sourceDimensions": [
+        1122,
+        1402
+      ],
+      "webpQuality": 89,
+      "generationId": null,
+      "exportId": "b950be41-4993-4571-baf9-910f36b804fd",
+      "status": "candidate",
+      "review": {
+        "status": "passed",
+        "summary": "Узкое лицо, тёмно-каштановые волосы под шляпкой, шерстяное пальто и потёртая кожаная сумка. Сдержанное выражение."
+      }
+    },
+    {
+      "id": "bell",
+      "path": "assets/case003/portraits/bell.webp",
+      "category": "portrait",
+      "section": "portraits",
+      "title": "Август Белл, 58",
+      "encoding": "WebP",
+      "color": "RGB",
+      "width": 720,
+      "height": 900,
+      "bytes": 83262,
+      "sha256": "db82eef010319beada7f4c37bf7e4a9b594cee403244ead25c5629dd29b068e6",
+      "gitBlobSha1": "a11f46ce3310b8b501bd21a2973e7f897b53043a",
+      "sourceSha256": "ac7b2906f1077edd57ddb54858e4e179bedac4fd94d8f8ae7aa5e73f3eeb9d10",
+      "sourceDimensions": [
+        1122,
+        1402
+      ],
+      "webpQuality": 89,
+      "generationId": null,
+      "exportId": "5db42cfb-25c6-421c-9e25-0cc7f799e912",
+      "status": "candidate",
+      "review": {
+        "status": "passed",
+        "summary": "Широкое лицо, редкие седые волосы, круглая оправа, тёмный сюртук и коричневый жилет. Руки пожилого мастера в кадре."
+      }
+    },
+    {
+      "id": "voss",
+      "path": "assets/case003/portraits/voss.webp",
+      "category": "portrait",
+      "section": "portraits",
+      "title": "Эдмунд Восс, 45",
+      "encoding": "WebP",
+      "color": "RGB",
+      "width": 720,
+      "height": 900,
+      "bytes": 63694,
+      "sha256": "c27bd40848294b920f905d458391098d25250baab1eed1058ddd89acd30ff7b0",
+      "gitBlobSha1": "15289398c0484512c7cbf4e283b4789172c10fd4",
+      "sourceSha256": "3d9682bfa0140bcd2ecac19e103c5ea5c0f0a007dd8440678178a4556334008a",
+      "sourceDimensions": [
+        1122,
+        1402
+      ],
+      "webpQuality": 89,
+      "generationId": null,
+      "exportId": "0fac5c06-f382-4867-bc75-7be756491c81",
+      "status": "candidate",
+      "review": {
+        "status": "passed",
+        "summary": "Удлинённое лицо, прямой нос, аккуратные тёмные усы и гладкая причёска. Серый костюм, белая рубашка, сюжетная деталь манжеты скрыта."
+      }
+    },
+    {
+      "id": "ida",
+      "path": "assets/case003/portraits/ida.webp",
+      "category": "portrait",
+      "section": "portraits",
+      "title": "Ида Меррик, 29",
+      "encoding": "WebP",
+      "color": "RGB",
+      "width": 720,
+      "height": 900,
+      "bytes": 87866,
+      "sha256": "6a3d597c93b58b896e13db1e02a1ab23e3710d59063680c60189c41f627a11dd",
+      "gitBlobSha1": "4adddb1beb8457c717c001e3b1944c1064298ac5",
+      "sourceSha256": "ec908183f1c8b60e1283bc7903a18497ec604446f347087ee57b34c7d788a5f8",
+      "sourceDimensions": [
+        1122,
+        1402
+      ],
+      "webpQuality": 89,
+      "generationId": null,
+      "exportId": "96a9e870-f288-46db-97ca-0dab73bdbdf6",
+      "status": "candidate",
+      "review": {
+        "status": "passed",
+        "summary": "Короткий тёмно-русый боб, округлое лицо и выразительные брови. Светлая блуза и тёмный жилет, без украшений."
+      }
+    },
+    {
+      "id": "marsh",
+      "path": "assets/case003/portraits/marsh.webp",
+      "category": "portrait",
+      "section": "portraits",
+      "title": "Рубен Марш, 52",
+      "encoding": "WebP",
+      "color": "RGB",
+      "width": 720,
+      "height": 900,
+      "bytes": 113730,
+      "sha256": "298a91e89d600c2102df807eb871ceb40a96fe4722a12532353784e761bc5e11",
+      "gitBlobSha1": "996c641a4e45e6a6f7caec884feced66dba73c42",
+      "sourceSha256": "37eb5f6a75bf288109e07299c92ce127a417ed6d1910b8b0a99c0c402bcc48dc",
+      "sourceDimensions": [
+        1122,
+        1402
+      ],
+      "webpQuality": 89,
+      "generationId": null,
+      "exportId": "80c2d89f-8ae5-44b1-82db-e340112ba584",
+      "status": "candidate",
+      "review": {
+        "status": "passed",
+        "summary": "Обветренное лицо, сероватая щетина, потёртая кепка, тяжёлое коричневое пальто и деревянная трость."
+      }
+    },
+    {
+      "id": "darn",
+      "path": "assets/case003/portraits/darn.webp",
+      "category": "portrait",
+      "section": "portraits",
+      "title": "Феликс Дарн, 39",
+      "encoding": "WebP",
+      "color": "RGB",
+      "width": 720,
+      "height": 900,
+      "bytes": 95548,
+      "sha256": "46b48ad62c9fd61dc5c0fff79d2f9fce25e1cc735890f361bac5aa71c3c23b2f",
+      "gitBlobSha1": "f9bf3019e262425487ec679ddeeab927e18a02fb",
+      "sourceSha256": "67fd72d46f140fc677e271996b349301588bfe691901dd2af45e502ed72ac66f",
+      "sourceDimensions": [
+        1122,
+        1402
+      ],
+      "webpQuality": 89,
+      "generationId": null,
+      "exportId": "3c52c294-68fa-429a-b171-d96645ae5c51",
+      "status": "candidate",
+      "review": {
+        "status": "passed",
+        "summary": "Угловатый подбородок, боковой пробор, гладко выбритое лицо. Тёмное пальто и перчатки в уличной сцене."
+      }
+    },
+    {
+      "id": "ash",
+      "path": "assets/case003/portraits/ash.webp",
+      "category": "portrait",
+      "section": "portraits",
+      "title": "Мириам Эш, 47",
+      "encoding": "WebP",
+      "color": "RGB",
+      "width": 720,
+      "height": 900,
+      "bytes": 105850,
+      "sha256": "a1fba727594202d02f62011a38fc20233695cb562a0056e1a1eca306e5921e18",
+      "gitBlobSha1": "4c69ebc73560946229f3fc03bf7a14d5ca5a2a28",
+      "sourceSha256": "dfb263b3625089a5566b597f6fdea3e9419cb27b214111a950de4588b879ddcb",
+      "sourceDimensions": [
+        1122,
+        1402
+      ],
+      "webpQuality": 89,
+      "generationId": null,
+      "exportId": "9bb16302-7b5d-45f6-9cce-cc3a410f7298",
+      "status": "candidate",
+      "review": {
+        "status": "passed",
+        "summary": "Высокий лоб, собранные волосы с серебряными прядями, графитовый жакет и кожаный портфель."
+      }
+    },
+    {
+      "id": "nell",
+      "path": "assets/case003/portraits/nell.webp",
+      "category": "portrait",
+      "section": "portraits",
+      "title": "Нелл Прайс, 63",
+      "encoding": "WebP",
+      "color": "RGB",
+      "width": 720,
+      "height": 900,
+      "bytes": 109408,
+      "sha256": "5b605cdd24064bb71d8c359fc1e4d2591a72d3cca3cf0f0580dd994b6478532b",
+      "gitBlobSha1": "0a1a78998157f91c2ddc838e5f31f0698310f23c",
+      "sourceSha256": "eff86f9da5b79c38ffa7e071f4761ef0e89d5a345faf5f5651c4cd683a316040",
+      "sourceDimensions": [
+        1122,
+        1402
+      ],
+      "webpQuality": 89,
+      "generationId": null,
+      "exportId": "799e780d-5956-478d-a52b-f3d0427c6b47",
+      "status": "candidate",
+      "review": {
+        "status": "passed",
+        "summary": "Седые волосы убраны назад, в кадре рабочий фартук, книга и переплётный пресс."
+      }
+    },
+    {
+      "id": "cole",
+      "path": "assets/case003/portraits/cole.webp",
+      "category": "portrait",
+      "section": "portraits",
+      "title": "Натан Коул, 42",
+      "encoding": "WebP",
+      "color": "RGB",
+      "width": 720,
+      "height": 900,
+      "bytes": 82266,
+      "sha256": "7165bbc39d29996f7fe3a4a4da43b23f2b9f39a2d32e59665e82ca746dca5fd8",
+      "gitBlobSha1": "816cb8daad3b5e343f143dde6312364a9ed4036d",
+      "sourceSha256": "172e854966d8a35a1715784579bb6fb90fe2cf3339c3bbbc79c27bcc2e7db3d4",
+      "sourceDimensions": [
+        1122,
+        1402
+      ],
+      "webpQuality": 89,
+      "generationId": null,
+      "exportId": "7315c325-fc65-477c-ad5c-199c57ed674f",
+      "status": "candidate",
+      "review": {
+        "status": "passed",
+        "summary": "Архивный портрет, короткие каштановые волосы, негустая борода и потёртая рабочая куртка."
+      }
+    },
+    {
+      "id": "P01",
+      "path": "assets/case003/scenes/case003-p01.webp",
+      "category": "main",
+      "section": "I",
+      "title": "Обращение Клары",
+      "encoding": "WebP",
+      "color": "RGB",
+      "width": 720,
+      "height": 900,
+      "bytes": 153286,
+      "sha256": "01425fe55276a876b20ffadb9319297c84d23fdc173fb62860861afec6fcef90",
+      "gitBlobSha1": "976370b9f206e1601666bad76a1b469172792580",
+      "sourceSha256": "56a47e9abdc85cb09222f0a327a7d32b15283cc2036f43b10163022f0f2de276",
+      "sourceDimensions": [
+        1122,
+        1402
+      ],
+      "webpQuality": 89,
+      "generationId": null,
+      "exportId": "726fe570-8a83-434f-9108-7103b8fbf372",
+      "status": "candidate",
+      "review": {
+        "status": "passed",
+        "summary": "Клара на ступени закрытой лавки, вид со спины. В руках квитанция, рядом сумка, противоположная витрина пуста."
+      }
+    },
+    {
+      "id": "P01a",
+      "path": "assets/case003/scenes/case003-p01a.webp",
+      "category": "additional",
+      "section": "I",
+      "title": "Чужие руки",
+      "encoding": "WebP",
+      "color": "RGB",
+      "width": 720,
+      "height": 900,
+      "bytes": 110336,
+      "sha256": "607822e8d3d1c4d7a9f0b34bbfcb479c800a955adafa3daa9b44bb9f910d984c",
+      "gitBlobSha1": "7976d245f1c1a703a227626522232a652ed96c8c",
+      "sourceSha256": "56052d58651e823088faf6822e2a4b9755dee509a409ff1bd810a80d23ed0cfb",
+      "sourceDimensions": [
+        1122,
+        1402
+      ],
+      "webpQuality": 89,
+      "generationId": null,
+      "exportId": "f0901096-c4aa-43df-8145-82ae60c608ca",
+      "status": "candidate",
+      "review": {
+        "status": "passed",
+        "summary": "Разворот пустой ладони, естественные пять пальцев без кольца. Сумка и мокрая улица сохраняют непрерывность."
+      }
+    },
+    {
+      "id": "A01",
+      "path": "assets/case003/scenes/case003-a01.webp",
+      "category": "main",
+      "section": "I",
+      "title": "Мастерская и тело",
+      "encoding": "WebP",
+      "color": "RGB",
+      "width": 720,
+      "height": 900,
+      "bytes": 97898,
+      "sha256": "dbe55e3857a8f490e913c74f660a91ac3226d9fd82799c742f894a7f08c760ce",
+      "gitBlobSha1": "f5d42ade2f344d93488e6be1f0e7a38b1ae7b445",
+      "sourceSha256": "96a1fae81c469532ecaaac15d36e591f5d5527f7857a87717b16566b7faa790b",
+      "sourceDimensions": [
+        1122,
+        1402
+      ],
+      "webpQuality": 89,
+      "generationId": null,
+      "exportId": "cd962f08-65b2-4ccc-8117-0e31313f7dba",
+      "status": "candidate",
+      "review": {
+        "status": "passed",
+        "summary": "Верстак справа, открытый сейф в глубине слева, печь и задняя дверь. На столе чашка, лупа и лист. Лицо Коула закрыто, кровь отсутствует."
+      }
+    },
+    {
+      "id": "A01a",
+      "path": "assets/case003/scenes/case003-a01a.webp",
+      "category": "additional",
+      "section": "I",
+      "title": "Незаконченная работа",
+      "encoding": "WebP",
+      "color": "RGB",
+      "width": 720,
+      "height": 900,
+      "bytes": 82050,
+      "sha256": "b9480943328bae9c25603b76a065f6b78f29c9a787adec5ce1b8fc548a07e11a",
+      "gitBlobSha1": "694b47880ebe027eaa69e2aad88cb960ff0f7287",
+      "sourceSha256": "c3015026d96c42dd64fc7f88824348a162e5d6a53725f20dbbfbe9fa892ccd5e",
+      "sourceDimensions": [
+        1122,
+        1402
+      ],
+      "webpQuality": 89,
+      "generationId": null,
+      "exportId": "723cc1c5-cfe5-4ae6-8716-4162c4c15155",
+      "status": "candidate",
+      "review": {
+        "status": "passed",
+        "summary": "Два карандашных овала на листе и остановившаяся рука Белла. Рабочие предметы и план мастерской узнаваемы."
+      }
+    },
+    {
+      "id": "A02",
+      "path": "assets/case003/scenes/case003-a02.webp",
+      "category": "main",
+      "section": "I",
+      "title": "Стекло",
+      "encoding": "WebP",
+      "color": "RGB",
+      "width": 720,
+      "height": 900,
+      "bytes": 170880,
+      "sha256": "ca6ffd089fe13005577ae0254452112080da07d57a3964833428e84f2b7cad6c",
+      "gitBlobSha1": "09baf20805be18f146ba21ec843070a3507004cd",
+      "sourceSha256": "4e4ce50dc6ad36aaf0fe64f89205b3cbd977ffb2d6e4eab4577aeaf97cfd9e96",
+      "sourceDimensions": [
+        1122,
+        1402
+      ],
+      "webpQuality": 89,
+      "generationId": null,
+      "exportId": "991f4500-4217-44a2-8ed6-c1e637727b07",
+      "status": "candidate",
+      "review": {
+        "status": "passed",
+        "summary": "Низкий внешний ракурс на раму. Стекло на мокром тротуаре, подставки в витрине пусты."
+      }
+    },
+    {
+      "id": "A03",
+      "path": "assets/case003/scenes/case003-a03.webp",
+      "category": "main",
+      "section": "I",
+      "title": "Сейф",
+      "encoding": "WebP",
+      "color": "RGB",
+      "width": 720,
+      "height": 900,
+      "bytes": 106664,
+      "sha256": "f3e3c40708f32cd2d5dbddf5e49ccc5be7a22fc97e8de7084dcc575ab1fd4d91",
+      "gitBlobSha1": "7fa60e05046a9cb7f07e58ebe29c98302d2550c8",
+      "sourceSha256": "88b9773330625ba9c590d0024483e454227a9a90776e102a640fdabcf850806d",
+      "sourceDimensions": [
+        1122,
+        1402
+      ],
+      "webpQuality": 89,
+      "generationId": null,
+      "exportId": "8c6c6cc5-d6d6-4504-b037-f203f93d1653",
+      "status": "candidate",
+      "review": {
+        "status": "passed",
+        "summary": "Открытая дверь сейфа, целый замок, пустые секции и корешки. Верстак, печь и задняя дверь узнаваемы."
+      }
+    },
+    {
+      "id": "A04",
+      "path": "assets/case003/scenes/case003-a04.webp",
+      "category": "main",
+      "section": "I",
+      "title": "Соседка",
+      "encoding": "WebP",
+      "color": "RGB",
+      "width": 720,
+      "height": 900,
+      "bytes": 115538,
+      "sha256": "d1c018676e827b450cd0e07a91ab37e54f450df34d157e4788e4bdbddca260c5",
+      "gitBlobSha1": "da035b5403e6eb5f4cfcc52c1718130f703aa294",
+      "sourceSha256": "c4438832b144c364a693855483765dbdae030455ea204dc5724ed056c93d66f1",
+      "sourceDimensions": [
+        1122,
+        1402
+      ],
+      "webpQuality": 89,
+      "generationId": null,
+      "exportId": "b496d83e-9a8f-4847-8753-7681d35aa6b3",
+      "status": "candidate",
+      "review": {
+        "status": "passed",
+        "summary": "Нелл у переплётного стола с незаконченной обложкой. Щётка у двери, портретный облик и интерьер лавки узнаваемы."
+      }
+    },
+    {
+      "id": "A05",
+      "path": "assets/case003/scenes/case003-a05.webp",
+      "category": "main",
+      "section": "I",
+      "title": "Первая реконструкция",
+      "encoding": "WebP",
+      "color": "RGB",
+      "width": 720,
+      "height": 900,
+      "bytes": 170740,
+      "sha256": "f6a96f07fab9e182741eefa9b876b46ab76f37b0801cbfe7ca8b1e9b883b28c5",
+      "gitBlobSha1": "f475fa7316627e49cc04f7984e140c0d99f7d48a",
+      "sourceSha256": "e86cf2ec34539747c6624f31ffe98b2a8daf26b103246ee82cb10601087f4082",
+      "sourceDimensions": [
+        1122,
+        1402
+      ],
+      "webpQuality": 89,
+      "generationId": null,
+      "exportId": "bdb87229-3a71-4149-a320-f51fbb1a6781",
+      "status": "candidate",
+      "review": {
+        "status": "passed",
+        "summary": "Дворник ждёт с метлой. Клара за оградой, Белл в дверях с листом, повреждённая витрина пуста."
+      }
+    },
+    {
+      "id": "B00",
+      "path": "assets/case003/scenes/case003-b00.webp",
+      "category": "main",
+      "section": "II",
+      "title": "Выбор линии",
+      "encoding": "WebP",
+      "color": "RGB",
+      "width": 720,
+      "height": 900,
+      "bytes": 220388,
+      "sha256": "383d9bfad562b30009246cf298d93e92b4c6dd5f719be313678cfa6d7f2b3d42",
+      "gitBlobSha1": "9a5d57dc70902f5cd2f97ff29a871ec8c6a1f221",
+      "sourceSha256": "98519408f3b1cbf0fe8eaf6e0fea81a10fd96869170ceb791c2f9b22ed8e107b",
+      "sourceDimensions": [
+        1122,
+        1402
+      ],
+      "webpQuality": 89,
+      "generationId": null,
+      "exportId": "9a16bc0f-e73e-49dd-9058-1f55f361d40d",
+      "status": "candidate",
+      "review": {
+        "status": "passed",
+        "summary": "Перекрёсток с раздельными перспективами, телега с углём и будничная работа квартала. Композиция отлична от вступления."
+      }
+    },
+    {
+      "id": "B01",
+      "path": "assets/case003/scenes/case003-b01.webp",
+      "category": "main",
+      "section": "II",
+      "title": "Контора — книга",
+      "encoding": "WebP",
+      "color": "RGB",
+      "width": 720,
+      "height": 900,
+      "bytes": 96492,
+      "sha256": "9c751732a0673c8dc9fc90231a59d47ceda9bbbaaf90c2e08640917146b3d60f",
+      "gitBlobSha1": "09a7d78c0696bcbf5fd772f349c6401bbbf1be97",
+      "sourceSha256": "ea78496016ee3159f8a4b0fbb23d8fff086df021b74f967fb7b2308dc2a755ee",
+      "sourceDimensions": [
+        1122,
+        1402
+      ],
+      "webpQuality": 89,
+      "generationId": null,
+      "exportId": "4048ea4b-85cf-4c02-a89e-a59f90bd463d",
+      "status": "candidate",
+      "review": {
+        "status": "passed",
+        "summary": "Ида открывает книгу у кассовой стойки. В кадре монеты, колокол, шкафы и лестница, запись не читается."
+      }
+    },
+    {
+      "id": "B01a",
+      "path": "assets/case003/scenes/case003-b01a.webp",
+      "category": "additional",
+      "section": "II",
+      "title": "Очередь",
+      "encoding": "WebP",
+      "color": "RGB",
+      "width": 720,
+      "height": 900,
+      "bytes": 104978,
+      "sha256": "b6e64056a08f341932b5d58d6d9a2c9a6c66ce724dc33807ef62bf7e62b55234",
+      "gitBlobSha1": "66a7af2f6071878d36693dbb3c7a05b9bd0d2a60",
+      "sourceSha256": "69d8e8597e39a8fca9afd8e7251aac885a6b180fa96e6f26edf8e5928218d303",
+      "sourceDimensions": [
+        1122,
+        1402
+      ],
+      "webpQuality": 89,
+      "generationId": null,
+      "exportId": "a47e1702-58c7-4c56-8794-866b8cadb409",
+      "status": "candidate",
+      "review": {
+        "status": "passed",
+        "summary": "Разговор пожилого клиента с приказчиком у окна. За ним клиент складывает бумагу. Кассовая перегородка узнаваема."
+      }
+    },
+    {
+      "id": "B02",
+      "path": "assets/case003/scenes/case003-b02.webp",
+      "category": "main",
+      "section": "II",
+      "title": "Контора — договор",
+      "encoding": "WebP",
+      "color": "RGB",
+      "width": 720,
+      "height": 900,
+      "bytes": 59862,
+      "sha256": "fe3c8e8fd118f54ebe1dd8554a38bca8a837a8adb543fecead97c0d9fe56f703",
+      "gitBlobSha1": "9157c832ba782831d35a3027e56157630cfda53b",
+      "sourceSha256": "a45cfa42ed02f9da8d104104b4e52ff0d5d277389e5dcf7c5305814a90ad4376",
+      "sourceDimensions": [
+        1122,
+        1402
+      ],
+      "webpQuality": 89,
+      "generationId": null,
+      "exportId": "9e005704-ca77-4a64-89b0-4f57005c6aea",
+      "status": "candidate",
+      "review": {
+        "status": "passed",
+        "summary": "Рука Иды над договором с раздельными полями. Камера выделяет договор без читаемых надписей и без фактической выдачи."
+      }
+    },
+    {
+      "id": "B03",
+      "path": "assets/case003/scenes/case003-b03.webp",
+      "category": "main",
+      "section": "II",
+      "title": "Разговор с Идой",
+      "encoding": "WebP",
+      "color": "RGB",
+      "width": 720,
+      "height": 900,
+      "bytes": 73600,
+      "sha256": "d1e46a929e373b4a639b80a685ba3cbb04bc1639832c1ee57ff8a45b18db53eb",
+      "gitBlobSha1": "12a868bd26d362cbce3908e98b7546d9152478c6",
+      "sourceSha256": "b0f295627e72eb596bec2c0e17de01bf4697b5c50e1b50d94565a886563b0281",
+      "sourceDimensions": [
+        1122,
+        1402
+      ],
+      "webpQuality": 89,
+      "generationId": null,
+      "exportId": "385c1403-6bb7-4d6a-a025-34cfd3551902",
+      "status": "candidate",
+      "review": {
+        "status": "passed",
+        "summary": "Ида с отдельной ведомостью в задней комнате. Видна щель двери и свет лестницы, публичная стойка отсутствует."
+      }
+    },
+    {
+      "id": "B04",
+      "path": "assets/case003/scenes/case003-b04.webp",
+      "category": "main",
+      "section": "II",
+      "title": "Мастерская — ремонтные записи",
+      "encoding": "WebP",
+      "color": "RGB",
+      "width": 720,
+      "height": 900,
+      "bytes": 114828,
+      "sha256": "5d2bc9aac4e0ee6944a07470c728c6c893122e08d11446846b666632bb9ebd66",
+      "gitBlobSha1": "69f9ee6a32ad28d2ac3b7f0f42a202220f7b07ca",
+      "sourceSha256": "e4512db31177517debd24b78d4abd0fd68438e59d7436b472387f34001ac57cb",
+      "sourceDimensions": [
+        1122,
+        1402
+      ],
+      "webpQuality": 89,
+      "generationId": null,
+      "exportId": "c1dedaba-882e-44ea-9d8e-616288feef78",
+      "status": "candidate",
+      "review": {
+        "status": "passed",
+        "summary": "Ремонтная книга и рисунок внутренней отметки рядом с лупой и инструментами. Физического кольца в кадре нет."
+      }
+    },
+    {
+      "id": "B04a",
+      "path": "assets/case003/scenes/case003-b04a.webp",
+      "category": "additional",
+      "section": "II",
+      "title": "Цена переплавки",
+      "encoding": "WebP",
+      "color": "RGB",
+      "width": 720,
+      "height": 900,
+      "bytes": 97984,
+      "sha256": "2f455d8fbbcaf06009ea124587511787bd07066be9da8983d9e2d148a32db627",
+      "gitBlobSha1": "701b9b11f9516f50c86a057cadec668cfff5e162",
+      "sourceSha256": "efb8d5939d584c348ff1581cf3afa4054e53e26e65ca77c94a3bfdd94c8caf7c",
+      "sourceDimensions": [
+        1122,
+        1402
+      ],
+      "webpQuality": 89,
+      "generationId": null,
+      "exportId": "10d77aa7-d877-403b-86cf-4a7e1beb9cbf",
+      "status": "candidate",
+      "review": {
+        "status": "passed",
+        "summary": "Рабочий опускает фрагмент цепочки на весы. В глубине — верстаки, интерьер мастерской узнаваем."
+      }
+    },
+    {
+      "id": "B05",
+      "path": "assets/case003/scenes/case003-b05.webp",
+      "category": "main",
+      "section": "II",
+      "title": "Торговец — накладная",
+      "encoding": "WebP",
+      "color": "RGB",
+      "width": 720,
+      "height": 900,
+      "bytes": 104300,
+      "sha256": "04b37aa73e99d04dd87c51aa4420da9650794c5cf84d9c6bee9ed27a81d711d3",
+      "gitBlobSha1": "a0b25fe4346c019a901b0669ed75d77a40d8c979",
+      "sourceSha256": "a7734824953a64757121ffa8480b154c898daec90a6b6f48976dd9d4122070b1",
+      "sourceDimensions": [
+        1122,
+        1402
+      ],
+      "webpQuality": 89,
+      "generationId": null,
+      "exportId": "95e0e5a0-6c88-4b24-aa85-69afdec8aa9a",
+      "status": "candidate",
+      "review": {
+        "status": "passed",
+        "summary": "Дарн за прилавком с яблоком, ножом и накладными. Выделен момент предъявления бумаги, сделка не изображена."
+      }
+    },
+    {
+      "id": "B06",
+      "path": "assets/case003/scenes/case003-b06.webp",
+      "category": "main",
+      "section": "II",
+      "title": "Перевозчик",
+      "encoding": "WebP",
+      "color": "RGB",
+      "width": 720,
+      "height": 900,
+      "bytes": 136186,
+      "sha256": "0489cda24bc4b9fa672e75e0766244f1be179d0cbf20f5383c351da8ddfafbd5",
+      "gitBlobSha1": "d06e3af46b116a86296d9945aa149b7d10c83741",
+      "sourceSha256": "8acf995709e922ba69517397f2d8f888014faa5d4ecfd03b45108b9fd8a4b91d",
+      "sourceDimensions": [
+        1122,
+        1402
+      ],
+      "webpQuality": 89,
+      "generationId": null,
+      "exportId": "466d9cda-8b47-47e5-8864-94e75ac152b4",
+      "status": "candidate",
+      "review": {
+        "status": "passed",
+        "summary": "Перевозчик протягивает корешок на конюшенном дворе. В кадре телега, бочка и кирпичные ворота, содержимое груза скрыто."
+      }
+    },
+    {
+      "id": "B07",
+      "path": "assets/case003/scenes/case003-b07.webp",
+      "category": "main",
+      "section": "II",
+      "title": "Служебный коридор",
+      "encoding": "WebP",
+      "color": "RGB",
+      "width": 720,
+      "height": 900,
+      "bytes": 101364,
+      "sha256": "a2fc66e459653543d3ff76c88b235ed76e3f02fcdeaaecb9ad728165dc97b443",
+      "gitBlobSha1": "ca8d23517a392dde794f13ec74fa380d83a449e8",
+      "sourceSha256": "c95cc33d15ca7f130cbebef82ebf4116585c224b8ae7b4135b75ce74689d3f5b",
+      "sourceDimensions": [
+        1122,
+        1402
+      ],
+      "webpQuality": 89,
+      "generationId": null,
+      "exportId": "3cb7d485-b5eb-4cc3-99d1-212b18855ad3",
+      "status": "candidate",
+      "review": {
+        "status": "passed",
+        "summary": "Вид сверху на короткую кирпичную лестницу, целую дверь, шкафчик и будку за перегородкой. Улицы и витрины не видно."
+      }
+    },
+    {
+      "id": "B07a",
+      "path": "assets/case003/scenes/case003-b07a.webp",
+      "category": "additional",
+      "section": "II",
+      "title": "Окно напротив",
+      "encoding": "WebP",
+      "color": "RGB",
+      "width": 720,
+      "height": 900,
+      "bytes": 79268,
+      "sha256": "82463e03d656bc56e0b5f6f1bfc0c3276abc222703692e7c2a49ea356b8758a2",
+      "gitBlobSha1": "ad66f4b50e8bf36c25968c9bfb0ce2587d762924",
+      "sourceSha256": "a81d86ae71a3859c842f3dead73dc97f5d629823bcd3ada948f88b92a2b7b4d4",
+      "sourceDimensions": [
+        1122,
+        1402
+      ],
+      "webpQuality": 89,
+      "generationId": null,
+      "exportId": "cd976a58-9975-4ace-88f7-2c89b96c978e",
+      "status": "candidate",
+      "review": {
+        "status": "passed",
+        "summary": "Повторный кадр снят сбоку с нижней площадки. Виден вход и перегородка с будкой, витрина скрыта. Композиция отличается от вида сверху в B07."
+      }
+    },
+    {
+      "id": "B08",
+      "path": "assets/case003/scenes/case003-b08.webp",
+      "category": "main",
+      "section": "II",
+      "title": "Будка сторожа",
+      "encoding": "WebP",
+      "color": "RGB",
+      "width": 720,
+      "height": 900,
+      "bytes": 93590,
+      "sha256": "4dc1425c92b28fa3837460daa201ff93abd1a8f59c542da43ed6884f25a47902",
+      "gitBlobSha1": "f6f7bf2eb0d59b08ced8fc47718d18edfb6a4366",
+      "sourceSha256": "c1d02f2e989cc1167b25063abccbeb448437b06eeb6eb1b592349462678f02a8",
+      "sourceDimensions": [
+        1122,
+        1402
+      ],
+      "webpQuality": 89,
+      "generationId": null,
+      "exportId": "fd48a47b-8800-4aaf-876b-ebfa295fc0a0",
+      "status": "candidate",
+      "review": {
+        "status": "passed",
+        "summary": "Пустая тесная будка за деревянной перегородкой. Открытый журнал обхода и кружка с осадком под мутным окном."
+      }
+    },
+    {
+      "id": "B09",
+      "path": "assets/case003/scenes/case003-b09.webp",
+      "category": "main",
+      "section": "II",
+      "title": "Другой владелец",
+      "encoding": "WebP",
+      "color": "RGB",
+      "width": 720,
+      "height": 900,
+      "bytes": 120112,
+      "sha256": "80b82cff884a241a824749ba35f0d9674d50dfd65695b1788d15807ae70a3677",
+      "gitBlobSha1": "5fe0ef659f0c3217286d15cf914232ece0967661",
+      "sourceSha256": "84978949408181c1044b8beb82cf32324c77e4ebec95ca497dc0082346b2b9a5",
+      "sourceDimensions": [
+        1122,
+        1402
+      ],
+      "webpQuality": 89,
+      "generationId": null,
+      "exportId": "febff9c3-f79d-46af-82ad-b7e956f01323",
+      "status": "candidate",
+      "review": {
+        "status": "passed",
+        "summary": "Неназванный владелец мнёт шляпу и рисует примету на бумаге. Лицо за кадром, самих часов нет."
+      }
+    },
+    {
+      "id": "B10",
+      "path": "assets/case003/scenes/case003-b10.webp",
+      "category": "main",
+      "section": "II",
+      "title": "Закрыть поиски",
+      "encoding": "WebP",
+      "color": "RGB",
+      "width": 720,
+      "height": 900,
+      "bytes": 82352,
+      "sha256": "9c3f873fd53edc1de4b2a2824ae9b053cc41ed4563d5aaab5a99fef25a285d0f",
+      "gitBlobSha1": "746131eec56eb789149f19443ba6b7979016816c",
+      "sourceSha256": "53ae6861258650fff64259305622371c03c232437924c6464099964eab889cb9",
+      "sourceDimensions": [
+        1122,
+        1402
+      ],
+      "webpQuality": 89,
+      "generationId": null,
+      "exportId": "3c6b93b8-eae3-406b-a3ae-e553d2470479",
+      "status": "candidate",
+      "review": {
+        "status": "passed",
+        "summary": "Белл раскрывает ящик с инструментами и закрытым футляром. Тайное отделение и его содержимое ещё не показаны."
+      }
+    },
+    {
+      "id": "C01",
+      "path": "assets/case003/scenes/case003-c01.webp",
+      "category": "main",
+      "section": "III",
+      "title": "Футляр Коула",
+      "encoding": "WebP",
+      "color": "RGB",
+      "width": 720,
+      "height": 900,
+      "bytes": 119826,
+      "sha256": "2abd649fe23fbc804182c5347899a532619261445417d3c1161aed6344d6cfa3",
+      "gitBlobSha1": "ea06636662aa4ea75851515afe00c4af893df078",
+      "sourceSha256": "13d73c14ccd316c673e8b56dd4ae037513875052498f2d68dc587866f295497b",
+      "sourceDimensions": [
+        1122,
+        1402
+      ],
+      "webpQuality": 89,
+      "generationId": null,
+      "exportId": "894b6178-b0bb-4de0-bb12-c6322bcb12c4",
+      "status": "candidate",
+      "review": {
+        "status": "passed",
+        "summary": "Двойное картонное дно футляра приподнято, видны тонкие листы и потёртая линейка. Детали записей скрыты."
+      }
+    },
+    {
+      "id": "C01a",
+      "path": "assets/case003/scenes/case003-c01a.webp",
+      "category": "additional",
+      "section": "III",
+      "title": "Ненаписанное письмо",
+      "encoding": "WebP",
+      "color": "RGB",
+      "width": 720,
+      "height": 900,
+      "bytes": 97002,
+      "sha256": "a1d7ceeb54be3d6bf004828f82d77f0b5061bc5a6e635e3deae2d2daa0d994f8",
+      "gitBlobSha1": "42967a09fc20aa8c843677372c4ac0995e7afc02",
+      "sourceSha256": "80b0320384eaa59aec85aade97454aa7a3d1f13efeebd1acab1aaf543757983e",
+      "sourceDimensions": [
+        1122,
+        1402
+      ],
+      "webpQuality": 89,
+      "generationId": null,
+      "exportId": "b037478b-f6fa-44e0-a6e1-c8bbda73691e",
+      "status": "candidate",
+      "review": {
+        "status": "passed",
+        "summary": "Черновик без адреса, прерванные строки и чернильное пятно в складке футляра. Низкий боковой ракурс вместо осмотра дна."
+      }
+    },
+    {
+      "id": "C02",
+      "path": "assets/case003/scenes/case003-c02.webp",
+      "category": "main",
+      "section": "III",
+      "title": "Сопоставление книг",
+      "encoding": "WebP",
+      "color": "RGB",
+      "width": 720,
+      "height": 900,
+      "bytes": 108562,
+      "sha256": "b310eab819dbea2eea912c6fd2678d34778bba889fef25fae1d167c139354afb",
+      "gitBlobSha1": "e99b29930956949e76613eabf6a113470278b2f1",
+      "sourceSha256": "fd80d2b64358f79c988df71e28210e28c8bb4eb7c1ab4d914ee5c0e2608db048",
+      "sourceDimensions": [
+        1122,
+        1402
+      ],
+      "webpQuality": 89,
+      "generationId": null,
+      "exportId": "b1c540a6-4e5a-4b37-925a-bb7e0c317587",
+      "status": "candidate",
+      "review": {
+        "status": "passed",
+        "summary": "Раздельные стопки документов, Белл в глубоком дверном проёме. Ни один вывод ещё не изображён подтверждённым."
+      }
+    },
+    {
+      "id": "C02a",
+      "path": "assets/case003/scenes/case003-c02a.webp",
+      "category": "additional",
+      "section": "III",
+      "title": "Человек и номер",
+      "encoding": "WebP",
+      "color": "RGB",
+      "width": 720,
+      "height": 900,
+      "bytes": 115528,
+      "sha256": "d1e8bbc3cd273270bcf9b3763fe4c480390d590fbdbfe617a9d79fc58f39b557",
+      "gitBlobSha1": "8cdaa0093ea0e3046826e775ac7c50323db385e6",
+      "sourceSha256": "6d5222b5cf963da674d5e6da6c380c45b13e50908505608d4293e94db348fb7c",
+      "sourceDimensions": [
+        1122,
+        1402
+      ],
+      "webpQuality": 89,
+      "generationId": null,
+      "exportId": "2cb05c4f-518c-42b4-b0c0-92ecb78ddc4e",
+      "status": "candidate",
+      "review": {
+        "status": "passed",
+        "summary": "Повтор: пустая разлиновка и квитанции оборотом вверх. Читаемых заголовков, имён и цифр нет."
+      }
+    },
+    {
+      "id": "C03",
+      "path": "assets/case003/scenes/case003-c03.webp",
+      "category": "main",
+      "section": "III",
+      "title": "Белл",
+      "encoding": "WebP",
+      "color": "RGB",
+      "width": 720,
+      "height": 900,
+      "bytes": 86390,
+      "sha256": "f2dac1e56edceabc623d6c00b0af025360f024531ebcd7bf4e80c1d6954b244c",
+      "gitBlobSha1": "6f251133663a9257874e3e6ab0b9723694278048",
+      "sourceSha256": "f7cea53d7af6488b41060d718ada0123cd8eebb94dcab11122f502f45adf82f2",
+      "sourceDimensions": [
+        1122,
+        1402
+      ],
+      "webpQuality": 89,
+      "generationId": null,
+      "exportId": "a838b2f6-6d55-4842-9676-3760b8f3d453",
+      "status": "candidate",
+      "review": {
+        "status": "passed",
+        "summary": "Белл в круглых очках держится за спинку стула. Верстак пуст, лица собеседника в кадре нет."
+      }
+    },
+    {
+      "id": "C03a",
+      "path": "assets/case003/scenes/case003-c03a.webp",
+      "category": "additional",
+      "section": "III",
+      "title": "Пустой верстак",
+      "encoding": "WebP",
+      "color": "RGB",
+      "width": 720,
+      "height": 900,
+      "bytes": 103806,
+      "sha256": "6d5d89b37197920e1170549f3b62f4d3a2a546001b13771fad6b7d8545574c33",
+      "gitBlobSha1": "9699f038f90e35ab56798b3d942f66d6b32d63d9",
+      "sourceSha256": "c52abeb6503d729f9ae2ea258e4102cf489f75de391ab34ffd6946dd10ed838d",
+      "sourceDimensions": [
+        1122,
+        1402
+      ],
+      "webpQuality": 89,
+      "generationId": null,
+      "exportId": "f26f46cc-8622-41fd-bbda-124fee126225",
+      "status": "candidate",
+      "review": {
+        "status": "passed",
+        "summary": "Низкий ракурс на открытую коробку с рабочей одеждой и инструментами, Белл стоит рядом. Верстак Коула пуст."
+      }
+    },
+    {
+      "id": "C04",
+      "path": "assets/case003/scenes/case003-c04.webp",
+      "category": "main",
+      "section": "III",
+      "title": "Расписка соседки",
+      "encoding": "WebP",
+      "color": "RGB",
+      "width": 720,
+      "height": 900,
+      "bytes": 111540,
+      "sha256": "079712569fbb2bc1e8119c51c4d2cf7291d40219399651aa6b4ed9c16886d230",
+      "gitBlobSha1": "d341801913a42d509eb1c528af49b85ee116b006",
+      "sourceSha256": "f0245b1367d2c28b2fcc4286a75ccfa37946918dc433e137369b5ec811b588c4",
+      "sourceDimensions": [
+        1122,
+        1402
+      ],
+      "webpQuality": 89,
+      "generationId": null,
+      "exportId": "b5aba62e-5392-4490-8111-8ace95ed60b7",
+      "status": "candidate",
+      "review": {
+        "status": "passed",
+        "summary": "Нелл держит корешок рядом с закрытой книгой заказов. Переплётная лавка и внешность по референсу A04."
+      }
+    },
+    {
+      "id": "C05",
+      "path": "assets/case003/scenes/case003-c05.webp",
+      "category": "main",
+      "section": "III",
+      "title": "Частичная реконструкция",
+      "encoding": "WebP",
+      "color": "RGB",
+      "width": 720,
+      "height": 900,
+      "bytes": 145694,
+      "sha256": "d1c6f6a796c95d37312c48115ed8c02006a0ba335604aae5ae655b60c410f8cb",
+      "gitBlobSha1": "be15fb326969c4baf4533c83573b90ca9d08ccd8",
+      "sourceSha256": "2614fd6417654ccac8151f061a0f5fd5fe65a4cf95ebd25b09a9b9c127484ec7",
+      "sourceDimensions": [
+        1122,
+        1402
+      ],
+      "webpQuality": 89,
+      "generationId": null,
+      "exportId": "63bc42f1-9aa9-44e4-bc77-77b162c64e3b",
+      "status": "candidate",
+      "review": {
+        "status": "passed",
+        "summary": "Отдельный вид улицы в сумерках. Прикрывающиеся ставни обрамляют освещённый дальний проезд."
+      }
+    },
+    {
+      "id": "D00",
+      "path": "assets/case003/scenes/case003-d00.webp",
+      "category": "main",
+      "section": "IV",
+      "title": "Последний час",
+      "encoding": "WebP",
+      "color": "RGB",
+      "width": 720,
+      "height": 900,
+      "bytes": 130230,
+      "sha256": "5c1d96c31fd7579e31ef088d1f15cc983028b751bf4f391ca3853d5c769a6320",
+      "gitBlobSha1": "fae47ee0dfcee27a63d73744cd5c8fa0c70039af",
+      "sourceSha256": "b33845194269d66d52da1e4b66b8eaec59a5ec13d662fb7b4877957e97a84bd4",
+      "sourceDimensions": [
+        1122,
+        1402
+      ],
+      "webpQuality": 89,
+      "generationId": null,
+      "exportId": "4b355a67-5630-4975-8024-bad96de5b2b9",
+      "status": "candidate",
+      "review": {
+        "status": "passed",
+        "summary": "Сумеречный вход к лестнице, знакомая дверь и будка. Замок у косяка не перекрывает проход."
+      }
+    },
+    {
+      "id": "D01",
+      "path": "assets/case003/scenes/case003-d01.webp",
+      "category": "main",
+      "section": "IV",
+      "title": "Найти сторожа",
+      "encoding": "WebP",
+      "color": "RGB",
+      "width": 720,
+      "height": 900,
+      "bytes": 96748,
+      "sha256": "40923bd0acf4f090a67c19853f5800bd85890ad46dab6ff85b2b98584fd6e45f",
+      "gitBlobSha1": "0aa8a4b533d67522a5bb47da02076d022c7f7acd",
+      "sourceSha256": "b0d99bfdf5cb6e00caed2818d4218748b84fd818f2352f1db7a028d7d58f4644",
+      "sourceDimensions": [
+        1122,
+        1402
+      ],
+      "webpQuality": 89,
+      "generationId": null,
+      "exportId": "5d725899-6adc-45db-8d38-5117bae35b7d",
+      "status": "candidate",
+      "review": {
+        "status": "passed",
+        "summary": "Марш сидит в тесной каморке, трость прислонена к стене. Видны свободный проход и единственная низкая лампа."
+      }
+    },
+    {
+      "id": "D01a",
+      "path": "assets/case003/scenes/case003-d01a.webp",
+      "category": "additional",
+      "section": "IV",
+      "title": "Почему он ушёл",
+      "encoding": "WebP",
+      "color": "RGB",
+      "width": 720,
+      "height": 900,
+      "bytes": 87710,
+      "sha256": "aa505d73873f54eac551767c501c459645be9d58c7cb198e0b636ad527bc3996",
+      "gitBlobSha1": "fabbab6e4f881282f621a48ecb40157513a0b739",
+      "sourceSha256": "0eb66c789cab0bb23cd4221f7e37a883be8d819fe6e7cb92f7d1dc3612d4ce5b",
+      "sourceDimensions": [
+        1122,
+        1402
+      ],
+      "webpQuality": 89,
+      "generationId": null,
+      "exportId": "310b5d2e-fedf-400e-80fc-c8269c640254",
+      "status": "candidate",
+      "review": {
+        "status": "passed",
+        "summary": "Крупный план рук Марша на трости в свете низкой лампы. Лица и выхода из укрытия нет."
+      }
+    },
+    {
+      "id": "D02",
+      "path": "assets/case003/scenes/case003-d02.webp",
+      "category": "main",
+      "section": "IV",
+      "title": "Предмет у тела",
+      "encoding": "WebP",
+      "color": "RGB",
+      "width": 720,
+      "height": 900,
+      "bytes": 102628,
+      "sha256": "ae6f251ab5b22407b489f7ffe0a9555f253e6b426b10c3e72c29f23b49ee9bdd",
+      "gitBlobSha1": "45f775a2f65bba9a8161d5598b2600704afadc65",
+      "sourceSha256": "a500826a4b3066e9ac11742ced693f1dcafae0e9364fd009ce299350a4d476bf",
+      "sourceDimensions": [
+        1122,
+        1402
+      ],
+      "webpQuality": 89,
+      "generationId": null,
+      "exportId": "caac5085-ff34-45dc-8767-9d0820f2c757",
+      "status": "candidate",
+      "review": {
+        "status": "passed",
+        "summary": "Стальной прижим при осмотре у верстака, фрагмент сургуча и край опечатанной папки. Никакого удара и раскрытого лица."
+      }
+    },
+    {
+      "id": "D03",
+      "path": "assets/case003/scenes/case003-d03.webp",
+      "category": "main",
+      "section": "IV",
+      "title": "Независимая расписка",
+      "encoding": "WebP",
+      "color": "RGB",
+      "width": 720,
+      "height": 900,
+      "bytes": 123662,
+      "sha256": "69fbad58e2d226f0d00b6a0bb4234fc69d3bd769c755757546c97b5c3a649886",
+      "gitBlobSha1": "af9b9bcd19725de43283090814f95b851bfd3ee7",
+      "sourceSha256": "391aa74033c9a27e7128185cd1af8e4fe2008ad5e38dfb4b37d7bfe0cab6d0b2",
+      "sourceDimensions": [
+        1122,
+        1402
+      ],
+      "webpQuality": 89,
+      "generationId": null,
+      "exportId": "465e54dc-9cb3-4f81-aa1a-26156030ad63",
+      "status": "candidate",
+      "review": {
+        "status": "passed",
+        "summary": "Повтор: корешок и схематический рисунок прижима в помещении поставщика. Людей нет, присутствие Восса не подразумевается."
+      }
+    },
+    {
+      "id": "D03a",
+      "path": "assets/case003/scenes/case003-d03a.webp",
+      "category": "main",
+      "section": "IV",
+      "title": "Ткань",
+      "encoding": "WebP",
+      "color": "RGB",
+      "width": 720,
+      "height": 900,
+      "bytes": 88230,
+      "sha256": "44709d6e1c52eed6181d277e724ec732cd051bb59692598a47ee0e7df44d2b45",
+      "gitBlobSha1": "6810b2776e567254da5c29e7b15a79952a8bd7a8",
+      "sourceSha256": "74ff0c95da0259029447f19d9b9695eb990fa31c3ea154841f7d01b8f07f11cd",
+      "sourceDimensions": [
+        1122,
+        1402
+      ],
+      "webpQuality": 89,
+      "generationId": null,
+      "exportId": "9f3dd6a0-fc18-436b-94c4-d79cef4a3f12",
+      "status": "candidate",
+      "review": {
+        "status": "passed",
+        "summary": "Малый надрыв белой манжеты Восса и отдельная зарисовка края ткани на стойке. Вмешательство и насилие не показаны."
+      }
+    },
+    {
+      "id": "D04",
+      "path": "assets/case003/scenes/case003-d04.webp",
+      "category": "main",
+      "section": "IV",
+      "title": "Защита свидетеля",
+      "encoding": "WebP",
+      "color": "RGB",
+      "width": 720,
+      "height": 900,
+      "bytes": 85722,
+      "sha256": "1bb150359f433ec0ce5c6d7270876f435951f9da40b572d71284e623ab57a8fd",
+      "gitBlobSha1": "4a1785f244476d2ab0ca779c47b92447e651a182",
+      "sourceSha256": "4b54691846fa96bcd09405f3671ed7e850a20533548361430a2f2d8d14f56502",
+      "sourceDimensions": [
+        1122,
+        1402
+      ],
+      "webpQuality": 89,
+      "generationId": null,
+      "exportId": "1d17f3c0-ad92-4c42-8780-9f8f961f9176",
+      "status": "candidate",
+      "review": {
+        "status": "passed",
+        "summary": "Вид сбоку со спины на Марша, который поднимается со стула с тростью, оставаясь в каморке. Боковая дверь приоткрыта."
+      }
+    },
+    {
+      "id": "D05",
+      "path": "assets/case003/scenes/case003-d05.webp",
+      "category": "main",
+      "section": "IV",
+      "title": "Проверить последовательность",
+      "encoding": "WebP",
+      "color": "RGB",
+      "width": 720,
+      "height": 900,
+      "bytes": 89288,
+      "sha256": "307c6458db7c2b86292d80aa4303e667e37bc24c972c2186ec57694e1323dd15",
+      "gitBlobSha1": "4159a8da6bc6d9a21bf26ba640869ae4a053a1d9",
+      "sourceSha256": "f2a867b6745fbdbedf085d06eac24691f3add0da1f3611be37e4d3c3cfac7fd0",
+      "sourceDimensions": [
+        1122,
+        1402
+      ],
+      "webpQuality": 89,
+      "generationId": null,
+      "exportId": "8ace9cf4-843c-464e-8f88-f43bf1ead688",
+      "status": "candidate",
+      "review": {
+        "status": "passed",
+        "summary": "Ночной ряд окон, дальний фонарь, тени и мокрая улица, вид через тёмную оконную раму. Силуэты не идентифицируются."
+      }
+    },
+    {
+      "id": "E00",
+      "path": "assets/case003/scenes/case003-e00.webp",
+      "category": "main",
+      "section": "V",
+      "title": "Три записки",
+      "encoding": "WebP",
+      "color": "RGB",
+      "width": 720,
+      "height": 900,
+      "bytes": 83144,
+      "sha256": "b9ac136c94cc65b390a1dee6c91686038291144ac02f66b49bddc63ad0128f5e",
+      "gitBlobSha1": "4a10bfc2f4d2adf77bd55a10ef9f643f46b02bd9",
+      "sourceSha256": "3dd8343d385a4b42bd17dbadb08d3157caf7e27fac774f3a52f17f915aa62bb0",
+      "sourceDimensions": [
+        1122,
+        1402
+      ],
+      "webpQuality": 89,
+      "generationId": null,
+      "exportId": "42bfabb4-f6fd-4059-86e9-a9024a972f3e",
+      "status": "candidate",
+      "review": {
+        "status": "passed",
+        "summary": "Три отдельные сложенные записки под настольной лампой. Выбор ещё не сделан."
+      }
+    },
+    {
+      "id": "E01",
+      "path": "assets/case003/scenes/case003-e01.webp",
+      "category": "main",
+      "section": "V",
+      "title": "Предложение Восса",
+      "encoding": "WebP",
+      "color": "RGB",
+      "width": 720,
+      "height": 900,
+      "bytes": 60412,
+      "sha256": "53baaef7c5cd5f8028bf8c7b960a32fd2fb72dce062c03e60267ec3654e8c55a",
+      "gitBlobSha1": "94c8ea7296bc8f81af0eedd92976c1f0678e68f9",
+      "sourceSha256": "0551a5696d8a38397714330ba4ac8fd10d25723838c4ff12401ce3827466e899",
+      "sourceDimensions": [
+        1122,
+        1402
+      ],
+      "webpQuality": 89,
+      "generationId": null,
+      "exportId": "7eed594a-e079-4bb6-a83b-d596ad44fa1e",
+      "status": "candidate",
+      "review": {
+        "status": "passed",
+        "summary": "Восс за строгим столом пододвигает чистый неподписанный лист. Часы под стеклянным колпаком, надрыв манжеты вне кадра."
+      }
+    },
+    {
+      "id": "E01a",
+      "path": "assets/case003/scenes/case003-e01a.webp",
+      "category": "additional",
+      "section": "V",
+      "title": "Два стула",
+      "encoding": "WebP",
+      "color": "RGB",
+      "width": 720,
+      "height": 900,
+      "bytes": 66266,
+      "sha256": "704358a8c0261d80823c23c2d1fd34e793f1e35967a8f5afc958cc7a27401845",
+      "gitBlobSha1": "160c33525561886bdca0e2adb06163030e0ec062",
+      "sourceSha256": "4fd02de212defe5fc68e11f4e838f73fecb831cdb84df40df0b74a6a0a2b1ca1",
+      "sourceDimensions": [
+        1122,
+        1402
+      ],
+      "webpQuality": 89,
+      "generationId": null,
+      "exportId": "f99b217b-a302-4467-9c24-5dd33bdffb10",
+      "status": "candidate",
+      "review": {
+        "status": "passed",
+        "summary": "Боковой план со спинками двух стульев, неподписанным листом и рукой Восса. Платёж или передача имущества отсутствуют."
+      }
+    },
+    {
+      "id": "E02",
+      "path": "assets/case003/scenes/case003-e02.webp",
+      "category": "main",
+      "section": "V",
+      "title": "Дарн и остатки партии",
+      "encoding": "WebP",
+      "color": "RGB",
+      "width": 720,
+      "height": 900,
+      "bytes": 105322,
+      "sha256": "c67c41bd2a63af64c3b89e747e54ca560f2929a0fdb8b96c503b784a2eb10106",
+      "gitBlobSha1": "4ba0404c6c2029a22b899df90a4b89cb692d6db6",
+      "sourceSha256": "dd0271029dccaf5614aa82c0c5dad629c4344fc7c5829c428defba8c2ae03565",
+      "sourceDimensions": [
+        1122,
+        1402
+      ],
+      "webpQuality": 89,
+      "generationId": null,
+      "exportId": "5b245fd6-e8ac-47e9-b9a0-189aaaa19959",
+      "status": "candidate",
+      "review": {
+        "status": "passed",
+        "summary": "Дарн показывает предметы на лотке с пустыми ячейками. Видны кольцо и раскрытые часы; имущество остаётся у Дарна."
+      }
+    },
+    {
+      "id": "E02a",
+      "path": "assets/case003/scenes/case003-e02a.webp",
+      "category": "additional",
+      "section": "V",
+      "title": "Лоток с пустотами",
+      "encoding": "WebP",
+      "color": "RGB",
+      "width": 720,
+      "height": 900,
+      "bytes": 97752,
+      "sha256": "15c1fefd94ad299b296219de26a9918551c1f783b2831cd789aaaa5a07e76ff2",
+      "gitBlobSha1": "ddd965a9c3d6d002ee74cf37e8598134b93230da",
+      "sourceSha256": "6bab1558ec86d36b5e8f0f609061b4586cee3b8a6827d12d14f5237ee9522f81",
+      "sourceDimensions": [
+        1122,
+        1402
+      ],
+      "webpQuality": 89,
+      "generationId": null,
+      "exportId": "9fd16bb4-455e-4e06-9f05-4c7f9cb23a84",
+      "status": "candidate",
+      "review": {
+        "status": "passed",
+        "summary": "Низкий ракурс вдоль пустых ячеек лотка. В ближайшей выцветшая ткань, силуэт Дарна в нерезкости."
+      }
+    },
+    {
+      "id": "E03",
+      "path": "assets/case003/scenes/case003-e03.webp",
+      "category": "main",
+      "section": "V",
+      "title": "Эш и документы",
+      "encoding": "WebP",
+      "color": "RGB",
+      "width": 720,
+      "height": 900,
+      "bytes": 106334,
+      "sha256": "14a1464d192b7027952926effa2f3f7e2b78032b7c03ff490d089a0f29204af7",
+      "gitBlobSha1": "475ad400a3f7a862200af789fea0df1dde96ca7c",
+      "sourceSha256": "5f14e479e3e04bfbb04002279c8085d04f15bbdef270a87309d95e743a9d420e",
+      "sourceDimensions": [
+        1122,
+        1402
+      ],
+      "webpQuality": 89,
+      "generationId": null,
+      "exportId": "2de22d91-c702-40a8-88be-6b47661330d0",
+      "status": "candidate",
+      "review": {
+        "status": "passed",
+        "summary": "Эш освобождает край стола, рядом открытый портфель и сохнущий жакет. Материалы ещё не приняты."
+      }
+    },
+    {
+      "id": "E03a",
+      "path": "assets/case003/scenes/case003-e03a.webp",
+      "category": "additional",
+      "section": "V",
+      "title": "Письма владельцам",
+      "encoding": "WebP",
+      "color": "RGB",
+      "width": 720,
+      "height": 900,
+      "bytes": 98416,
+      "sha256": "10739ed55f3a695b10fe6c9a912f0cbd643fdc682f7c66ee374c4d4d6f775d59",
+      "gitBlobSha1": "718f9f895651344570d476ee0fad042610646700",
+      "sourceSha256": "a1be88304c52158ae04417cc2d05d967620f363382dba6ac8daf1c427dc8860d",
+      "sourceDimensions": [
+        1122,
+        1402
+      ],
+      "webpQuality": 89,
+      "generationId": null,
+      "exportId": "c1986cb4-aa9d-4685-b390-cd0a59c78e04",
+      "status": "candidate",
+      "review": {
+        "status": "passed",
+        "summary": "Эш возле стопки конвертов, два выдвинутых конверта размечены неразборчиво. Письма ещё у Эш."
+      }
+    },
+    {
+      "id": "E04",
+      "path": "assets/case003/scenes/case003-e04.webp",
+      "category": "main",
+      "section": "V",
+      "title": "Решение о сохранении вещей",
+      "encoding": "WebP",
+      "color": "RGB",
+      "width": 720,
+      "height": 900,
+      "bytes": 121142,
+      "sha256": "c410bdd8eba89358271a40aee176bd895bfbe847efb909c2b8e08799edc39415",
+      "gitBlobSha1": "5b84d9c4bc87f7d7a1f824b9d09e17ccd934f667",
+      "sourceSha256": "bfb2d41074078669cccc95c051450b69f15a0acb3daba789f9a3a2b410bda670",
+      "sourceDimensions": [
+        1122,
+        1402
+      ],
+      "webpQuality": 89,
+      "generationId": null,
+      "exportId": "9db7592e-21ce-44e5-a00b-12bd846043a7",
+      "status": "candidate",
+      "review": {
+        "status": "passed",
+        "summary": "Сухая пустая кладовая, целый запор и чистая опись. Партия ещё не перемещена."
+      }
+    },
+    {
+      "id": "E05",
+      "path": "assets/case003/scenes/case003-e05.webp",
+      "category": "main",
+      "section": "V",
+      "title": "Последняя возможность риска",
+      "encoding": "WebP",
+      "color": "RGB",
+      "width": 720,
+      "height": 900,
+      "bytes": 147970,
+      "sha256": "542e277bc89a93d5b821f6e69ce26266127076d0d00269ed252dac44f08de75b",
+      "gitBlobSha1": "cd26dad5d249d61aef735af5a34b810bff2d502f",
+      "sourceSha256": "791aa0a134ef46edecd9a1094b1f38677a47279a89a87984f342ba16e66c3ee4",
+      "sourceDimensions": [
+        1122,
+        1402
+      ],
+      "webpQuality": 89,
+      "generationId": null,
+      "exportId": "87a0ee24-0eb3-4499-b69e-c2d6b40a351a",
+      "status": "candidate",
+      "review": {
+        "status": "passed",
+        "summary": "Закрытые ворота и далёкий силуэт за ними. Справа виден освещённый боковой выход с одной ступенью."
+      }
+    },
+    {
+      "id": "E05a",
+      "path": "assets/case003/scenes/case003-e05a.webp",
+      "category": "main",
+      "section": "V",
+      "title": "Последнее предупреждение",
+      "encoding": "WebP",
+      "color": "RGB",
+      "width": 720,
+      "height": 900,
+      "bytes": 148010,
+      "sha256": "4846966e6145b16bf2384c4f991ae10141ab308ae8549d0f8e113526049858b2",
+      "gitBlobSha1": "83c33c77749a110b888c2f036a7738c100e60ee1",
+      "sourceSha256": "66621a0c503d2a4714f52b5603c699545b420133e2343096680f8adf99bdc81c",
+      "sourceDimensions": [
+        1122,
+        1402
+      ],
+      "webpQuality": 89,
+      "generationId": null,
+      "exportId": "d415abcb-1c81-44a7-8f3b-963c7f58119c",
+      "status": "candidate",
+      "review": {
+        "status": "passed",
+        "summary": "Косой ракурс из-за кирпичной стены. Безликий дальний силуэт у ворот, справа освещённая ступень, исход выбора не показан."
+      }
+    },
+    {
+      "id": "F01",
+      "path": "assets/case003/scenes/case003-f01.webp",
+      "category": "main",
+      "section": "VI",
+      "title": "Доказательства",
+      "encoding": "WebP",
+      "color": "RGB",
+      "width": 720,
+      "height": 900,
+      "bytes": 110698,
+      "sha256": "c83adc2cdc462cc579f7287a8fa801d3307c78195667d25fe95d056b5fbc67e0",
+      "gitBlobSha1": "ee5c53c894c0703f4ff7109812464339893cf6c5",
+      "sourceSha256": "f599972268e87ebbb2235d074d534217fc10e1b616f616388480cf6241e296d1",
+      "sourceDimensions": [
+        1122,
+        1402
+      ],
+      "webpQuality": 89,
+      "generationId": null,
+      "exportId": "ec1fe71d-88e3-4385-811b-f81a81e46b55",
+      "status": "candidate",
+      "review": {
+        "status": "passed",
+        "summary": "Повтор: верхний ракурс на четыре раздельные стопки и чистый лист. Нет схемы, интерфейса и зафиксированного вывода."
+      }
+    },
+    {
+      "id": "F01a",
+      "path": "assets/case003/scenes/case003-f01a.webp",
+      "category": "additional",
+      "section": "VI",
+      "title": "Письмо без обещания",
+      "encoding": "WebP",
+      "color": "RGB",
+      "width": 720,
+      "height": 900,
+      "bytes": 99442,
+      "sha256": "57ecff0f823b184360d6b33c2bc002580347579fe259dc12997580f970fe9a8d",
+      "gitBlobSha1": "d645bda76d10d7aad0b48d8a99d9d6b60c8295a6",
+      "sourceSha256": "fc6e571e073452a6de7d01346cad9d4b811e84cf5f08b753bb58cf2cb9dfc5a9",
+      "sourceDimensions": [
+        1122,
+        1402
+      ],
+      "webpQuality": 89,
+      "generationId": null,
+      "exportId": "74a1a977-428c-49ed-9fe9-83a57e14d507",
+      "status": "candidate",
+      "review": {
+        "status": "passed",
+        "summary": "Письмо у окна на рассвете, рядом перо. Оставлено место для итога без обещания возврата."
+      }
+    },
+    {
+      "id": "F02",
+      "path": "assets/case003/scenes/case003-f02.webp",
+      "category": "main",
+      "section": "VI",
+      "title": "Доступные тактики",
+      "encoding": "WebP",
+      "color": "RGB",
+      "width": 720,
+      "height": 900,
+      "bytes": 92642,
+      "sha256": "864ed54e52d97dfaa86e8178430a87a95a5770db564b0ae9f5b2190986a67058",
+      "gitBlobSha1": "6a81a83316f714a00edcf3ad2bba2f263c637fda",
+      "sourceSha256": "b8c184134becc7bd72c2d661bd12499878a410770f4014fa47d584b2e90e4758",
+      "sourceDimensions": [
+        1122,
+        1402
+      ],
+      "webpQuality": 89,
+      "generationId": null,
+      "exportId": "a7ad7c17-fa34-4f25-9843-4145b55c8639",
+      "status": "candidate",
+      "review": {
+        "status": "passed",
+        "summary": "Широкий боковой вид на стол, собранные папки и приглушённый свет лампы. Решение ещё впереди."
+      }
+    },
+    {
+      "id": "Z01",
+      "path": "assets/case003/scenes/case003-z01.webp",
+      "category": "ending",
+      "section": "endings",
+      "title": "Вес правды",
+      "encoding": "WebP",
+      "color": "RGB",
+      "width": 720,
+      "height": 900,
+      "bytes": 109760,
+      "sha256": "be732e865d6efba2ad5a4f6f2e796f7adea1d0e9daffae88fff1d6539d87cb68",
+      "gitBlobSha1": "2c5c74941257d93f1dbddb688bf1ed12915e4a08",
+      "sourceSha256": "6ab1f5b0fc31ceb456f3ca035f41adf50489f5c64c88925850fe9da1eb9464f9",
+      "sourceDimensions": [
+        1122,
+        1402
+      ],
+      "webpQuality": 89,
+      "generationId": null,
+      "exportId": "21218c0f-dc46-4b7f-b13b-050aa80d1a12",
+      "status": "candidate",
+      "review": {
+        "status": "passed",
+        "summary": "Эш закрывает портфель с материалами. В окне рассвет и далёкие прохожие. Судебного итога и раскрытого свидетеля нет."
+      }
+    },
+    {
+      "id": "Z02",
+      "path": "assets/case003/scenes/case003-z02.webp",
+      "category": "ending",
+      "section": "endings",
+      "title": "Возвращённые имена",
+      "encoding": "WebP",
+      "color": "RGB",
+      "width": 720,
+      "height": 900,
+      "bytes": 112698,
+      "sha256": "54ce8debe926051456833f919de09fbfe4fcac85275b3f49075a66a58a4ab820",
+      "gitBlobSha1": "d26333cab344765b802b6b08e198bf3b068ddd19",
+      "sourceSha256": "3db71e1e402dd6b3bedbe41f91f174f139688279abbc2cc207c7cd3f1cfc71e0",
+      "sourceDimensions": [
+        1122,
+        1402
+      ],
+      "webpQuality": 89,
+      "generationId": null,
+      "exportId": "fda0f543-7cd4-4b89-b562-b104ca969dbd",
+      "status": "candidate",
+      "review": {
+        "status": "passed",
+        "summary": "На столе опись и свёртки с закрытым содержимым. Ладони ожидающего пусты, владельца не опознать. Кольцо и часы никому не выданы."
+      }
+    },
+    {
+      "id": "Z03",
+      "path": "assets/case003/scenes/case003-z03.webp",
+      "category": "ending",
+      "section": "endings",
+      "title": "Один виновный",
+      "encoding": "WebP",
+      "color": "RGB",
+      "width": 720,
+      "height": 900,
+      "bytes": 97456,
+      "sha256": "b8bc59058141c067b24e8a48d48c7ad8e90de7e9b310df0478cceebb2492ef89",
+      "gitBlobSha1": "3032d6b6ca6764dbe5d34a90ccaee89a8e3ea7bf",
+      "sourceSha256": "0d071f9a978c653a4f9517e4af23376cb86533a5667ed3701587cca7847a1d70",
+      "sourceDimensions": [
+        1122,
+        1402
+      ],
+      "webpQuality": 89,
+      "generationId": null,
+      "exportId": "0961bfeb-8ac9-4a70-980c-851a6a01d30d",
+      "status": "candidate",
+      "review": {
+        "status": "passed",
+        "summary": "Закрытая папка, квитанция и край сумки Клары. Другие материалы и лицо Клары отсутствуют."
+      }
+    },
+    {
+      "id": "Z04",
+      "path": "assets/case003/scenes/case003-z04.webp",
+      "category": "ending",
+      "section": "endings",
+      "title": "Сделка на весах",
+      "encoding": "WebP",
+      "color": "RGB",
+      "width": 720,
+      "height": 900,
+      "bytes": 68692,
+      "sha256": "c5e1609cb373a506afe7f1c26672eed9325338ac7935140499721ced87ccba03",
+      "gitBlobSha1": "f36a94499ae56ad728939ee796af9c1f3bd0f748",
+      "sourceSha256": "04a1af371cead9bbfed7230445b1d6d02d9aae060532e0a9af0eba05d6c4bb6d",
+      "sourceDimensions": [
+        1122,
+        1402
+      ],
+      "webpQuality": 89,
+      "generationId": null,
+      "exportId": "a1088001-af9c-40fc-a982-4675b77d6186",
+      "status": "candidate",
+      "review": {
+        "status": "passed",
+        "summary": "Погашенная лампа, часы под колпаком и сложенное обязательство. Платёж и выдача вещей отсутствуют."
+      }
+    },
+    {
+      "id": "Z05",
+      "path": "assets/case003/scenes/case003-z05.webp",
+      "category": "ending",
+      "section": "endings",
+      "title": "Чужой капитал",
+      "encoding": "WebP",
+      "color": "RGB",
+      "width": 720,
+      "height": 900,
+      "bytes": 102592,
+      "sha256": "7c512c6ef883cad85aab7a6d4cb64008c3469bd1f0ae181a6038d9ef8623a8ce",
+      "gitBlobSha1": "09e1fc99fbafaf8b59a45c850bb07a0e92d1b6af",
+      "sourceSha256": "3b1400ca9a3d66c985c93319af91939a7ed04350193728bad1a92f2d8c112233",
+      "sourceDimensions": [
+        1122,
+        1402
+      ],
+      "webpQuality": 89,
+      "generationId": null,
+      "exportId": "c7bace9f-3cf8-4229-87a4-e34eae2f2e85",
+      "status": "candidate",
+      "review": {
+        "status": "passed",
+        "summary": "Дарн закрывает книгу у оставшейся партии. Руки без перчаток, силуэты ожидающих за мокрым стеклом. Опознаваемого игрока нет."
+      }
+    },
+    {
+      "id": "Z06",
+      "path": "assets/case003/scenes/case003-z06.webp",
+      "category": "ending",
+      "section": "endings",
+      "title": "Пустые руки",
+      "encoding": "WebP",
+      "color": "RGB",
+      "width": 720,
+      "height": 900,
+      "bytes": 89672,
+      "sha256": "b571d06af297e1eefa88aed7f6c0ddc3e774d995f1468d930e57ef0907359bd5",
+      "gitBlobSha1": "a5beed104acdd72469524387de069eb64ebaeff2",
+      "sourceSha256": "577ab1d562ecde30b8f66cad6685bdc6bb4535e45b14e93793ab15d72e63891c",
+      "sourceDimensions": [
+        1122,
+        1402
+      ],
+      "webpQuality": 89,
+      "generationId": null,
+      "exportId": "69b840bf-691e-40c8-a752-8118afd1edbc",
+      "status": "candidate",
+      "review": {
+        "status": "passed",
+        "summary": "Пустой верстак Коула в закрытой мастерской. Холодная утренняя полоска света; людей и нового следа нет."
+      }
+    },
+    {
+      "id": "Z07",
+      "path": "assets/case003/scenes/case003-z07.webp",
+      "category": "ending",
+      "section": "endings",
+      "title": "Последняя оценка",
+      "encoding": "WebP",
+      "color": "RGB",
+      "width": 720,
+      "height": 900,
+      "bytes": 187728,
+      "sha256": "76afb6379873fa9e77a63674d3c1097410fb005746faea22163a44d12088f394",
+      "gitBlobSha1": "de729d6c8121d46d62356efc35a16933b4caba18",
+      "sourceSha256": "d4ea674350b00a5f0d20b364d1a33812602546f538a1c9ae48e8d00ec2ee7fea",
+      "sourceDimensions": [
+        1122,
+        1402
+      ],
+      "webpQuality": 89,
+      "generationId": null,
+      "exportId": "3865114e-50c2-4090-b3cf-1ab13f9f5a5a",
+      "status": "candidate",
+      "review": {
+        "status": "passed",
+        "summary": "Пустой боковой проход после события. Сохранилась география двора, нет тела, героя, оружия и насилия в кадре."
+      }
+    },
+    {
+      "id": "HJ01",
+      "path": "assets/case003/scenes/case003-hj01.webp",
+      "category": "hero",
+      "section": "heroes",
+      "title": "Разговор без угроз",
+      "encoding": "WebP",
+      "color": "RGB",
+      "width": 720,
+      "height": 900,
+      "bytes": 82830,
+      "sha256": "089189e04ccbd9fc4351d1a67d33eb260ad1dc6703be12c53f11272be0925d22",
+      "gitBlobSha1": "ac6fdb1fabaadb55f068566d786aba6b0aaea082",
+      "sourceSha256": "a709635e39558f4d9989238b3ad01d9000a405220924844c9b7103a65c6be883",
+      "sourceDimensions": [
+        1122,
+        1402
+      ],
+      "webpQuality": 89,
+      "generationId": null,
+      "exportId": "b88e8855-7e00-41f2-8dc8-1191176db7f1",
+      "status": "candidate",
+      "review": {
+        "status": "passed",
+        "summary": "Повтор: близкий боковой ракурс, Марш сидит, расслабленные пальцы на трости. Открытый выход свободен, собеседник вне кадра."
+      }
+    },
+    {
+      "id": "HJ02",
+      "path": "assets/case003/scenes/case003-hj02.webp",
+      "category": "hero",
+      "section": "heroes",
+      "title": "Вывести свидетеля",
+      "encoding": "WebP",
+      "color": "RGB",
+      "width": 720,
+      "height": 900,
+      "bytes": 107786,
+      "sha256": "3e3dbc799b42c2e6bdd8c07fbd186eadc20e310d29a294b7b783de22ef8980e4",
+      "gitBlobSha1": "13068939bdaa562c149d0ecce0dccb1e590642ea",
+      "sourceSha256": "84c64bb379382e80edea0b0003d4b605c91471109dae87f71623f576b68ad919",
+      "sourceDimensions": [
+        1122,
+        1402
+      ],
+      "webpQuality": 89,
+      "generationId": null,
+      "exportId": "45105261-2676-49b3-8e84-50299dcafe53",
+      "status": "candidate",
+      "review": {
+        "status": "passed",
+        "summary": "Марш у боковой двери с тростью, обе ноги внутри, двор пуст. Сопровождение и защита ещё не состоялись."
+      }
+    },
+    {
+      "id": "HJ03",
+      "path": "assets/case003/scenes/case003-hj03.webp",
+      "category": "hero",
+      "section": "heroes",
+      "title": "Человек важнее погони",
+      "encoding": "WebP",
+      "color": "RGB",
+      "width": 720,
+      "height": 900,
+      "bytes": 155714,
+      "sha256": "612ad639611afd122322f09f43a200115fdd6b6868316cff839b54db01677504",
+      "gitBlobSha1": "a0404deb51e8bb0068747c87f02464a7c484ed1e",
+      "sourceSha256": "dc704f4e232d690505ef07b6914df909b74d15a75623be6d704e136771eec24a",
+      "sourceDimensions": [
+        1122,
+        1402
+      ],
+      "webpQuality": 89,
+      "generationId": null,
+      "exportId": "3217079a-e1b6-44de-8eb3-ede273dcf16d",
+      "status": "candidate",
+      "review": {
+        "status": "passed",
+        "summary": "Через боковой выход видна освещённая улица, тёмные ворота остаются у края кадра. Погони нет."
+      }
+    },
+    {
+      "id": "HF01",
+      "path": "assets/case003/scenes/case003-hf01.webp",
+      "category": "hero",
+      "section": "heroes",
+      "title": "Незаметная запись",
+      "encoding": "WebP",
+      "color": "RGB",
+      "width": 720,
+      "height": 900,
+      "bytes": 116680,
+      "sha256": "99d82004166750ba6d876be1cf602d84cd1fd033289c6f08f43824d56665b6e4",
+      "gitBlobSha1": "905256f58773d28328bbab8de134cdf048c74cbc",
+      "sourceSha256": "be791c4edadb92b774c058613725c0df56ba2b85635fd1f247c33928c78e17ca",
+      "sourceDimensions": [
+        1122,
+        1402
+      ],
+      "webpQuality": 89,
+      "generationId": null,
+      "exportId": "fb8b2e74-1a23-4507-b7b5-496041d76e12",
+      "status": "candidate",
+      "review": {
+        "status": "passed",
+        "summary": "Следы на камне от будки к короткой лестнице. Деревянная перегородка узнаваема, повреждений и витрины не видно."
+      }
+    },
+    {
+      "id": "HF02",
+      "path": "assets/case003/scenes/case003-hf02.webp",
+      "category": "hero",
+      "section": "heroes",
+      "title": "Старый футляр",
+      "encoding": "WebP",
+      "color": "RGB",
+      "width": 720,
+      "height": 900,
+      "bytes": 105738,
+      "sha256": "ea15b217c5bcfba3d8e02118f68971d1c4914c064fa0066a2839c6ddbd6e7a38",
+      "gitBlobSha1": "269b8753b620dda8ac7c7e7720a3c119515db7f5",
+      "sourceSha256": "2243f0a8627fbae4566c973d94d2c28104c3000690d3abd1a295925907358630",
+      "sourceDimensions": [
+        1122,
+        1402
+      ],
+      "webpQuality": 89,
+      "generationId": null,
+      "exportId": "c6e9a281-eaf3-470f-abb9-2730fcd6c255",
+      "status": "candidate",
+      "review": {
+        "status": "passed",
+        "summary": "Ракурс сбоку выделяет потёртое крепление футляра и угол картона у линейки. Содержимое скрыто."
+      }
+    },
+    {
+      "id": "HF03",
+      "path": "assets/case003/scenes/case003-hf03.webp",
+      "category": "hero",
+      "section": "heroes",
+      "title": "Разговор о цене",
+      "encoding": "WebP",
+      "color": "RGB",
+      "width": 720,
+      "height": 900,
+      "bytes": 84576,
+      "sha256": "e98cbdab062e773ca0b23e0661484684fd2722a0d0c748778ff8a1148b4cea9e",
+      "gitBlobSha1": "f3b9184a8b5787f260bb3c330e96f371aa45a167",
+      "sourceSha256": "29368044aef2ea7efdca91048a746b1840f836a6c5da26e87ed0b40923a79036",
+      "sourceDimensions": [
+        1122,
+        1402
+      ],
+      "webpQuality": 89,
+      "generationId": null,
+      "exportId": "c66d9e99-a18a-404b-a07d-7a93123c469d",
+      "status": "candidate",
+      "review": {
+        "status": "passed",
+        "summary": "Рука Дарна рядом с меткой коробки; фокус на реакции, подписи и передачи вещей нет."
+      }
+    },
+    {
+      "id": "HE01",
+      "path": "assets/case003/scenes/case003-he01.webp",
+      "category": "hero",
+      "section": "heroes",
+      "title": "Зафиксировать раму",
+      "encoding": "WebP",
+      "color": "RGB",
+      "width": 720,
+      "height": 900,
+      "bytes": 153442,
+      "sha256": "2ba081533cb0ccf5c430237910b92f62201690b4afe912830dc6f1ebdd51a8fc",
+      "gitBlobSha1": "cfaeffd0a65a7fa3f6e356a148b5e63c9af63047",
+      "sourceSha256": "e856e76121ba7a82e420c6bb7672fafeb390d067fb296c3f0daa8aa87d91617c",
+      "sourceDimensions": [
+        1122,
+        1402
+      ],
+      "webpQuality": 89,
+      "generationId": null,
+      "exportId": "a1cc765d-ced6-40d5-851e-1d8813d429ed",
+      "status": "candidate",
+      "review": {
+        "status": "passed",
+        "summary": "Зарисовка рамы лежит на подоконнике с осколками. Через окно видна переплётная лавка."
+      }
+    },
+    {
+      "id": "HE02",
+      "path": "assets/case003/scenes/case003-he02.webp",
+      "category": "hero",
+      "section": "heroes",
+      "title": "Дать Иде договорить",
+      "encoding": "WebP",
+      "color": "RGB",
+      "width": 720,
+      "height": 900,
+      "bytes": 82208,
+      "sha256": "e2c2ac4df8f72c4ad388fe06668050816a7705790e98d495b7e390f413d1058b",
+      "gitBlobSha1": "de1cb888bab0ee4b9f7024ecf5a2af17ba58409b",
+      "sourceSha256": "b33979e898db02e50a48a3dd72bae6d7a27e9d79d47342d202c412a22813c93b",
+      "sourceDimensions": [
+        1122,
+        1402
+      ],
+      "webpQuality": 89,
+      "generationId": null,
+      "exportId": "28f53e08-ae05-4680-bdd0-50b672a73e63",
+      "status": "candidate",
+      "review": {
+        "status": "passed",
+        "summary": "Ида стоит у приоткрытой двери с открытой ведомостью. Внешность, свет с лестницы и небольшая комната совпадают с B03."
+      }
+    },
+    {
+      "id": "HE03",
+      "path": "assets/case003/scenes/case003-he03.webp",
+      "category": "hero",
+      "section": "heroes",
+      "title": "Независимый отчёт",
+      "encoding": "WebP",
+      "color": "RGB",
+      "width": 720,
+      "height": 900,
+      "bytes": 91410,
+      "sha256": "8c81f84ec6b6169f1f96359599594ad25b40d217274a9de256fcc5db41dc57fd",
+      "gitBlobSha1": "b45b5ff850ce54c9eea4e582b80d225990bcb4e2",
+      "sourceSha256": "388c225055365ac6bda9fc8962b6dc6fb1ff3c6f97c4e7386f14313a905ab2a3",
+      "sourceDimensions": [
+        1122,
+        1402
+      ],
+      "webpQuality": 89,
+      "generationId": null,
+      "exportId": "1045e413-4804-4ab4-b94e-e7ec8af03115",
+      "status": "candidate",
+      "review": {
+        "status": "passed",
+        "summary": "Три листа отчёта разложены отдельно. Эш читает, портфель открыт, материалы ещё не переданы."
+      }
+    },
+    {
+      "id": "HV01",
+      "path": "assets/case003/scenes/case003-hv01.webp",
+      "category": "hero",
+      "section": "heroes",
+      "title": "Долги Белла",
+      "encoding": "WebP",
+      "color": "RGB",
+      "width": 720,
+      "height": 900,
+      "bytes": 89658,
+      "sha256": "bb91b1991cb1e44f676ca26e0958116bc5cc3a0570deba1873f3cf0527b350c2",
+      "gitBlobSha1": "08b6471bd615a23bcdc51f979ab2a4725c6cc0b8",
+      "sourceSha256": "54d6ac8471a72e89ec18bd6d88da053a51af0a58aa00951658a6ce09c5e924bb",
+      "sourceDimensions": [
+        1122,
+        1402
+      ],
+      "webpQuality": 89,
+      "generationId": null,
+      "exportId": "d1c3a06a-b8ae-4a3f-a1f3-49af5a0ac17c",
+      "status": "candidate",
+      "review": {
+        "status": "passed",
+        "summary": "Белл сидит у верстака в холодном боковом свете, рядом книга и корешки. Дистанция отличается от сцены C03."
+      }
+    },
+    {
+      "id": "HV02",
+      "path": "assets/case003/scenes/case003-hv02.webp",
+      "category": "hero",
+      "section": "heroes",
+      "title": "Условия договора",
+      "encoding": "WebP",
+      "color": "RGB",
+      "width": 720,
+      "height": 900,
+      "bytes": 81986,
+      "sha256": "369195d5e87ef5982768ea6fde0ee2e952be752921e98fef0b866179573e724f",
+      "gitBlobSha1": "cd938e18d1f28a2ca6631d82375a38bf49e49ad9",
+      "sourceSha256": "25ed12a7a2d84c0a404bd51739e2727f11a9690ab9be818400d8764e9294bdc0",
+      "sourceDimensions": [
+        1122,
+        1402
+      ],
+      "webpQuality": 89,
+      "generationId": null,
+      "exportId": "f4038979-bd1a-4082-8af9-6c9b8a575ba5",
+      "status": "candidate",
+      "review": {
+        "status": "passed",
+        "summary": "Договор на переднем плане, Ида в глубине кассового окна смотрит на отдельную ведомость. Передача вещей и подпись отсутствуют."
+      }
+    },
+    {
+      "id": "HV03",
+      "path": "assets/case003/scenes/case003-hv03.webp",
+      "category": "hero",
+      "section": "heroes",
+      "title": "Цена обязательства",
+      "encoding": "WebP",
+      "color": "RGB",
+      "width": 720,
+      "height": 900,
+      "bytes": 74112,
+      "sha256": "55979150fe394e32957dbe9e02a2ce5a49d03f56e403212aa6b274981150f3b2",
+      "gitBlobSha1": "d42c4cc971028f547094cbb1f6036889402d8f56",
+      "sourceSha256": "df5bbd9da5b2c678f4f94b5863b7f8df03418b2f12008bdabcd33b37dbbbfd26",
+      "sourceDimensions": [
+        1122,
+        1402
+      ],
+      "webpQuality": 89,
+      "generationId": null,
+      "exportId": "f692a397-b168-42e5-b151-6ee5067dcc52",
+      "status": "candidate",
+      "review": {
+        "status": "passed",
+        "summary": "Восс наблюдает за чистым листом, часы под колпаком у руки. Сделка не заключена, повреждение манжеты вне поля зрения."
+      }
+    },
+    {
+      "id": "HS01",
+      "path": "assets/case003/scenes/case003-hs01.webp",
+      "category": "hero",
+      "section": "heroes",
+      "title": "Механизм двери",
+      "encoding": "WebP",
+      "color": "RGB",
+      "width": 720,
+      "height": 900,
+      "bytes": 99834,
+      "sha256": "776a1db6d4546ce4f6e88b9df8cab5c5d29a1811ddd02ee531c6132e2c5b3a8a",
+      "gitBlobSha1": "2f66368fc82877bbd68767d669092d650baaae1a",
+      "sourceSha256": "9c515f48c3cf8868019d450e2e0c3869c3928ce35964a57664db42c480ca208b",
+      "sourceDimensions": [
+        1122,
+        1402
+      ],
+      "webpQuality": 89,
+      "generationId": null,
+      "exportId": "07ef9c59-6f27-462d-a90b-bb09c704c3b4",
+      "status": "candidate",
+      "review": {
+        "status": "passed",
+        "summary": "Целая щеколда на исходной деревянной двери, никакая деталь не снята."
+      }
+    },
+    {
+      "id": "HS02",
+      "path": "assets/case003/scenes/case003-hs02.webp",
+      "category": "hero",
+      "section": "heroes",
+      "title": "Личный знак",
+      "encoding": "WebP",
+      "color": "RGB",
+      "width": 720,
+      "height": 900,
+      "bytes": 142582,
+      "sha256": "b26c1ead8125f170fb7a72ad5507f297ac47ccf7583503bfada32843472b64f3",
+      "gitBlobSha1": "54f04aef5fc1cabff04904376fcf2e50b6e2d5a5",
+      "sourceSha256": "d1ce81e4ebfbc17bbebc87a8eb8d43bd68cb560722ab5c82c26aa9827a9f08dd",
+      "sourceDimensions": [
+        1122,
+        1402
+      ],
+      "webpQuality": 89,
+      "generationId": null,
+      "exportId": "e272aee9-8f20-4a8e-87a8-b0d5dae003d2",
+      "status": "candidate",
+      "review": {
+        "status": "passed",
+        "summary": "Рисунок старой отметки, лупа и рабочие инструменты. Физического кольца нет."
+      }
+    },
+    {
+      "id": "HS03",
+      "path": "assets/case003/scenes/case003-hs03.webp",
+      "category": "hero",
+      "section": "heroes",
+      "title": "Безопасная кладовая",
+      "encoding": "WebP",
+      "color": "RGB",
+      "width": 720,
+      "height": 900,
+      "bytes": 116034,
+      "sha256": "edb89390c281902659ac75e88a9dd67cd3fa071a49d4c588b732d49ddc0e365e",
+      "gitBlobSha1": "e78dd92e4941982794334ce8bbbf027b7f80fb42",
+      "sourceSha256": "85d596217dac2b2a701cf93a363f22b0938c894c3dd39e7ee8793fc92d575f18",
+      "sourceDimensions": [
+        1122,
+        1402
+      ],
+      "webpQuality": 89,
+      "generationId": null,
+      "exportId": "d203b651-cc3d-44e0-b4d5-4c897f361db6",
+      "status": "candidate",
+      "review": {
+        "status": "passed",
+        "summary": "Сухие пустые полки, целый запор и место для описи. Хранение ещё не началось."
+      }
+    }
+  ]
+}
