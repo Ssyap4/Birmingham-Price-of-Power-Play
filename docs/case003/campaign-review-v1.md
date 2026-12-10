@@ -1,0 +1,20 @@
+# CASE003 campaign integration — independent review and polish 1
+
+Reviewed Codex Sol 6.2 commit: 1e6431e8dbeeec467304ecde195748510737413e. Branch feat/case003-campaign-integration-v1. Main/V107 remains 3202991bac2bfb86cc3cec151f7b8026c5a19172. GitHub Actions 48522793639 independently verified success on exact reviewed commit; logs confirm both browser engines, all three viewport routes, Z01/Z02/Z07 full routes, seven final actions, recovery and file://. The original 125-test report is Codex's aggregate, not a new independent full run.
+
+Local First: original Windows repository D:/BirminghamDev/repository, not Desktop. Synchronized clean checkout to the exact candidate before editing. Existing detached QA worktree D:/BirminghamDev/case003-integration-qa left intact as the prior revision. Reviewed screenshots of actual candidate briefing, opening, reading, collection and profile; visual language aligns with V107. Reviewed new screenshots of opening, incomplete report and successful report after polish. No new game mechanics or art.
+
+Changes:
+1. Reproduced standalone Case002 Safari packaging failure: missing campaign-visual-language-v1.css. Added exact shared stylesheet to isolated package and byte equality assertion. Ignore generated Case002 distribution (not a tracked file).
+2. Criminal archive old text assertion expected "10 завершённых попыток" while current UI uses separate attempt summary and paginated count. Updated assertions to verify actual 10 total, ten records, CR01 filter two rows, pagination disabled, nested report disclosure, exact common archive count of 10/40 and ten earned seals. No criminal runtime change. Reusable helper and focused browser test with ten genuine engine-generated validated terminal fixtures. Old entire mobile_browser.py suite not rerun; focused same contract passes and full prior unified CI is distinct.
+3. CASE003 "В безопасности: 0" shown before relevant narrative events was ambiguous and implied a mechanic. Hide it until witnessProtected actually exists, show plain confirmed status; final report contains two numeric metrics and optional textual consequence. Test initial hidden state and flag-dependent final rendering. No changes to engine, graph, screenplay, save schema, rewards, audio or approved art.
+4. Existing Case003 campaign workflow now runs standalone Case002 build/integrity and focused legacy packaging/archive test. New workflow run on push must be checked separately.
+
+Independent local results on Alina-PC:
+- Case002 standalone build PASS (89 illustrated scenes, 102 WebPs, ten NPCs, five heroes, 144 files, 16.7 MiB); standalone integrity PASS, 28 references, byte-exact shared stylesheet.
+- Unified build PASS (743 files, 494 staged references, 76.87 MiB Windows checkout); Case003 browser data and all 83 approved WebPs verified; unified package integrity PASS; Node Case003 28/28.
+- Focused legacy test python tests/case003/legacy-packaging-review.py: Chromium and WebKit PASS (standalone actual start, common CSS token, validated ten-attempt criminal ledger, real filter and disclosure taps, common rewards and unchanged ledger bytes); exit 0.
+- Independent targeted campaign route Chromium390 and WebKit320 PASS: actual map entry, full incomplete outcome, deductions, archive, profile, resume, music and protected other-mode saves. Seven real final transitions from replay-valid fixtures at 430 px and seven duplicate checks per browser PASS; conditional witness status assertions passed; exit 0. Full three alternate/full successful/risky routes not repeated in this small polish pass; prior exact Codex CI succeeded and new workflow covers them.
+- No physical iPhone, Telegram WebView, stable merge or deployment. Local updated unified build D:/BirminghamDev/repository/campaign-unified-dist/index.html. Prior QA folder remains unchanged. This is a candidate for author review, not V107 replacement.
+
+Next: final user-facing preview (isolated staging only with approval), review on physical iPhone/Telegram if available, verify current CI and protected stable head, resolve actual user findings before release. Maintain correct original repository path.

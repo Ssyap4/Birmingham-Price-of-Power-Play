@@ -334,14 +334,17 @@
         element("p", "Этот исход впервые завершён за выбранного героя."));
       panel.append(receipt);
     }
-    const metrics = element("div", undefined, "finale-metrics");
+    const metrics = element("div", undefined, "finale-metrics case003-finale-metrics");
     for (const [label, value] of [["Собрано улик", state.evidence.length],
-      ["Доказано выводов", state.claims.length], ["В безопасности", Number(state.flags.includes("witnessProtected"))]]) {
+      ["Доказано выводов", state.claims.length]]) {
       const metric = element("div", undefined, "finale-metric");
       metric.append(element("strong", String(value)), element("span", label));
       metrics.append(metric);
     }
     panel.append(metrics);
+    if (state.flags.includes("witnessProtected")) {
+      panel.append(element("p", "Свидетель находится под защитой.", "case003-witness-status"));
+    }
     if (state.claims.length) {
       const proofs = element("div", undefined, "finale-proved-summary");
       proofs.append(element("strong", "ПОДТВЕРЖДЕНО УЛИКАМИ"));
@@ -377,7 +380,7 @@
     $("portraitLabel").textContent = state.ending ? "ИТОГ РАССЛЕДОВАНИЯ" : "ИСТОРИЯ ГЕРОЯ";
     $("pulseEvidence").textContent = "Улик: " + state.evidence.length;
     $("pulseProof").textContent = "Выводов: " + state.claims.length;
-    $("pulseSafe").textContent = "В безопасности: " + Number(state.flags.includes("witnessProtected"));
+    $("pulseSafe").hidden = !state.flags.includes("witnessProtected");
     for (const id of ["readingSceneMarker", "decisionSceneMarker", "toolsSceneMarker"]) $(id).textContent = chapter;
     $("readingScenePlace").textContent = $("decisionSceneTitle").textContent = node.title;
     $("readerBridge").textContent = state.ending ? "К ОТЧЁТУ РАССЛЕДОВАНИЯ ↓" : "К ВАРИАНТАМ ВЫБОРА ↓";

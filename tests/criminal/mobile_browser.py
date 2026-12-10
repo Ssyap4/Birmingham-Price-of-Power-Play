@@ -9,6 +9,7 @@ from functools import partial
 from threading import Thread
 from http.server import SimpleHTTPRequestHandler
 from local_http import LocalServer, tap_mission_pin
+from chronicle_contract import assert_chronicle, assert_common_rewards
 from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -458,21 +459,7 @@ def run():
                         assert value(page, "CR01")["revision"] == 1
                         touch(page, '[data-action="map"]')
                         touch(page, '[data-action="chronicle"]')
-                        assert (
-                            "10 завершённых попыток"
-                            in page.locator("#criminalScreen").inner_text()
-                        )
-                        assert page.locator(".cr-epilogue-compact").count() == 10
-                        assert page.locator(".cr-record").count() == 10
-                        touch(page, '[data-archive-mission="CR01"]')
-                        assert page.locator(".cr-record").count() == 2
-                        assert page.locator('[data-archive-mission="CR01"]').get_attribute("aria-pressed") == "true"
-                        assert page.locator('[data-archive-mission="CR01"]').evaluate("e=>document.activeElement===e")
-                        touch(page, '[data-archive-mission="all"]')
-                        assert page.locator(".cr-record").count() == 10
-                        assert page.locator('[data-action="archiveNext"]').is_disabled()
-                        touch(page, ".cr-epilogue-compact summary")
-                        assert page.locator(".cr-epilogue-compact[open]").count() == 1
+                        assert_chronicle(page, touch)
                         page.screenshot(
                             path=str(OUT / (name + "-chronicle.png")), full_page=True
                         )
@@ -485,7 +472,7 @@ def run():
                         assert page.evaluate("id => getComputedStyle(document.getElementById(id)).opacity", "campaignAchievements") == "1"
                         assert page.locator("#campaignCriminalAchievements").is_visible()
                         assert page.locator("#campaignCriminalAchievements .campaign-criminal-fold").count() >= 5
-                        assert "10 уникальных знаков" in page.locator("#campaignCriminalAchievements").inner_text()
+                        assert_common_rewards(page)
                         assert page.locator("#campaignCriminalAchievements .campaign-criminal-fold").first.is_visible()
                         page.locator("#campaignCriminalAchievements .campaign-criminal-fold summary").first.tap()
                         assert page.locator("#campaignCriminalAchievements .campaign-criminal-fold").first.locator(".campaign-criminal-seal.earned").count() == 2

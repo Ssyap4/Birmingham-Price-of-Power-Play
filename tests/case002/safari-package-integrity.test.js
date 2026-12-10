@@ -14,6 +14,9 @@ const entry="preview/case002-prototype/index.html";
 const file=p=>path.join(DIST,p);
 assert(fs.existsSync(file(entry)),"Case002 entry must be present");
 assert(fs.existsSync(file("preview/case002-prototype/style.css")),"Missing release stylesheet");
+const sharedStyle="campaign-visual-language-v1.css";
+assert(fs.readFileSync(file(sharedStyle)).equals(fs.readFileSync(path.join(ROOT,sharedStyle))),
+ "Standalone Case002 must ship the exact common visual language stylesheet");
 const start=fs.readFileSync(file("index.html"),"utf8");
 assert(start.includes('content="0;url='+entry+'"'),
  "Landing redirect must be relative for subpath HTTPS hosting");

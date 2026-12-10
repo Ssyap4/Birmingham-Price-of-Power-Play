@@ -119,6 +119,7 @@ def route(browser, origin, width, engine):
     assert page.evaluate("!BirminghamAudio.getState().playing")
     tap(page, "#begin")
     scene_image(page, "P01")
+    assert page.locator("#pulseSafe").is_hidden()
     snapshot(page, prefix, "opening")
     tap(page, "#readScene")
     assert page.locator('#sceneCast .scene-participant-portrait[src$="clara.webp"]').count() == 1
@@ -257,6 +258,9 @@ def full_routes(browser, origin, engine):
         assert page.locator("#finalePanel").get_attribute("data-ending") == ending
         state = page.evaluate("key => JSON.parse(localStorage.getItem(key)).state", SAVE + hero)
         assert state["ending"] == ending and state["history"] == actions
+        assert page.locator("#pulseSafe").is_visible() == ("witnessProtected" in state["flags"])
+        assert page.locator("#finalePanel .finale-metric").count() == 2
+        assert page.locator("#finalePanel .case003-witness-status").count() == int("witnessProtected" in state["flags"])
         tap(page, "#rewardOpen")
         snapshot(page, engine + "-390-full", ending)
         tap(page, "#finalePanel button")
@@ -312,6 +316,10 @@ def endings(browser, origin, engine):
         choose(page, case["action"])
         scene_image(page, case["ending"])
         assert page.locator("#finalePanel").get_attribute("data-ending") == case["ending"]
+        protected = "witnessProtected" in state["state"]["flags"]
+        assert page.locator("#pulseSafe").is_visible() == protected
+        assert page.locator("#finalePanel .finale-metric").count() == 2
+        assert page.locator("#finalePanel .case003-witness-status").count() == int(protected)
         assert page.locator("#caseUnlockToast").is_visible()
         tap(page, "#rewardOpen")
         snapshot(page, engine + "-430", case["ending"])
