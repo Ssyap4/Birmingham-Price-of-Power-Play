@@ -400,7 +400,8 @@ def run():
                     assert nav.locator(
                         '[data-go="evidence"]').get_attribute(
                             "data-unread")=="false"
-                    assert nav.is_hidden()
+                    assert nav.is_visible()
+                    assert quick_shade.get_attribute("data-inline")=="true"
                     page.locator(".v33-close").click()
                     assert nav.is_visible()
                     nav.locator('[data-go="deduction"]').click()
@@ -427,6 +428,8 @@ def run():
                     nav.locator('[data-go="deduction"]').click()
                     page.locator('.v33-board .v33-tile[data-id="receipt"]').click()
                     page.locator('.v33-board .v33-tile[data-id="ledger"]').click()
+                    if page.locator(".case001-check-proof").is_visible():
+                        page.locator(".case001-check-proof").click()
                     assert page.locator(".v33-result-layer").is_visible()
                     page.locator(".v33-result button").click()
                     page.wait_for_function("""() =>
@@ -439,6 +442,8 @@ def run():
                     nav.locator('[data-go="deduction"]').click()
                     page.locator('.v33-solved-board .v33-tile[data-id="receipt"]').click()
                     page.locator('.v33-solved-board .v33-tile[data-id="ledger"]').click()
+                    if page.locator(".case001-check-proof").is_visible():
+                        page.locator(".case001-check-proof").click()
                     assert page.locator(".v33-result-layer").is_visible()
                     page.keyboard.press("Escape")
                     assert page.locator(".v33-result-layer").count()==0
@@ -452,6 +457,8 @@ def run():
                     nav.locator('[data-go="deduction"]').click()
                     page.locator('.v33-solved-board .v33-tile[data-id="receipt"]').click()
                     page.locator('.v33-solved-board .v33-tile[data-id="ledger"]').click()
+                    if page.locator(".case001-check-proof").is_visible():
+                        page.locator(".case001-check-proof").click()
                     assert page.locator(".v33-result-layer").is_visible()
                     quick_shade.evaluate("""el => el.dispatchEvent(
                         new MouseEvent('click',{bubbles:true}))""")
@@ -499,31 +506,28 @@ def run():
                         shade=page.locator("#caseGame .v33-shade")
                         assert shade.is_visible()
                         board=page.locator("#caseGame .v33-window")
-                        overlay=shade.bounding_box()
-                        window=board.bounding_box()
-                        assert abs(overlay["y"])<2, name+" board offset"
-                        assert abs(overlay["height"]-790)<2, name+" board viewport height"
-                        assert window["height"]<=790
-                        assert board.evaluate(
-                            "el => el.scrollHeight > el.clientHeight"), (
-                            name+" board must remain independently scrollable")
+                        assert shade.get_attribute("data-inline")=="true"
+                        assert shade.evaluate("el=>getComputedStyle(el).position")=="relative"
+                        assert board.evaluate("el=>getComputedStyle(el).overflowY")=="visible"
+                        assert nav.is_visible()
+                        assert board.evaluate("el=>el.getBoundingClientRect().width <= innerWidth+1")
                         solved=page.locator(".v33-solved-board")
                         assert solved.evaluate(
                             "el => getComputedStyle(el).display")=="grid"
                         assert solved.locator(".v33-tile").count()==2
                         assert page.locator(".v33-board .v33-tile").count()==4
-                        assert page.locator(".case001-board-guide").is_visible()
                         page.locator('.v33-board .v33-tile[data-id="receipt"]').click()
-                        assert "ВЫБРАНО" in page.locator(
-                            ".case001-board-guide").inner_text()
+                        assert page.locator(".v33-tile[data-id=receipt]").get_attribute("aria-pressed")=="true"
+                        assert page.locator(".case001-connection-slots .is-filled").count()==1
                         page.locator('.v33-board .v33-tile[data-id="receipt"]').click()
-                        assert "Коснись улики" in page.locator(
-                            ".case001-board-guide").inner_text()
+                        assert page.locator(".case001-connection-slots .is-filled").count()==0
                         assert page.locator("#caseGame").evaluate(
                             "el => getComputedStyle(el).animationName")=="none"
-                        board.evaluate("el => el.scrollTop=el.scrollHeight")
+                        board.evaluate("el => el.lastElementChild.scrollIntoView({block:'end',behavior:'instant'})")
+                        assert nav.is_visible()
                         close=page.locator(".v33-close")
-                        assert 0<=close.bounding_box()["y"]<80
+                        close.scroll_into_view_if_needed()
+                        assert close.is_visible()
                         close.click()
                         assert shade.is_hidden()
                         assert not page.evaluate(

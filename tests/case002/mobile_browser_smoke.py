@@ -2422,6 +2422,7 @@ def main():
                         assert full_page.locator(".pair-item-hint").count() == 1
                         assert full_page.locator(".pair-connection .is-filled").count() == 1
                         full_page.locator('.pair-item[aria-pressed="false"]').first.click()
+                        full_page.locator('.pair-check-proof').click()
                         assert full_page.locator(".pair-result").is_visible()
                         assert full_page.evaluate("""() => localStorage.getItem(
                             window.BirminghamCase002Engine.SAVE_PREFIX + 'jack')""") == initial_save, (

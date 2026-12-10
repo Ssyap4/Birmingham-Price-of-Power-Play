@@ -227,6 +227,7 @@ def run():
                   Storage.prototype.setItem=function(k,v){if(k===key)throw new Error('test storage refusal');return original.call(this,k,v)};
                 }""",keys["meta"])
                 tap(page, '.v33-tile[data-id="route"]')
+                tap(page, ".case001-check-proof")
                 assert page.locator(".v33-result-status").get_attribute("data-saved")=="false"
                 assert "Не удалось сохранить" in page.locator(".v33-result-status").inner_text()
                 assert page.evaluate("k=>JSON.parse(localStorage.getItem(k)).deductions",keys["meta"])==[]
@@ -235,6 +236,7 @@ def run():
                 assert page.locator(".v33-shade").is_visible()
                 tap(page, '.v33-tile[data-id="invoice"]')
                 tap(page, '.v33-tile[data-id="route"]')
+                tap(page, ".case001-check-proof")
                 assert page.locator(".v33-result-status").get_attribute("data-saved")=="true"
                 assert page.evaluate("k=>JSON.parse(localStorage.getItem(k)).deductions",keys["meta"])==["Путь груза"]
                 tap(page, ".v33-result button")
@@ -339,7 +341,7 @@ def run():
                   for(const [key,v] of Object.entries(originals)){if(v===null)localStorage.removeItem(key);else localStorage.setItem(key,v);}
                   window.BirminghamCase.resume();
                 }""",{"k":keys,"originals":final_fixture})
-                assert page.locator("#case001QuickNav [data-go='choices']").inner_text()=="РЕШЕНИЯ"
+                assert page.locator("#case001QuickNav [data-go='choices']").inner_text()=="ВЫБОР"
                 page.wait_for_function("""()=>{const i=document.querySelector('#caseArt .case001-portrait-image');return i&&!i.hidden&&i.complete&&getComputedStyle(i).objectFit==='contain'}""")
                 # V37: the global exit no longer deletes the active investigation.
                 assert "Сбросить" in page.locator("#caseDiscardBtn").inner_text()

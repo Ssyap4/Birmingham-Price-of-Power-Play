@@ -42,15 +42,35 @@ def run(browser,engine,origin,width):
     tap(p,'[data-choice-target=widow]')
     scene_at_top(p,"#caseScene")
     raw=saved(p,"birmingham_case_smol_heath_v1_jack")
+    y=p.evaluate("scrollY")
+    tap(p,"#case001QuickNav [data-go=witnesses]")
+    assert p.locator(".v33-shade[data-inline=true] .case001-dossier-person").count()==1
+    assert p.locator("#case001QuickNav").is_visible()
+    tap(p,"#case001QuickNav [data-go=journal]")
+    assert p.locator(".case001-dossier-event").count()>=3
+    tap(p,".case001-dossier-event button")
+    assert p.locator(".v33-shade").get_attribute("data-mode")=="inventory"
+    tap(p,".case001-dossier-back")
+    assert p.locator(".v33-shade").get_attribute("data-mode")=="journal"
+    tap(p,".v33-close")
+    p.wait_for_function("y=>Math.abs(scrollY-y)<5",arg=y)
+    assert saved(p,"birmingham_case_smol_heath_v1_jack")==raw
     tap(p,"#case001QuickNav [data-go=evidence]")
     assert p.locator(".v33-shade").get_attribute("data-mode")=="inventory"
+    assert p.locator(".case-v18-middle .v33-shade").is_visible()
+    assert p.locator(".v33-shade").evaluate("e=>getComputedStyle(e).position")=="relative"
+    assert p.locator(".v33-window").evaluate("e=>getComputedStyle(e).overflowY")=="visible"
     assert p.locator(".v33-tile .v33-clue-fact").first.is_visible()
     snap(p,f"{engine}-{width}-001-evidence")
     tap(p,".v33-tile")
     assert p.locator(".v33-shade").get_attribute("data-mode")=="deduction"
     assert p.locator(".v33-tile[aria-pressed=true]").count()==1
     snap(p,f"{engine}-{width}-001-board")
+    meta=saved(p,"birmingham_case_v20_findings_jack")
     tap(p,".v33-tile[data-id=key]")
+    assert p.locator(".v33-tile[aria-pressed=true]").count()==2
+    assert saved(p,"birmingham_case_v20_findings_jack")==meta
+    tap(p,".case001-check-proof")
     assert p.locator(".v33-result-status").get_attribute("data-saved")=="true"
     assert p.evaluate("JSON.parse(localStorage.getItem('birmingham_case_v20_findings_jack')).deductions.length")==1
     tap(p,".v33-result button")
@@ -68,7 +88,24 @@ def run(browser,engine,origin,width):
     assert p.locator(".pair-item[aria-pressed=true]").count()==1
     snap(p,f"{engine}-{width}-002-board")
     assert saved(p,"birmingham_case002_draft_v3_jack")==raw
-    print(engine,width,"PASS 002 scene anchor, evidence to board and saved bytes",flush=True)
+    assert p.locator(".pair-check-proof").is_disabled()
+    # Find another clue through actual enabled scene actions, not by mutating the slot.
+    for _ in range(12):
+        if p.locator("#pulseEvidence").inner_text().endswith("2"):break
+        tap(p,"#quickNav [data-go=choices]")
+        tap(p,"button.choice:not([disabled])")
+        if int(p.locator("#pulseEvidence").inner_text().split(":")[-1])>=2:break
+    raw=saved(p,"birmingham_case002_draft_v3_jack")
+    tap(p,"#quickNav [data-go=deductions]")
+    assert p.locator(".pair-item").count()>=2
+    tap(p,".pair-item")
+    tap(p,".pair-item[aria-pressed=false]")
+    assert p.locator(".pair-item[aria-pressed=true]").count()==2
+    assert saved(p,"birmingham_case002_draft_v3_jack")==raw
+    tap(p,".pair-check-proof")
+    assert p.locator(".pair-result").is_visible()
+    assert saved(p,"birmingham_case002_draft_v3_jack")==raw
+    print(engine,width,"PASS 002 scene anchor, explicit proof and saved bytes",flush=True)
     p.goto(origin+"/preview/case003/index.html",wait_until="load")
     tap(p,"#briefContinue");tap(p,"#begin")
     assert p.locator("#sceneFinds").is_visible()
@@ -106,6 +143,14 @@ def run(browser,engine,origin,width):
     assert p.locator("[data-clue=glass]").is_visible()
     tap(p,"#toolContent > .reader-return")
     assert p.locator("[data-claim-card=staged].is-proven").is_visible()
+    assert saved(p,"birmingham_case003_draft_v1_jack")==raw
+    tap(p,"#quickNav [data-go=journal]")
+    assert p.locator("[data-journal-entry]").count()==len(json.loads(raw)["state"]["history"])+1
+    assert p.locator("[data-journal-entry]").first.locator(".journal-source").count()>=2
+    tap(p,"[data-journal-entry] .journal-source")
+    assert p.locator("[data-clue=glass]").is_visible()
+    tap(p,"#toolContent > .reader-return")
+    assert p.locator("[data-journal-entry]").first.is_visible()
     assert saved(p,"birmingham_case003_draft_v1_jack")==raw
     # Exercise an exact replay-valid pre-proof state for a three-source chain.
     fixture=json.loads(subprocess.check_output(["node","-e", """

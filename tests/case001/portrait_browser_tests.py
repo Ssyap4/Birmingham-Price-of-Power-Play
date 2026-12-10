@@ -208,7 +208,7 @@ with sync_playwright() as p:
   assert all(card['left']>=-3 and card['right']<=width+3 for card in stress['cards']),(ENGINE,width,'long dialogue extends beyond phone',stress)
   assert stress['choiceHeight']>=52 and stress['choiceFont']>=13,(ENGINE,width,'long decision target too small',stress)
   assert stress['portraitWidth']>=50,(ENGINE,width,'dialogue portrait squeezed',stress)
-  page.locator('.v34-open-inventory').click()
+  page.locator('#case001QuickNav [data-go=evidence]').click()
   assert page.locator('.v33-window').is_visible()
   win=page.locator('.v33-window').bounding_box()
   assert win and win['x']>=-2 and win['x']+win['width']<=width+2,(ENGINE,width,'inventory clipped',win)
@@ -223,12 +223,13 @@ with sync_playwright() as p:
     overflowY:c.overflowY,boardBackground:c.backgroundImage,
     metricColumns:metrics?getComputedStyle(metrics).gridTemplateColumns:null};
   }""")
-  assert board_layout['top']>=-2 and board_layout['bottom']<=height+2,(ENGINE,width,'inventory clips vertically',board_layout)
-  assert board_layout['overflowY']=='auto',(ENGINE,width,'inventory cannot scroll',board_layout)
+  assert page.locator('.v33-shade').get_attribute('data-inline')=='true'
+  assert board_layout['overflowY']=='visible',(ENGINE,width,'dossier not in document flow',board_layout)
+  assert page.locator('#case001QuickNav').is_visible()
   assert 'radial-gradient' in board_layout['boardBackground'],(ENGINE,width,'evidence polish not loaded',board_layout)
   page.screenshot(path=str(OUT/f'{ENGINE}-portrait-inventory-{width}.png'),full_page=False)
   if width in (320,390):
-   page.locator('.v33-window').evaluate('el=>el.scrollTop=el.scrollHeight')
+   page.locator('.v33-window').evaluate("el=>el.lastElementChild.scrollIntoView({block:'end',behavior:'instant'})")
    page.screenshot(path=str(OUT/f'{ENGINE}-portrait-inventory-bottom-{width}.png'),full_page=False)
   page.locator('.v33-close').click()
   assert page.locator('.v33-shade').is_hidden()
@@ -247,7 +248,7 @@ with sync_playwright() as p:
       deductions:['След склада D-17','Деньги и двойной учёт'],reactions:[]}));
    window.BirminghamCase.resume();
   }""")
-  page.locator('.v34-open-inventory').click()
+  page.locator('#case001QuickNav [data-go=evidence]').click()
   assert page.locator('.v33-shade').is_visible()
   assert page.locator('.v33-tile').count()>=11,(ENGINE,width,'missing collected evidence')
   assert page.locator('.v33-solved-board .v33-tile').count()>=4,(ENGINE,width,'solved evidence missing')
@@ -255,12 +256,12 @@ with sync_playwright() as p:
    const imgs=[...document.querySelectorAll('.v33-shade .v33-tile img')];
    return imgs.length>=11 && imgs.every(i=>i.complete && i.naturalWidth>0);
   }""",timeout=15000)
-  page.locator('.v33-window').evaluate('el=>el.scrollTop=0')
+  page.locator('.v33-window').evaluate("el=>el.scrollIntoView({block:'start',behavior:'instant'})")
   if width in (320,390):
    page.screenshot(path=str(OUT/f'{ENGINE}-portrait-inventory-filled-{width}.png'),full_page=False)
   scrollability=page.locator('.v33-window').evaluate("""el=>{
-   el.scrollTop=el.scrollHeight;
-   return {top:el.scrollTop,limit:el.scrollHeight-el.clientHeight,
+   const before=scrollY;el.lastElementChild.scrollIntoView({block:'end',behavior:'instant'});
+   return {top:Math.abs(scrollY-before),limit:el.getBoundingClientRect().height-innerHeight,
     doc:document.documentElement.scrollWidth,
     viewport:document.documentElement.clientWidth};
   }""")
@@ -271,6 +272,7 @@ with sync_playwright() as p:
   # Tap-to-connect must open a real deduction result for a known pair.
   page.locator('.v33-tile[data-id="invoice"]').first.click()
   page.locator('.v33-tile[data-id="route"]').first.click()
+  page.locator('.case001-check-proof').click()
   assert page.locator('.v33-result-layer').is_visible(),(ENGINE,width,'deduction result not visible')
   result_rect=page.locator('.v33-result').bounding_box()
   assert result_rect and result_rect['x']>=-2 and result_rect['x']+result_rect['width']<=width+2,(ENGINE,width,'deduction result clipped',result_rect)

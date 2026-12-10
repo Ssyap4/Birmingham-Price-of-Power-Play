@@ -1056,3 +1056,78 @@
   border:1px solid #896540;border-radius:5px;background:#201711;padding:3px;object-fit:contain;
  }
 }
+
+/* Detective parity V2: in-flow mobile dossier; desktop keeps legacy dialog. */
+#caseGame .case001-dossier-context,#caseGame .case001-dossier-back{display:none}
+#caseGame .case001-dossier-extra:empty{display:none}
+#caseGame .v33-shade[data-mode="witnesses"] :is(.v33-board,.v33-solved,.v33-stats,.v33-selection-note,.v33-findings,.case001-connection-slots),
+#caseGame .v33-shade[data-mode="journal"] :is(.v33-board,.v33-solved,.v33-stats,.v33-selection-note,.v33-findings,.case001-connection-slots){display:none!important}
+#caseGame .v33-clue-source{display:none}
+#caseGame .v33-shade[data-mode="inventory"] .v33-clue-source{display:block;color:#bfa786;font:.72rem/1.5 system-ui,sans-serif}
+#caseGame .case001-connection-slots{display:none}
+#caseGame .v33-shade[data-mode="deduction"] .case001-connection-slots{
+ display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:10px 0 12px;
+}
+#caseGame .case001-connection-slots span{padding:9px 5px;text-align:center;border:1px dashed #967347;border-radius:4px;color:#bfa686;font:700 .72rem/1.4 system-ui,sans-serif;overflow-wrap:anywhere}
+#caseGame .case001-connection-slots .is-filled{color:#f3d2a1;border-style:solid}
+#caseGame .case001-dossier-extra article{display:grid;gap:7px;border:1px solid #80613d;background:#251c15;border-radius:6px;padding:12px;margin:9px 0;color:#e8cdaa;overflow-wrap:anywhere}
+#caseGame .case001-dossier-extra article p{margin:0;font:400 .82rem/1.5 system-ui,sans-serif}
+#caseGame .case001-dossier-extra article small{color:#c6a575;font:700 .69rem/1.4 system-ui,sans-serif}
+#caseGame .case001-dossier-person{grid-template-columns:60px minmax(0,1fr);align-items:start}
+#caseGame .case001-dossier-person img{width:60px;height:76px;object-fit:cover;border:1px solid #967347;border-radius:4px}
+#caseGame .case001-dossier-event button{min-height:44px;background:#39291b;border:1px solid #967347;color:#f0d1a2;border-radius:4px;overflow-wrap:anywhere}
+@media(orientation:portrait) and (max-width:700px){
+ .case001-quick-nav:not([hidden]){grid-template-columns:repeat(6,minmax(0,1fr))}
+ .case001-quick-nav button{font-size:.65rem;letter-spacing:0;padding-inline:1px}
+ #caseGame .v33-shade[data-inline="true"]{
+  position:relative!important;inset:auto!important;display:block;width:100%!important;
+  padding:0!important;overflow:visible!important;background:transparent!important;
+  margin:12px 0 18px;z-index:auto!important;overscroll-behavior:auto!important;
+ }
+ #caseGame .v33-shade[data-inline="true"][hidden]{display:none!important}
+ #caseGame .v33-shade[data-inline="true"] .v33-window{
+  position:relative!important;box-sizing:border-box!important;width:100%!important;height:auto!important;max-height:none!important;
+  overflow:visible!important;overscroll-behavior:auto!important;padding:12px!important;
+  scroll-margin-top:16px;scroll-margin-bottom:130px;
+ }
+ #caseGame .v33-shade[data-inline="true"] .v33-head{
+  display:block!important;padding:0 0 10px!important;margin:0!important;
+ }
+ #caseGame .v33-shade[data-inline="true"] .v33-head h2{font-size:1.28rem!important;margin:7px 0!important}
+ #caseGame .v33-shade[data-inline="true"] .v33-close{display:none!important}
+ #caseGame .v33-shade[data-inline="true"] .case001-dossier-context{display:block;padding:9px 0;color:#c9a677;font:700 .74rem/1.5 system-ui,sans-serif}
+ #caseGame .v33-shade[data-inline="true"] .case001-dossier-back:not([hidden]){
+  display:block;width:100%;min-height:48px;padding:9px;border:1px solid #a07b4e;border-radius:5px;background:#302219;color:#f0d1a2;font:750 .75rem system-ui,sans-serif;
+ }
+ #caseGame .v33-dossier-tabs{grid-template-columns:repeat(4,minmax(0,1fr));gap:3px}
+ #caseGame .v33-dossier-tabs button{font-size:.65rem;padding:4px 2px;overflow-wrap:anywhere}
+ #caseGame .v33-shade[data-inline="true"] .v33-tile{scroll-margin:20px 0 135px}
+ #caseGame .v33-shade[data-inline="true"] .v33-tile img{grid-row:1 / span 5}
+ #caseGame .v33-shade[data-inline="true"] .v33-result-layer{z-index:10001}
+}
+@media(orientation:portrait) and (max-width:359px){
+ .case001-quick-nav:not([hidden]){grid-template-columns:repeat(3,minmax(0,1fr))}
+ #caseGame.case-screen{padding-bottom:calc(174px + env(safe-area-inset-bottom,0px))!important}
+}
+
+/* V2 explicit proof controls and compact dossier header. */
+#caseGame .case001-check-proof{display:none}
+#caseGame .case001-proof-source{min-height:44px;margin:6px 6px 0 0;padding:7px 10px;border:1px solid #99754c;border-radius:4px;background:#322419;color:#f0d1a2;overflow-wrap:anywhere}
+#game .pair-check-proof,#caseGame .case001-check-proof{
+ box-sizing:border-box;width:100%;min-height:48px;margin:10px 0;padding:10px;
+ background:linear-gradient(125deg,#d9b885,#9d713d);border:1px solid #edcc97;border-radius:5px;color:#28190e;font:800 .75rem system-ui,sans-serif;
+}
+#game .pair-check-proof:disabled,#caseGame .case001-check-proof:disabled{opacity:.63;cursor:default}
+body.v34-dossier-open #caseHealthToasts{display:none!important}
+@media(orientation:portrait) and (max-width:700px){
+ #caseGame .v33-shade[data-inline="true"] .v33-head small,#caseGame .v33-shade[data-inline="true"] .v33-head p{display:none!important}
+ #caseGame .v33-shade[data-inline="true"] .v33-head{border-bottom:0!important;padding:0!important}
+ #caseGame .v33-shade[data-inline="true"] .v33-close{
+  position:static!important;display:flex!important;width:100%!important;height:auto!important;min-height:48px!important;
+  font:750 .75rem system-ui,sans-serif!important;
+ }
+ #caseGame .v33-shade[data-inline="true"][data-mode="inventory"] .v33-selection-note{display:none!important}
+ #caseGame .v33-shade[data-inline="true"][data-mode="deduction"] .case001-check-proof{display:block}
+ #caseGame .v33-shade[data-inline="true"] .v33-stats{margin:8px 0 12px!important}
+ #caseGame .v33-shade[data-inline="true"] .v33-clue-source{grid-column:2}
+}

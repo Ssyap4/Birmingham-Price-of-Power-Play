@@ -83,6 +83,7 @@ class Game:
   self.p.locator(selector).click()
  def combine(self,a,b):
   self.open_inventory();self.p.locator(f'.v33-tile[data-id="{a}"]').click();self.p.locator(f'.v33-tile[data-id="{b}"]').click()
+  if self.p.locator('.case001-check-proof').is_visible():self.p.locator('.case001-check-proof').click()
   assert self.p.locator('.v33-result-layer').is_visible()
   self.p.locator('.v33-result button').click()
  def close(self):

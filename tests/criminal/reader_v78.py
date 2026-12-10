@@ -54,6 +54,7 @@ def run():
                             assert page.locator('.v33-tile[data-id=route]').get_attribute('data-selection')=='compatible'
                             assert save(key)==fixture
                             tap('.v33-tile[data-id=route]')
+                            tap('.case001-check-proof')
                             assert page.locator('.v33-result-status').get_attribute('data-saved')=='true'
                             assert page.evaluate("(k)=>JSON.parse(localStorage.getItem(k)).deductions",meta)==['\u041f\u0443\u0442\u044c \u0433\u0440\u0443\u0437\u0430']
                             tap('.v33-result button')

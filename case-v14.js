@@ -242,9 +242,27 @@ document.addEventListener('birmingham:case-findings-changed',({detail})=>{
  renderChoices();
 });
 function button(label,fn){const b=document.createElement('button');b.type='button';b.className='case-choice';b.textContent=label;b.addEventListener('click',fn);return b}
-function focusNewScene(){const scene=$('caseScene');if(window.matchMedia('(orientation: portrait) and (max-width: 700px)').matches&&scene){scene.tabIndex=-1;scene.focus({preventScroll:true});scene.scrollIntoView({block:'start',behavior:'instant'})}else window.scrollTo({top:0,behavior:'instant'})}
+function focusNewScene(){const scene=window.matchMedia?.('(orientation: portrait) and (max-width: 700px)').matches?$('caseScene'):null;if(scene){scene.tabIndex=-1;scene.focus({preventScroll:true});scene.scrollIntoView({block:'start',behavior:'instant'})}else window.scrollTo({top:0,behavior:'instant'})}
 function move(target){if(!storyAllows(target))return;const previous=scenes[state.node];const edge=previous.choices?.find(c=>c[1]===target);if(!edge||(edge[2]&&!state.items.includes(edge[2]))||((target==='endingPower'||target==='endingTruth')&&premiumGate()))return;state.flags['seen_'+state.node]=true;state.trail.push(state.node);if(state.trail.length>80)state.trail.shift();state.node=target;if(previous===scenes.confront&&target==='yard'){applyDanger('retreatCrane');if(!state.riskSeen.includes('yard'))state.riskSeen.push('yard')}else applyDanger(target);const next=scenes[state.node];for(const x of next.give||[])if(!state.items.includes(x))state.items.push(x);Object.assign(state.flags,next.flags||{});if(state.node==='trade')state.items=state.items.filter(item=>item!=='ledger');if(state.node!=='endingDeath')collectMedicalKit(state.node);render();focusNewScene()}
 function show(newAttempt=false){const section=$('caseGame');if(!section)return;state=newAttempt||!hasSavedCase()?fresh():load();document.querySelectorAll('.screen').forEach(x=>{const hidden=x!==section;if(x.hidden!==hidden)x.hidden=hidden});$('homeBtn').hidden=false;render();window.scrollTo(0,0)}
-window.BirminghamCase={hasSavedCase,hasProgress,startNew:()=>show(true),resume:()=>show(false)};
+// Read-only projection of actual history. Legacy trails are bounded; do not infer missing events.
+function dossierView(){
+ if(!state||!scenes[state.node])return null;
+ const trail=[...state.trail,state.node].filter(id=>Object.hasOwn(scenes,id));
+ const people=new Map();
+ for(const id of trail){
+  const actor=ACTORS[id];
+  if(actor&&!people.has(actor[2]))people.set(actor[2],{id:actor[2],name:actor[0],portrait:portraitArt(actor[2]),scene:scenes[id].title});
+  if(['pump','rescue','confront','trade','expose','pressure'].includes(id)&&!people.has('arthur'))people.set('arthur',{id:'arthur',name:'АРТУР ПРАЙС',portrait:portraitArt('arthur'),scene:scenes[id].title});
+ }
+ const sources={};
+ for(const item of state.items){
+  const matches=[...new Set(trail.filter(id=>scenes[id].give?.includes(item)))];
+  if(matches.length===1)sources[item]=scenes[matches[0]].title;
+ }
+ return {node:state.node,title:scenes[state.node].title,started:state.started,finished:!!scenes[state.node].end,
+  people:[...people.values()],sources,history:trail.map(id=>({title:scenes[id].title,place:scenes[id].place||'',clues:(scenes[id].give||[]).filter(item=>state.items.includes(item))}))};
+}
+window.BirminghamCase={hasSavedCase,hasProgress,startNew:()=>show(true),resume:()=>show(false),dossierView};
 function backToMap(){const section=$('districts');document.querySelectorAll('.screen').forEach(x=>{const hidden=x!==section;if(x.hidden!==hidden)x.hidden=hidden});$('homeBtn').hidden=false;window.scrollTo(0,0)}
 const locked=document.querySelector('.district-locked');if(!locked)return;const launch=button('ОТКРЫТЬ ДЕЛО · ДОЛГ, КОТОРЫЙ НЕ ПРОЩАЮТ →',()=>show(false));launch.id='launchFirstCase';locked.after(launch);function updateLaunch(){const active=document.querySelector('.map-pin.selected')?.dataset.district==='small-heath';launch.hidden=!active;locked.hidden=!!active}document.querySelectorAll('.map-pin').forEach(x=>x.addEventListener('click',updateLaunch));updateLaunch();$('caseBack').addEventListener('click',backToMap);$('homeBtn').addEventListener('click',()=>{if(!$('caseGame').hidden)$('caseGame').hidden=true});$('caseHome').addEventListener('click',()=>{document.querySelectorAll('.screen').forEach(x=>{const hidden=x.id!=='home';if(x.hidden!==hidden)x.hidden=hidden});$('homeBtn').hidden=true;window.scrollTo(0,0)});$('caseChangeHero')?.addEventListener('click',()=>{if(confirm('Выбрать другого персонажа? Прогресс текущего героя сохранится.'))window.BirminghamHero?.openSelection?.()});$('caseRestart').addEventListener('click',()=>{if(confirm('Начать дело заново? Текущие решения будут заменены.')){state=fresh();save();render();focusNewScene()}});})();

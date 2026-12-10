@@ -107,7 +107,7 @@ const actionLabels={
  "E11:F01:continue":"Идти к финалу без плана эвакуации"
 };
 let store=null,engine=null,tab="evidence",priorRecords=[],evidenceFocus=null,activeNoticeFocus=null;
-let pairFirst=null,pairFeedback=null;
+let pairFirst=null,pairSecond=null,pairFeedback=null;
 let dossierTrail=null; // One-hop navigation between already earned dossier cards.
 // In-memory only. Keep opened earned card details when briefly switching
 // dossier tabs; do not store disclosures in an engine save or across scenes.
@@ -1126,7 +1126,7 @@ function showGame(){
  $("launch").hidden=true;$("game").hidden=false;
  $("app").dataset.screen="game";
  $("saveStatus").textContent=store?"Автосохранение после каждого решения":"Нет постоянного сохранения в этом браузере";
- hideNotice();tab="evidence";evidenceFocus=null;pairFirst=null;pairFeedback=null;
+ hideNotice();tab="evidence";evidenceFocus=null;pairFirst=null;pairSecond=null;pairFeedback=null;
  dossierDisclosureScene=null;
  dossierDisclosures.evidence.clear();dossierDisclosures.witnesses.clear();
  unseenEvidence=0;pendingEvidence=[];pendingWitnesses=[];pendingProofs=[];
@@ -1864,7 +1864,7 @@ function renderTools(){
  }
  if(tab==="deductions"){
    const compare=window.BirminghamCase002DeductionBoard,held=v.state.evidence;
-   if(pairFirst&&!held.includes(pairFirst)){pairFirst=null;pairFeedback=null;}
+   if(pairFirst&&!held.includes(pairFirst)||pairSecond&&!held.includes(pairSecond)){pairFirst=null;pairSecond=null;pairFeedback=null;}
    if(held.length){
     const panel=make("section",undefined,"pair-board");
     panel.setAttribute("aria-label","Доска сопоставления улик");
@@ -1877,13 +1877,14 @@ function renderTools(){
     panel.append(header);
     const single=held.length===1;
     panel.dataset.availability=single?"awaiting-second":"ready";
-    panel.append(make("p",single?"Пока найдена одна улика. Нажмите на неё, чтобы прочитать подсказку. Для сопоставления потребуется ещё одна находка.":"Выберите две находки. При первом касании появится подсказка. Ошибки не мешают расследованию.","pair-instruction"));
+    panel.append(make("p",single?"Пока найдена одна улика. Нажмите на неё, чтобы прочитать подсказку. Для сопоставления потребуется ещё одна находка.":"Выберите две улики и проверьте вывод. Повторное нажатие снимает выбор. Ошибки не мешают расследованию.","pair-instruction"));
     const wire=make("div",undefined,"pair-connection");
-    wire.setAttribute("aria-label",single?(pairFirst?"Первая улика выбрана: "+evidenceName(pairFirst)+". Нужна ещё одна находка.":"Найдена одна улика. Нужна ещё одна находка."):(pairFirst?"Первая улика выбрана: "+evidenceName(pairFirst)+". Выберите вторую.":"Первая и вторая улики пока не выбраны"));
+    wire.setAttribute("aria-label",pairSecond?"Выбраны: "+evidenceName(pairFirst)+" и "+evidenceName(pairSecond):single?(pairFirst?"Первая улика выбрана: "+evidenceName(pairFirst)+". Нужна ещё одна находка.":"Найдена одна улика. Нужна ещё одна находка."):(pairFirst?"Первая улика выбрана: "+evidenceName(pairFirst)+". Выберите вторую.":"Первая и вторая улики пока не выбраны"));
     const left=make("span",pairFirst?evidenceName(pairFirst):"ПЕРВАЯ УЛИКА","pair-connection-slot");
     const join=make("span","◆","pair-connection-symbol");
     join.setAttribute("aria-hidden","true");
-    const right=make("span",single?"НУЖНА ЕЩЁ УЛИКА":(pairFirst?"ВЫБЕРИТЕ ВТОРУЮ":"ВТОРАЯ УЛИКА"),"pair-connection-slot");
+    const right=make("span",pairSecond?evidenceName(pairSecond):single?"НУЖНА ЕЩЁ УЛИКА":(pairFirst?"ВЫБЕРИТЕ ВТОРУЮ":"ВТОРАЯ УЛИКА"),"pair-connection-slot");
+    if(pairSecond)right.classList.add("is-filled");
     if(pairFirst)left.classList.add("is-filled");
     wire.append(left,join,right);
     panel.append(wire);
@@ -1891,8 +1892,8 @@ function renderTools(){
     for(const id of held){
      const btn=make("button",undefined,"pair-item");
      btn.type="button";btn.dataset.evidenceId=id;
-     btn.setAttribute("aria-pressed",String(pairFirst===id));
-     btn.setAttribute("aria-label",evidenceName(id)+(pairFirst===id?", выбрана первая улика":""));
+     btn.setAttribute("aria-pressed",String(pairFirst===id||pairSecond===id));
+     btn.setAttribute("aria-label",evidenceName(id)+(pairFirst===id?", выбрана первая улика":pairSecond===id?", выбрана вторая улика":""));
      const icon=window.BirminghamCase002EvidenceArt.create(id);
      icon.setAttribute("aria-hidden","true");
      const copy=make("span",undefined,"pair-item-copy");
@@ -1901,32 +1902,37 @@ function renderTools(){
        copy.append(make("small","ВЫБРАНА · ПЕРВАЯ УЛИКА","pair-item-state"));
        copy.append(make("small",evidenceHints[id]||"Сравните с независимым свидетельством.","pair-item-hint"));
      }
+     if(pairSecond===id)copy.append(make("small","ВЫБРАНА · ВТОРАЯ УЛИКА","pair-item-state"));
      btn.append(icon,copy);
      btn.addEventListener("click",()=>{
-      const first=pairFirst;
-      if(!first||first===id){
-       pairFirst=first===id?null:id;
-       pairFeedback=null;
-      }else{
-       pairFeedback=compare.comparePair(data.contract,engine.view().state.evidence,first,id);
-       pairFeedback.first=first;pairFeedback.second=id;
-       pairFirst=null;
+      if(id===pairFirst){pairFirst=pairSecond;pairSecond=null;}
+      else if(id===pairSecond){pairSecond=null;}
+      else if(!pairFirst)pairFirst=id;
+      else if(!pairSecond)pairSecond=id;
+      else {
+       pairFeedback={kind:"hint",title:"Снимите одну из выбранных улик",message:"На доске два места. Вы можете проверить другую связку."};
+       renderTools();root.querySelector(".pair-result")?.focus({preventScroll:true});return;
       }
+      pairFeedback=null;
       renderTools();
-      if(pairFirst){
-       const fresh=root.querySelector('.pair-item[data-evidence-id="'+pairFirst+'"]');
-       fresh?.focus({preventScroll:true});
-      }else if(pairFeedback){
-       const result=root.querySelector(".pair-result");
-       result?.focus({preventScroll:true});
-       result?.scrollIntoView({block:"nearest",behavior:"auto"});
-      }else{
-       root.querySelector('.pair-item[data-evidence-id="'+id+'"]')?.focus({preventScroll:true});
-      }
+      const next=root.querySelector('.pair-item[data-evidence-id="'+id+'"]');
+      next?.focus({preventScroll:true});
+      if(pairFirst&&pairSecond)root.querySelector(".pair-check-proof")?.scrollIntoView({block:"nearest",behavior:"auto"});
      });
      gallery.append(btn);
     }
     panel.append(gallery);
+    const check=make("button","ПРОВЕРИТЬ ВЫВОД","pair-check-proof");
+    check.type="button";check.disabled=!pairFirst||!pairSecond;
+    check.addEventListener("click",()=>{
+     if(!pairFirst||!pairSecond)return;
+     pairFeedback=compare.comparePair(data.contract,engine.view().state.evidence,pairFirst,pairSecond);
+     pairFeedback.first=pairFirst;pairFeedback.second=pairSecond;
+     pairFirst=null;pairSecond=null;
+     renderTools();const result=root.querySelector(".pair-result");
+     result?.focus({preventScroll:true});result?.scrollIntoView({block:"nearest",behavior:"auto"});
+    });
+    panel.append(check);
     if(pairFeedback){
      const result=make("div",undefined,"pair-result");
      result.dataset.kind=pairFeedback.kind||"hint";
@@ -2133,7 +2139,7 @@ function renderTools(){
       openPair.type="button";
       openPair.setAttribute("aria-label","Сопоставить улику: "+evidenceName(item.id));
       openPair.addEventListener("click",()=>{
-       pairFirst=item.id;pairFeedback=null;
+       pairFirst=item.id;pairSecond=null;pairFeedback=null;
        dossierTrail={sceneId:engine.snapshot().node,
         fromSection:"evidence",recordId:item.id,label:evidenceName(item.id),
         targetSection:"deductions"};
@@ -2333,7 +2339,7 @@ function select(choice,fromScene){
   recordNewDossierChanges(before,next);
   const event=window.BirminghamCase002UIEvents.plan(
     before,next,choice.action,window.BirminghamCase002Consequences,evidenceName);
-  evidenceFocus=null;pairFirst=null;pairFeedback=null;
+  evidenceFocus=null;pairFirst=null;pairSecond=null;pairFeedback=null;
   lastDecisionReceipt=!next.finished&&event.count>0?
    {sceneId:next.node,count:event.count,message:event.message,
     details:event.details,focus:event.focus}:null;

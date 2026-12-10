@@ -202,8 +202,8 @@
     }
     renderTools();
     updateNavigation();
-    const card = clue && Array.from($("toolContent").querySelectorAll("[data-clue],[data-claim-card]"))
-      .find(node => node.dataset.clue === clue || node.dataset.claimCard === clue);
+    const card = clue && Array.from($("toolContent").querySelectorAll("[data-clue],[data-claim-card],[data-journal-entry]"))
+      .find(node => node.dataset.clue === clue || node.dataset.claimCard === clue || node.dataset.journalEntry === clue);
     focusAt(card || $("caseTools"));
   }
 
@@ -439,6 +439,7 @@
       target.append(element("p", "Пока нет найденных улик.", "empty"));
       return;
     }
+    target.append(element("p", "СОБРАННЫЕ МАТЕРИАЛЫ: " + state.evidence.length, "deduction-map-summary"));
     const list = element("ul", undefined, "evidence-gallery");
     for (const id of state.evidence) {
       const card = element("li", undefined, "evidence-card");
@@ -578,7 +579,8 @@
         claimOpen = null;
         claimSelections.delete(id);
         renderTools();
-        $("toolContent").focus({preventScroll: true});
+        const proved = $("toolContent").querySelector('[data-claim-card="' + id + '"]');
+        focusAt(proved || $("toolContent"));
       } else if (accepted === false) {
         feedback.hidden = false;
         feedback.textContent = "Эти улики пока не образуют нужную цепочку. Попробуйте другой набор.";
@@ -596,7 +598,7 @@
     target.replaceChildren();
     $("toolsSectionLabel").textContent = labels[tool];
     if (dossierBack && dossierBack.section !== tool && ["evidence", "deductions"].includes(tool)) {
-      target.append(button(dossierBack.section === "evidence" ? "← К УЛИКЕ" : "← К ВЫВОДУ", "reader-return", () => {
+      target.append(button(dossierBack.section === "evidence" ? "← К УЛИКЕ" : dossierBack.section === "journal" ? "← К ЗАПИСИ" : "← К ВЫВОДУ", "reader-return", () => {
         const back = dossierBack;
         dossierBack = null;
         go(back.section, back.id);
@@ -605,27 +607,88 @@
     if (tool === "evidence") evidenceCards(state, target);
     if (tool === "deductions") deductionCards(state, target);
     if (tool === "witnesses") {
-      const discovered = new Set();
-      for (const id of state.visited) {
-        for (const line of nodes[id].text) {
+      const discovered = new Map();
+      for (const entry of replayEntries(state)) {
+        if (entry.kind !== "scene") continue;
+        for (const line of narrative.sceneText(entry.state)) {
           const person = speaker(line)?.id;
-          if (person) discovered.add(person);
+          if (person && !discovered.has(person)) discovered.set(person, nodes[entry.state.node].title);
         }
       }
-      target.append(...Array.from(discovered, id => portraitCard(id, false)));
+      target.append(element("h3", "Участники расследования"));
+      for (const [id, source] of discovered) {
+        const card = portraitCard(id, false);
+        card.querySelector(".person-copy").append(element("small", "Известен по сцене: " + source, "evidence-origin"));
+        target.append(card);
+      }
       if (!discovered.size) target.append(element("p", "Здесь появятся знакомые по расследованию.", "empty"));
     }
-    if (tool === "journal") {
-      const list = element("ol", undefined, "case-journal");
-      for (const id of state.visited) {
-        const node = nodes[id];
-        const entry = element("li");
-        entry.append(element("strong", node.title),
-          element("span", " · Глава " + node.chapter, "evidence-origin"));
-        list.append(entry);
+    if (tool === "journal") journalCards(state, target);
+  }
+
+  // Reconstruct only accepted events from an already replay-validated slot.
+  // Never infer events from the full graph or persist a second history.
+  function replayEntries(state) {
+    let cursor = engine.create(state.hero);
+    const entries = [{kind: "scene", state: cursor, gained: cursor.evidence.slice()}];
+    for (const operation of state.history) {
+      const before = cursor;
+      if (operation.type === "step") {
+        const action = nodes[cursor.node].actions.find(a => a.id === operation.id);
+        cursor = engine.step(cursor, operation.id);
+        entries.push({kind: "scene", state: cursor, action: action?.label,
+          gained: cursor.evidence.filter(id => !before.evidence.includes(id))});
+      } else {
+        cursor = engine.prove(cursor, operation.id, operation.evidence).state;
+        entries.push({kind: "proof", state: cursor, id: operation.id, gained: operation.evidence});
       }
-      target.append(list);
     }
+    return entries;
+  }
+
+  function journalCards(state, target) {
+    const header = element("header", undefined, "case-journal-heading");
+    header.append(element("span", "АРХИВ РАССЛЕДОВАНИЯ · ДЕЛО №003", "case-journal-eyebrow"),
+      element("h3", "Ход расследования"), element("p", "Только совершённые действия и подтверждённые выводы. Новые записи первыми.", "case-journal-intro"));
+    target.append(header);
+    const compass = element("section", undefined, "journal-compass");
+    compass.append(element("span", "ТЕКУЩАЯ СЦЕНА · " + nodes[state.node].title, "journal-compass-kicker"));
+    const figures = element("div", undefined, "journal-compass-stats");
+    for (const [value, label] of [[state.evidence.length, "Улик в деле"], [state.claims.length, "Доказанных выводов"]]) {
+      const cell = element("div", undefined, "journal-compass-stat");
+      cell.append(element("strong", String(value)), element("span", label));
+      figures.append(cell);
+    }
+    compass.append(figures);
+    const actions = element("div", undefined, "journal-compass-actions");
+    for (const [where, title] of [["evidence", "К УЛИКАМ"], ["deductions", "К ВЫВОДАМ"], ["choices", state.ending ? "К ИТОГУ" : "К ТЕКУЩЕМУ ВЫБОРУ"]])
+      actions.append(button(title, "journal-compass-action", () => go(where)));
+    compass.append(actions);target.append(compass);
+    const list = element("ol", undefined, "case-journal");
+    const entries = replayEntries(state);
+    for (let i = entries.length - 1; i >= 0; i--) {
+      const entry = entries[i], key = String(i);
+      const card = element("li", undefined, "journal-event");
+      card.dataset.journalEntry = key;card.tabIndex = -1;
+      const title = entry.kind === "proof" ? claims[entry.id][0] : nodes[entry.state.node].title;
+      card.append(element("span", "ЗАПИСЬ " + String(i + 1).padStart(2, "0"), "journal-event-number"),
+        element("h4", title, "journal-event-title"));
+      if (entry.kind === "proof") card.append(element("p", confirmed(entry.id, entry.state), "journal-event-note"));
+      else {
+        if (entry.action) card.append(element("p", entry.action, "journal-event-note"));
+        card.append(element("small", "Глава " + nodes[entry.state.node].chapter, "evidence-origin"));
+      }
+      for (const id of entry.gained.filter(id => state.evidence.includes(id))) {
+        card.append(button(evidenceTitles[id], "journal-source", () => {
+          dossierBack = {section: "journal", id: key};go("evidence", id);
+        }));
+      }
+      if (entry.kind === "proof") card.append(button("К ВЫВОДУ", "journal-source", () => {
+        dossierBack = {section: "journal", id: key};go("deductions", entry.id);
+      }));
+      list.append(card);
+    }
+    target.append(list);
   }
 
   function updateReadingProgress() {

@@ -20,9 +20,11 @@
  nav.className="case001-quick-nav";
  nav.setAttribute("aria-label","Быстрый переход по Делу №001");
  nav.innerHTML='<button type="button" data-go="scene">СЦЕНА</button>'+
-  '<button type="button" data-go="choices">РЕШЕНИЯ</button>'+
+  '<button type="button" data-go="choices">ВЫБОР</button>'+
   '<button type="button" data-go="evidence">УЛИКИ <span class="case001-quick-count" aria-hidden="true">0</span></button>'+
-  '<button type="button" data-go="deduction">ДОСКА</button>';
+  '<button type="button" data-go="deduction">ДОСКА</button>'+
+  '<button type="button" data-go="witnesses">ЛЮДИ</button>'+
+  '<button type="button" data-go="journal">АРХИВ</button>';
  nav.hidden=true;
  document.body.append(nav);
  const buttons=[...nav.querySelectorAll("button")];
@@ -42,6 +44,7 @@
  function clearReadingPoint(){
   readingPoint=null;
   sceneButton.removeAttribute("data-return-point");
+  sceneButton.textContent="СЦЕНА";
   sceneButton.setAttribute("aria-label","Вернуться к началу сцены");
  }
  function outcomeTarget(){
@@ -56,6 +59,7 @@
   const anchor=anchors.filter(el=>el.getBoundingClientRect().top<=24).pop()||scene;
   readingPoint={anchor,offset:-anchor.getBoundingClientRect().top,hero:window.BirminghamHero?.selectedId,width:window.innerWidth};
   sceneButton.dataset.returnPoint="true";
+  sceneButton.textContent="НАЗАД";
   sceneButton.setAttribute("aria-label","Вернуться к месту чтения");
  }
  function restoreReadingPoint(){
@@ -129,7 +133,7 @@
  game.append(bridge);
  const modal=game.querySelector(".v33-shade");
  function syncEndingLabel(){
-  const label=scene.dataset.ending?"ИТОГ":"РЕШЕНИЯ";
+  const label=scene.dataset.ending?"ИТОГ":"ВЫБОР";
   if(decisionButton.textContent!==label)decisionButton.textContent=label;
   if(scene.dataset.ending)markRead();
  }
@@ -187,7 +191,7 @@
   if(nav.hidden)return;
   let current;
   if(modal&&!modal.hidden){
-   current=modal.dataset.mode==="deduction"?"deduction":"evidence";
+   current=modal.dataset.mode==="inventory"?"evidence":modal.dataset.mode;
   }else{
    const threshold=window.innerHeight*.43;
    current=decisionTarget().getBoundingClientRect().top<=threshold?"choices":"scene";
@@ -229,8 +233,9 @@
   const button=event.target.closest("button[data-go]");
   if(!button)return;
   const go=button.dataset.go;
-  if(go==="scene"){if(!restoreReadingPoint())jump(scene);return}
+  if(go==="scene"){const dossier=window.BirminghamCase001Dossier;if(dossier?.isOpen()){dossier.close();if(!restoreReadingPoint())jump(scene);return}if(!restoreReadingPoint())jump(scene);return}
   if(go==="choices"){
+   window.BirminghamCase001Dossier?.close();
    rememberReadingPoint();
    const award=game.querySelector('#case001UnlockReceipt:not([hidden])');
    // A terminal jump must reveal the actual report, not the replay button.
@@ -241,10 +246,10 @@
    markRead();
    return;
   }
-  if(go==="evidence"||go==="deduction"){
+  if(["evidence","deduction","witnesses","journal"].includes(go)){
+   rememberReadingPoint();
    if(go==="evidence"){unreadItems.clear();updateCount()}
-   bridge.dataset.tool=go==="deduction"?"deduction":"evidence";
-   bridge.click();
+   window.BirminghamCase001Dossier?.open(go==="evidence"?"inventory":go,button);
    visibility();
   }
  });
@@ -254,7 +259,7 @@
  new MutationObserver(updateCount).observe(counter,{
   childList:true,characterData:true,subtree:true
  });
- if(modal)new MutationObserver(()=>{if(!modal.hidden){unreadItems.clear();updateCount()}scheduleActive()}).observe(modal,{
+ if(modal)new MutationObserver(()=>{if(!modal.hidden&&modal.dataset.mode==="inventory"){unreadItems.clear();updateCount()}scheduleActive()}).observe(modal,{
   attributes:true,attributeFilter:["hidden","data-mode"]
  });
  // Entering or resuming a case is not a fresh clue discovery. The real
