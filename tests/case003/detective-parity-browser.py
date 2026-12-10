@@ -115,6 +115,12 @@ def run(browser,engine,origin,width):
     tap(p,"#quickNav [data-go=deductions]")
     assert p.locator("[data-claim=staged]").count()==0
     tap(p,"#quickNav [data-go=evidence]")
+    first=p.locator("[data-clue=receipt] img[data-art-status=approved]")
+    assert first.count()==1
+    assert first.get_attribute("src").endswith("/003/receipt.webp")
+    first.evaluate("el=>el.scrollIntoView({block:'center',behavior:'instant'})")
+    first.evaluate("el=>el.decode()")
+    assert first.evaluate("el=>el.naturalWidth===660&&el.naturalHeight===450")
     snap(p,f"{engine}-{width}-003-evidence")
     def choose(action):
         tap(p,"#quickNav [data-go=choices]");tap(p,f'[data-action="{action}"]')

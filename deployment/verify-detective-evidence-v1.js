@@ -51,7 +51,10 @@ function verify(root){
    if(crypto.createHash("sha256").update(source).digest("hex")!==row.sourceSha256||
       (caseId==="002"&&approvedSources2.get(row.source)!==row.sourceSha256))
     throw Error("Derived source hash mismatch "+key);
-  }else if(caseId!=="001"&&row.origin!=="individual-reviewed")throw Error("Missing artwork provenance "+key);
+  }else if(caseId!=="001"){
+   if(row.origin!=="individual-reviewed"||!/^([a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12})$/.test(row.generatorId)||!/^[a-f0-9]{64}$/.test(row.sourceSha256))
+    throw Error("Missing individual artwork provenance "+key);
+  }
   hashes.add(row.sha256);if(caseId!=="001")newBytes+=buf.length;
   approved.push({...row,caseId,id});
  }

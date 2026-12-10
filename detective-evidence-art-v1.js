@@ -399,10 +399,17 @@
   },
   "003:receipt": {
     "title": "Квитанция Клары",
-    "status": "pending",
+    "status": "approved",
     "kind": "document",
     "brief": "Квитанция залога кольца Клары; не изображать возврат или поддельную подпись.",
-    "fact": "Кольцо отдано в залог; Клара отрицает выдачу."
+    "fact": "Кольцо отдано в залог; Клара отрицает выдачу.",
+    "path": "assets/detective-evidence/003/receipt.webp",
+    "sha256": "a94dcc3c596b9c757ab7df6d61e37d1692318cff0017fd397d834ef23ce2b7cc",
+    "width": 660,
+    "height": 450,
+    "origin": "individual-reviewed",
+    "generatorId": "a2e1e948-e3a4-43e9-b93f-fd2bc7f62af3",
+    "sourceSha256": "0d3daf725981e0f0d59bbe2a663f8ff5a923ee8a5acd4d93f4fd8b66affe1a3b"
   },
   "003:returnbook": {
     "title": "Книга возвратов",
