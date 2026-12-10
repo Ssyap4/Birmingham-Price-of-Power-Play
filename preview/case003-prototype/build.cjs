@@ -3,7 +3,10 @@
 const fs=require("node:fs"),path=require("node:path");
 const here=__dirname,root=path.resolve(here,"../..");
 const read=p=>fs.readFileSync(path.join(root,p),"utf8");
+const approvedArt=require("../../src/case003/verify-art-v1").verify(root);
 const modules={
+ "./approved-art":"module.exports="+JSON.stringify(approvedArt),
+ "./art-view-v1":read("src/case003/art-view-v1.js"),
  "./graph-v1":read("src/case003/graph-v1.js"),
  "./screenplay-v2":read("src/case003/screenplay-v2.js"),
  "./engine-v1":read("src/case003/engine-v1.js"),

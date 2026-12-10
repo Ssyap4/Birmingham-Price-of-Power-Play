@@ -1,5 +1,6 @@
 "use strict";
 const e=require("./engine-v1"),{nodes,contract}=require("./graph-v1"),n=require("./narrative-v2"),store=require("./storage-v1");
+const art=require("./art-view-v1");
 const $=id=>document.getElementById(id);
 const heroes={
  jack:["Джек Харпер","Сила и защита"],finn:["Финн О’Коннор","Скрытность"],eleanor:["Элеонора Блэквуд","Наблюдение"],victor:["Виктор Мэллоу","Переговоры"],samuel:["Сэмюэл Рид","Механика"]
@@ -29,7 +30,15 @@ let hero="jack",active=null,tab="scene",busy=false,claimOpen=null;
 const make=(tag,text,cls)=>{const el=document.createElement(tag);if(text!==undefined)el.textContent=text;if(cls)el.className=cls;return el;};
 const button=(text,fn,cls)=>{const b=make("button",text,cls);b.type="button";b.onclick=fn;return b;};
 function alertText(text=""){$("status").hidden=!text;$("status").textContent=text;}
-function show(id){for(const x of ["brief","launch","game","tools"])$(x).hidden=x!==id;$("nav").hidden=!["game","tools"].includes(id);}
+function show(id){document.body.dataset.screen=id;for(const x of ["brief","launch","game","tools"])$(x).hidden=x!==id;$("nav").hidden=!["game","tools"].includes(id);}
+function artImage(id,cls,alt=""){
+ const img=make("img",undefined,cls);img.dataset.artId=id;img.alt=alt;img.width=720;img.height=900;img.decoding="async";
+ img.addEventListener("error",()=>{img.hidden=true;img.parentElement?.classList.add("art-unavailable");if(img.classList.contains("sceneArt")||img.classList.contains("briefArt")){const note=make("p","Иллюстрация недоступна. История остаётся доступной.","artNotice");img.replaceWith(note);}} ,{once:true});
+ img.src=art.pathFor(id);return img;
+}
+function renderArt(host,id,cls,alt){if(host.dataset.currentArt===id&&host.querySelector("img"))return;host.classList.remove("art-unavailable");host.dataset.currentArt=id;host.replaceChildren(artImage(id,cls,alt));}
+renderArt($("briefVisual"),"briefing","Улица Ювелирного квартала на рассвете: мастерская с пустой повреждённой витриной.");
+show("brief");
 function top(el){window.scrollTo(0,0);if(el){el.focus({preventScroll:true});}}
 function attempt(){return Date.now().toString(36)+"-"+Array.from(crypto.getRandomValues(new Uint32Array(2))).map(x=>x.toString(36)).join("-");}
 function launch(){
@@ -86,9 +95,11 @@ function renderScene(gained=[],earned=false){
  $("heroName").textContent=heroes[s.hero][0];$("heroPortrait").src="../../assets/heroes/"+s.hero+".webp";
  $("sceneKicker").textContent=s.ending?"ИТОГ РАССЛЕДОВАНИЯ":"МАТЕРИАЛЫ ДЕЛА";
  $("sceneTitle").textContent=node.title;$("sceneText").replaceChildren();
+ renderArt($("sceneVisual"),s.node,"sceneArt",node.title);
+ const shownSpeakers=new Set();
  for(const line of n.sceneText(s)){
   const p=make("p");const m=line.match(/^([^—]{1,35}) — (.+)$/);
-  if(m){p.className="dialogue";p.append(make("strong",m[1]+" — "),document.createTextNode(m[2]));}else p.textContent=line;
+  if(m){p.className="dialogue";const id=art.speakerArt(m[1]);const words=make("span",undefined,"speech");words.append(make("strong",m[1]+" — "),document.createTextNode(m[2]));if(id&&!shownSpeakers.has(id)){shownSpeakers.add(id);p.append(artImage(id,"speakerArt"));}p.append(words);}else p.textContent=line;
   $("sceneText").append(p);
  }
  $("found").hidden=!gained.length;$("found").textContent=gained.length?"Найдено: "+gained.map(x=>evidenceTitles[x]).join(" · "):"";
@@ -135,7 +146,7 @@ function renderTools(){
  $("toolTitle").textContent=tab==="evidence"?"Улики":"Выводы";
  if(tab==="evidence"){
   if(!s.evidence.length)p.append(make("p","Пока ничего не найдено."));
-  for(const id of s.evidence){const card=make("div",undefined,"evidence");card.append(make("strong",evidenceTitles[id]),make("p",clueFacts[id]));p.append(card);}
+  for(const id of s.evidence){const card=make("div",undefined,"evidence");const details=make("div",undefined,"evidenceWords");details.append(make("strong",evidenceTitles[id]),make("p",clueFacts[id]));const picture=art.evidenceArt(s,id);if(picture){const thumb=make("div",undefined,"evidenceVisual");thumb.append(artImage(picture,"evidenceArt",picture==="cole"?"Архивный портрет Натана Коула":""));if(picture==="cole")thumb.append(make("small","Архив"));card.append(thumb);}card.append(details);p.append(card);}
   return;
  }
  p.append(make("p","Выберите вопрос и сопоставьте найденные улики. Ошибочный выбор не отнимает находки."));

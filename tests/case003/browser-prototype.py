@@ -22,15 +22,26 @@ def run(browser,url,width,tag):
   p.locator(selector).tap()
  def state(hero="jack"):
   return p.evaluate("k=>JSON.parse(localStorage.getItem(k))",KEY+hero)
+ def check_art():
+  hero=p.locator("#heroPortrait").get_attribute("src").split("/")[-1].split(".")[0]
+  node=state(hero)["state"]["node"]
+  art=p.locator("#sceneVisual img")
+  assert art.get_attribute("data-art-id")==node
+  assert art.get_attribute("src").endswith("/case003-"+node.lower()+".webp")
+  p.wait_for_function("document.querySelector('#sceneVisual img')?.naturalWidth===720 && document.querySelector('#sceneVisual img')?.naturalHeight===900")
+  assert p.evaluate("document.documentElement.scrollWidth<=innerWidth+1")
  def act(*actions):
-  for a in actions:tap(f'[data-action="{a}"]')
+  for a in actions:
+   tap(f'[data-action="{a}"]');check_art()
  def fit():
   assert p.evaluate("document.documentElement.scrollWidth<=innerWidth+1")
   p.wait_for_function("Array.from(document.images).filter(i=>i.getClientRects().length).every(i=>i.complete&&i.naturalWidth>0)")
- p.goto(url);tap("#choose");fit();p.screenshot(path=str(OUT/(tag+"-heroes.png")),full_page=True)
- tap("#begin");assert state()["state"]["node"]=="P01"
+ p.goto(url);fit();assert p.locator("#briefVisual img").get_attribute("data-art-id")=="briefing";tap("#choose");fit();p.screenshot(path=str(OUT/(tag+"-heroes.png")),full_page=True)
+ tap("#begin");assert state()["state"]["node"]=="P01";check_art();assert p.locator("#sceneText img[data-art-id=clara]").count()==1
  act("continue","glass","continue","neighbour","continue")
  tap('[data-tab="evidence"]');assert "Осколки" in p.locator("#toolContent").inner_text()
+ fit();assert p.locator("#toolContent img[data-art-id=cole]").count()==1
+ assert p.locator("#toolContent img[data-art-id=D03a]").count()==0
  tap('[data-tab="claims"]');tap('[data-claim="staged"]')
  tap('input[value="glass"]');tap('[data-prove="staged"]')
  assert state()["state"]["claims"]==[]
@@ -39,11 +50,11 @@ def run(browser,url,width,tag):
  p.screenshot(path=str(OUT/(tag+"-claims.png")),full_page=True)
  assert "инсценировкой" in p.locator("#toolContent").inner_text()
  tap('[data-tab="scene"]');saved=state();p.reload();tap("#choose");tap("#resume");assert state()==saved
- p.screenshot(path=str(OUT/(tag+"-scene.png")),full_page=True);fit()
+ check_art();fit();p.screenshot(path=str(OUT/(tag+"-scene.png")),full_page=True)
  act("summarize","investigate","finish","continue","continue","continue","summary","continue","finish","continue","finish","continue","report")
  assert state()["state"]["ending"]=="Z06" and len(state()["records"])==1
  assert "Новая уникальная награда" in p.locator("#award").inner_text()
- p.screenshot(path=str(OUT/(tag+"-ending.png")),full_page=True)
+ check_art();p.screenshot(path=str(OUT/(tag+"-ending.png")),full_page=True)
  tap('[data-tab="exit"]');p.once("dialog",lambda d:d.accept());tap("#begin")
  act("continue","summarize","investigate","finish","continue","continue","continue","summary","continue","finish","continue","finish","continue","report")
  assert len(state()["records"])==2 and p.locator("#award").is_hidden()
