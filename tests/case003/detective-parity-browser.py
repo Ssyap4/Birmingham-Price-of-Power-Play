@@ -6,7 +6,7 @@ from threading import Thread
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from contextlib import suppress
 import json, subprocess
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import expect, sync_playwright
 
 ROOT=Path(__file__).resolve().parents[2]
 DIST=ROOT/"campaign-unified-dist"
@@ -19,7 +19,17 @@ class Quiet(SimpleHTTPRequestHandler):
             super().copyfile(source,outputfile)
 def tap(p,s):
     el=p.locator(s).first
-    el.evaluate("e=>e.scrollIntoView({block:'center',behavior:'instant'})")
+    # Fixed thumb docks are already in view. Give WebKit time to apply a
+    # preceding story scroll before it dispatches the next touch.
+    el.evaluate("""async el => {
+        const fixed = el.closest('#case001QuickNav, #quickNav');
+        if (!fixed || getComputedStyle(fixed).position !== 'fixed') {
+            el.scrollIntoView({block:'center',behavior:'instant'});
+            return;
+        }
+        await new Promise(resolve => requestAnimationFrame(() =>
+            requestAnimationFrame(resolve)));
+    }""")
     el.tap()
 def saved(p,k): return p.evaluate("k=>localStorage.getItem(k)",k)
 def snap(p,name):
@@ -63,12 +73,13 @@ def run(browser,engine,origin,width):
     scene_at_top(p,"#caseScene")
     snap(p,f"{engine}-{width}-001-scene")
     tap(p,'[data-choice-target=widow]')
+    p.wait_for_function("() => BirminghamCase.dossierView()?.node === 'widow'")
     scene_at_top(p,"#caseScene")
     raw=saved(p,"birmingham_case_smol_heath_v1_jack")
     y=p.evaluate("scrollY")
     tap(p,"#case001QuickNav [data-go=witnesses]")
-    assert p.locator(".v33-shade[data-inline=true] .case001-dossier-person").count()==1
-    assert p.locator("#case001QuickNav").is_visible()
+    expect(p.locator(".v33-shade[data-inline=true] .case001-dossier-person")).to_have_count(1)
+    expect(p.locator("#case001QuickNav")).to_be_visible()
     tap(p,"#case001QuickNav [data-go=journal]")
     assert p.locator(".case001-dossier-event").count()>=3
     tap(p,".case001-dossier-event button")
