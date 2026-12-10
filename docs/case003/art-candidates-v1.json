@@ -7,10 +7,10 @@
   "candidateCount": 83,
   "missingIds": [],
   "summary": {
-    "totalBytes": 8893826,
+    "totalBytes": 8975962,
     "targetBytes": 13631488,
     "excessBytes": 0,
-    "averageBytes": 107154.5,
+    "averageBytes": 108144.1,
     "countsByCategory": {
       "briefing": 1,
       "portrait": 9,
@@ -1219,21 +1219,26 @@
       "color": "RGB",
       "width": 720,
       "height": 900,
-      "bytes": 123662,
-      "sha256": "69fbad58e2d226f0d00b6a0bb4234fc69d3bd769c755757546c97b5c3a649886",
-      "gitBlobSha1": "af9b9bcd19725de43283090814f95b851bfd3ee7",
-      "sourceSha256": "391aa74033c9a27e7128185cd1af8e4fe2008ad5e38dfb4b37d7bfe0cab6d0b2",
+      "bytes": 120196,
+      "sha256": "6c1e4aee0b2458a0016d8fe7b74d81d9130d1e9c710d3b610abb55053a918d41",
+      "gitBlobSha1": "5c087d3ff6692ffebead9a25ed46fcb1edef1546",
+      "sourceSha256": "388e966a4fa58caad53ffb9cd72ff32b67de6b2e777022762e1ae7d9e08a3ab1",
       "sourceDimensions": [
         1122,
         1402
       ],
       "webpQuality": 89,
       "generationId": null,
-      "exportId": "465e54dc-9cb3-4f81-aa1a-26156030ad63",
+      "exportId": "824e2905-72ad-4317-bb3e-f48dfc367717",
       "status": "candidate",
       "review": {
         "status": "passed",
-        "summary": "Повтор: корешок и схематический рисунок прижима в помещении поставщика. Людей нет, присутствие Восса не подразумевается."
+        "summary": "Поздние сумерки за высоким окном; существующая лампа освещает корешок и зарисовку прижима, помещение поставщика сохранено."
+      },
+      "lightingRevision": {
+        "wave": "1.1",
+        "timeOfDay": "late-dusk",
+        "previousGitBlobSha1": "af9b9bcd19725de43283090814f95b851bfd3ee7"
       }
     },
     {
@@ -1246,21 +1251,26 @@
       "color": "RGB",
       "width": 720,
       "height": 900,
-      "bytes": 88230,
-      "sha256": "44709d6e1c52eed6181d277e724ec732cd051bb59692598a47ee0e7df44d2b45",
-      "gitBlobSha1": "6810b2776e567254da5c29e7b15a79952a8bd7a8",
-      "sourceSha256": "74ff0c95da0259029447f19d9b9695eb990fa31c3ea154841f7d01b8f07f11cd",
+      "bytes": 77386,
+      "sha256": "c00c29f2764287e8476ee1e82376c769364446ae7a5efd458b8db4f7830eb10c",
+      "gitBlobSha1": "c577092cce8d50617d1d19a90ccd5c8ea9e2f8c5",
+      "sourceSha256": "9e37c4b54f68510a407e86df7828170bb03492bb5a83ee581d7179f9432ce45a",
       "sourceDimensions": [
         1122,
         1402
       ],
       "webpQuality": 89,
       "generationId": null,
-      "exportId": "9f3dd6a0-fc18-436b-94c4-d79cef4a3f12",
+      "exportId": "3d8a0851-2bf2-4e39-9257-cb26dad192e7",
       "status": "candidate",
       "review": {
         "status": "passed",
-        "summary": "Малый надрыв белой манжеты Восса и отдельная зарисовка края ткани на стойке. Вмешательство и насилие не показаны."
+        "summary": "Холодные сумерки в окне и мягкое отражение лампы на стойке. Надрыв манжеты, жест Восса и зарисовка ткани различимы."
+      },
+      "lightingRevision": {
+        "wave": "1.1",
+        "timeOfDay": "late-dusk",
+        "previousGitBlobSha1": "6810b2776e567254da5c29e7b15a79952a8bd7a8"
       }
     },
     {
@@ -1327,21 +1337,26 @@
       "color": "RGB",
       "width": 720,
       "height": 900,
-      "bytes": 83144,
-      "sha256": "b9ac136c94cc65b390a1dee6c91686038291144ac02f66b49bddc63ad0128f5e",
-      "gitBlobSha1": "4a10bfc2f4d2adf77bd55a10ef9f643f46b02bd9",
-      "sourceSha256": "3dd8343d385a4b42bd17dbadb08d3157caf7e27fac774f3a52f17f915aa62bb0",
+      "bytes": 87068,
+      "sha256": "28213d34ae99b7149e6f582242dedd6df9cd5dec537fe0cb7b9048a78dbe23e2",
+      "gitBlobSha1": "dc4c540f5ce4ad7bfe4e2f0f37c7caf007f440b6",
+      "sourceSha256": "a8826b7344fdc9b51f6a1b4c7d0d49d1cf38e24c6c4dffd6ee18e1bcf73952c1",
       "sourceDimensions": [
         1122,
         1402
       ],
       "webpQuality": 89,
       "generationId": null,
-      "exportId": "42bfabb4-f6fd-4059-86e9-a9024a972f3e",
+      "exportId": "0eade254-d415-44e3-b889-40e99c381d4d",
       "status": "candidate",
       "review": {
         "status": "passed",
-        "summary": "Три отдельные сложенные записки под настольной лампой. Выбор ещё не сделан."
+        "summary": "Ночь за оконным переплётом. Изогнутая латунная лампа освещает три сложенные записки, решение ещё не показано."
+      },
+      "lightingRevision": {
+        "wave": "1.1",
+        "timeOfDay": "night",
+        "previousGitBlobSha1": "4a10bfc2f4d2adf77bd55a10ef9f643f46b02bd9"
       }
     },
     {
@@ -1354,21 +1369,26 @@
       "color": "RGB",
       "width": 720,
       "height": 900,
-      "bytes": 60412,
-      "sha256": "53baaef7c5cd5f8028bf8c7b960a32fd2fb72dce062c03e60267ec3654e8c55a",
-      "gitBlobSha1": "94c8ea7296bc8f81af0eedd92976c1f0678e68f9",
-      "sourceSha256": "0551a5696d8a38397714330ba4ac8fd10d25723838c4ff12401ce3827466e899",
+      "bytes": 68386,
+      "sha256": "4e7daa689094a7d78477ef6b59425f80617a756e5e67bcba9645d8a091fd6ae9",
+      "gitBlobSha1": "9b1dc12fb1de409305cbda77972adcd4327a52f9",
+      "sourceSha256": "868d6dd8db0f4072b4f0371f13b2cf1b35b765b9e4868a7f2e0221af6b4ac61b",
       "sourceDimensions": [
         1122,
         1402
       ],
       "webpQuality": 89,
       "generationId": null,
-      "exportId": "7eed594a-e079-4bb6-a83b-d596ad44fa1e",
+      "exportId": "9494453c-cc08-4fce-9d6f-9f01c6f6b811",
       "status": "candidate",
       "review": {
         "status": "passed",
-        "summary": "Восс за строгим столом пододвигает чистый неподписанный лист. Часы под стеклянным колпаком, надрыв манжеты вне кадра."
+        "summary": "Ночная улица за окном кабинета. Тёплая лампа сохраняет читаемыми лицо Восса, часы под колпаком и неподписанный лист."
+      },
+      "lightingRevision": {
+        "wave": "1.1",
+        "timeOfDay": "night",
+        "previousGitBlobSha1": "94c8ea7296bc8f81af0eedd92976c1f0678e68f9"
       }
     },
     {
@@ -1381,21 +1401,26 @@
       "color": "RGB",
       "width": 720,
       "height": 900,
-      "bytes": 66266,
-      "sha256": "704358a8c0261d80823c23c2d1fd34e793f1e35967a8f5afc958cc7a27401845",
-      "gitBlobSha1": "160c33525561886bdca0e2adb06163030e0ec062",
-      "sourceSha256": "4fd02de212defe5fc68e11f4e838f73fecb831cdb84df40df0b74a6a0a2b1ca1",
+      "bytes": 76554,
+      "sha256": "e5ceebf4a73f2ff325140b6c3b158a4819d4cc45eeb0160080074679e64c678d",
+      "gitBlobSha1": "fab2d4feb07c61cc256b05d1801bfe1a3b6d06d1",
+      "sourceSha256": "e6a03a25cd4ba487b59260e2843513138b88edbc901236f77fa38ffa5a22c553",
       "sourceDimensions": [
         1122,
         1402
       ],
       "webpQuality": 89,
       "generationId": null,
-      "exportId": "f99b217b-a302-4467-9c24-5dd33bdffb10",
+      "exportId": "646feccf-6ade-4b36-b2f4-04368c4844c5",
       "status": "candidate",
       "review": {
         "status": "passed",
-        "summary": "Боковой план со спинками двух стульев, неподписанным листом и рукой Восса. Платёж или передача имущества отсутствуют."
+        "summary": "Ночной вид кабинета с бокового ракурса; под лампой видны часы, два стула, рука Восса и неподписанный лист."
+      },
+      "lightingRevision": {
+        "wave": "1.1",
+        "timeOfDay": "night",
+        "previousGitBlobSha1": "160c33525561886bdca0e2adb06163030e0ec062"
       }
     },
     {
@@ -1408,21 +1433,26 @@
       "color": "RGB",
       "width": 720,
       "height": 900,
-      "bytes": 105322,
-      "sha256": "c67c41bd2a63af64c3b89e747e54ca560f2929a0fdb8b96c503b784a2eb10106",
-      "gitBlobSha1": "4ba0404c6c2029a22b899df90a4b89cb692d6db6",
-      "sourceSha256": "dd0271029dccaf5614aa82c0c5dad629c4344fc7c5829c428defba8c2ae03565",
+      "bytes": 111502,
+      "sha256": "d19aeba29018e6e80f3ebd8608da452947a1a9772798da1ee4b4dfc2cfbbddd1",
+      "gitBlobSha1": "c21bac49d2d65618176564451329f9f8dae616ce",
+      "sourceSha256": "f168d896f8f889179dacf112cfa0b1a189a0cbf2af6b22996bfde5ef81c4fa3a",
       "sourceDimensions": [
         1122,
         1402
       ],
       "webpQuality": 89,
       "generationId": null,
-      "exportId": "5b245fd6-e8ac-47e9-b9a0-189aaaa19959",
+      "exportId": "ee66aedc-a48e-4b73-8ddf-40e797c56a83",
       "status": "candidate",
       "review": {
         "status": "passed",
-        "summary": "Дарн показывает предметы на лотке с пустыми ячейками. Видны кольцо и раскрытые часы; имущество остаётся у Дарна."
+        "summary": "Ночь за ставнями и боковым окном. Подвесная лампа освещает Дарна и лоток с кольцом, часами и пустыми ячейками."
+      },
+      "lightingRevision": {
+        "wave": "1.1",
+        "timeOfDay": "night",
+        "previousGitBlobSha1": "4ba0404c6c2029a22b899df90a4b89cb692d6db6"
       }
     },
     {
@@ -1435,21 +1465,26 @@
       "color": "RGB",
       "width": 720,
       "height": 900,
-      "bytes": 97752,
-      "sha256": "15c1fefd94ad299b296219de26a9918551c1f783b2831cd789aaaa5a07e76ff2",
-      "gitBlobSha1": "ddd965a9c3d6d002ee74cf37e8598134b93230da",
-      "sourceSha256": "6bab1558ec86d36b5e8f0f609061b4586cee3b8a6827d12d14f5237ee9522f81",
+      "bytes": 117458,
+      "sha256": "b7bef2d3d8741a8169408f495a9f095d7a64f9be0b879311d39bac3a73fd1422",
+      "gitBlobSha1": "75b4fa9383c20b649f9376ad510fab7dfd040e9f",
+      "sourceSha256": "1c1e7f345ea31961da7fcfd657542d1986cce12ca73826812dd01a8e652bfd02",
       "sourceDimensions": [
         1122,
         1402
       ],
       "webpQuality": 89,
       "generationId": null,
-      "exportId": "9fd16bb4-455e-4e06-9f05-4c7f9cb23a84",
+      "exportId": "fd40afda-f55e-442d-a122-e6ca92d1b860",
       "status": "candidate",
       "review": {
         "status": "passed",
-        "summary": "Низкий ракурс вдоль пустых ячеек лотка. В ближайшей выцветшая ткань, силуэт Дарна в нерезкости."
+        "summary": "Ночной свет за окном и ставнями. В локальном тепле лампы различимы пустые ячейки и выцветшая ткань."
+      },
+      "lightingRevision": {
+        "wave": "1.1",
+        "timeOfDay": "night",
+        "previousGitBlobSha1": "ddd965a9c3d6d002ee74cf37e8598134b93230da"
       }
     },
     {
@@ -1462,21 +1497,26 @@
       "color": "RGB",
       "width": 720,
       "height": 900,
-      "bytes": 106334,
-      "sha256": "14a1464d192b7027952926effa2f3f7e2b78032b7c03ff490d089a0f29204af7",
-      "gitBlobSha1": "475ad400a3f7a862200af789fea0df1dde96ca7c",
-      "sourceSha256": "5f14e479e3e04bfbb04002279c8085d04f15bbdef270a87309d95e743a9d420e",
+      "bytes": 103198,
+      "sha256": "cf79b0293836bde8e1337cd428f6ddf9d41cdfa541f673a1b139816d61a85548",
+      "gitBlobSha1": "0cf273d3d6f9cb440f459293a69cbbf6ca02edcf",
+      "sourceSha256": "439a5cb34ed49ce88307f324c06201ce1a138c484e4f5aa24a9e33ae41618684",
       "sourceDimensions": [
         1122,
         1402
       ],
       "webpQuality": 89,
       "generationId": null,
-      "exportId": "2de22d91-c702-40a8-88be-6b47661330d0",
+      "exportId": "cc6795fd-0c72-4e3c-aef5-ced25efddc65",
       "status": "candidate",
       "review": {
         "status": "passed",
-        "summary": "Эш освобождает край стола, рядом открытый портфель и сохнущий жакет. Материалы ещё не приняты."
+        "summary": "Ночь за окном кабинета Эш. Настольная лампа выделяет лицо, руки и бумаги; портфель остаётся открытым."
+      },
+      "lightingRevision": {
+        "wave": "1.1",
+        "timeOfDay": "night",
+        "previousGitBlobSha1": "475ad400a3f7a862200af789fea0df1dde96ca7c"
       }
     },
     {
@@ -1489,21 +1529,26 @@
       "color": "RGB",
       "width": 720,
       "height": 900,
-      "bytes": 98416,
-      "sha256": "10739ed55f3a695b10fe6c9a912f0cbd643fdc682f7c66ee374c4d4d6f775d59",
-      "gitBlobSha1": "718f9f895651344570d476ee0fad042610646700",
-      "sourceSha256": "a1be88304c52158ae04417cc2d05d967620f363382dba6ac8daf1c427dc8860d",
+      "bytes": 104754,
+      "sha256": "f4a277b07209b80f0c887ed354b13d82f77d54749d5e455a13ea5f6bd9f2dd12",
+      "gitBlobSha1": "f5c117e7081f67be9d57f3c8ad6699b2b7f73a63",
+      "sourceSha256": "c82c810bfd7196beb689582838d3c3990be0997c47e618504ed6ac9cc49c0c30",
       "sourceDimensions": [
         1122,
         1402
       ],
       "webpQuality": 89,
       "generationId": null,
-      "exportId": "c1986cb4-aa9d-4685-b390-cd0a59c78e04",
+      "exportId": "382d4a0b-f138-463a-8d41-c8f291e65648",
       "status": "candidate",
       "review": {
         "status": "passed",
-        "summary": "Эш возле стопки конвертов, два выдвинутых конверта размечены неразборчиво. Письма ещё у Эш."
+        "summary": "Ночной вид из окна Эш; под тёплой лампой читаются жест и раскладка конвертов без изменения их роли."
+      },
+      "lightingRevision": {
+        "wave": "1.1",
+        "timeOfDay": "night",
+        "previousGitBlobSha1": "718f9f895651344570d476ee0fad042610646700"
       }
     },
     {
@@ -1516,21 +1561,26 @@
       "color": "RGB",
       "width": 720,
       "height": 900,
-      "bytes": 121142,
-      "sha256": "c410bdd8eba89358271a40aee176bd895bfbe847efb909c2b8e08799edc39415",
-      "gitBlobSha1": "5b84d9c4bc87f7d7a1f824b9d09e17ccd934f667",
-      "sourceSha256": "bfb2d41074078669cccc95c051450b69f15a0acb3daba789f9a3a2b410bda670",
+      "bytes": 123936,
+      "sha256": "938fa231a058a29c86ae34294415fcc4007b3c39e494acf76e3e19f7e1e7d252",
+      "gitBlobSha1": "f3f0403ece3503b60d5907ecd3bb14ec7cc49f5c",
+      "sourceSha256": "e85ca8a35ccd88358812e2f36a05ab6320f7db55419a9d0aa2c9bd81ac0e5643",
       "sourceDimensions": [
         1122,
         1402
       ],
       "webpQuality": 89,
       "generationId": null,
-      "exportId": "9db7592e-21ce-44e5-a00b-12bd846043a7",
+      "exportId": "a6528212-c824-4bcb-b65c-b2d24a52137c",
       "status": "candidate",
       "review": {
         "status": "passed",
-        "summary": "Сухая пустая кладовая, целый запор и чистая опись. Партия ещё не перемещена."
+        "summary": "Ночь за дальним окном; мягкий тёплый свет от двери освещает пустые полки, целый запор и чистую опись."
+      },
+      "lightingRevision": {
+        "wave": "1.1",
+        "timeOfDay": "night",
+        "previousGitBlobSha1": "5b84d9c4bc87f7d7a1f824b9d09e17ccd934f667"
       }
     },
     {
@@ -2002,21 +2052,26 @@
       "color": "RGB",
       "width": 720,
       "height": 900,
-      "bytes": 84576,
-      "sha256": "e98cbdab062e773ca0b23e0661484684fd2722a0d0c748778ff8a1148b4cea9e",
-      "gitBlobSha1": "f3b9184a8b5787f260bb3c330e96f371aa45a167",
-      "sourceSha256": "29368044aef2ea7efdca91048a746b1840f836a6c5da26e87ed0b40923a79036",
+      "bytes": 107614,
+      "sha256": "eb679afbb7f81d27e758ee82ba8746e2188518ef07da87e4113f4c7031457890",
+      "gitBlobSha1": "4052d274819c9a45d4f67c92fb6974d5bd56f452",
+      "sourceSha256": "e76be8e00498f8fa37ddcfe77691b4d07a77e6c157d613033485a29e63b0ff48",
       "sourceDimensions": [
         1122,
         1402
       ],
       "webpQuality": 89,
       "generationId": null,
-      "exportId": "c66d9e99-a18a-404b-a07d-7a93123c469d",
+      "exportId": "7337705e-bbb9-4e2c-8f76-1a3ab8e787ad",
       "status": "candidate",
       "review": {
         "status": "passed",
-        "summary": "Рука Дарна рядом с меткой коробки; фокус на реакции, подписи и передачи вещей нет."
+        "summary": "Ночь за ставнями и боковым окном Дарна. Локальный свет сохраняет различимыми лицо, жест и метку партии."
+      },
+      "lightingRevision": {
+        "wave": "1.1",
+        "timeOfDay": "night",
+        "previousGitBlobSha1": "f3b9184a8b5787f260bb3c330e96f371aa45a167"
       }
     },
     {
@@ -2083,21 +2138,26 @@
       "color": "RGB",
       "width": 720,
       "height": 900,
-      "bytes": 91410,
-      "sha256": "8c81f84ec6b6169f1f96359599594ad25b40d217274a9de256fcc5db41dc57fd",
-      "gitBlobSha1": "b45b5ff850ce54c9eea4e582b80d225990bcb4e2",
-      "sourceSha256": "388c225055365ac6bda9fc8962b6dc6fb1ff3c6f97c4e7386f14313a905ab2a3",
+      "bytes": 107698,
+      "sha256": "5e4f69153052a9c09e5485cd2f76ecd56da37c00bb31089c114549eb770224bc",
+      "gitBlobSha1": "3a2ea4e62835f926654a812f7c4fe63735fe83fb",
+      "sourceSha256": "7a75ae7d1a2a1fcca6b0d95619132bbcbc668b4067d0210afd0b336810b21378",
       "sourceDimensions": [
         1122,
         1402
       ],
       "webpQuality": 89,
       "generationId": null,
-      "exportId": "1045e413-4804-4ab4-b94e-e7ec8af03115",
+      "exportId": "2a10080d-4243-4a24-ba1c-d51ae433e9cb",
       "status": "candidate",
       "review": {
         "status": "passed",
-        "summary": "Три листа отчёта разложены отдельно. Эш читает, портфель открыт, материалы ещё не переданы."
+        "summary": "Ночной вид за окном кабинета Эш. Лампа освещает профиль, три раздельных листа и открытый портфель."
+      },
+      "lightingRevision": {
+        "wave": "1.1",
+        "timeOfDay": "night",
+        "previousGitBlobSha1": "b45b5ff850ce54c9eea4e582b80d225990bcb4e2"
       }
     },
     {
@@ -2164,21 +2224,26 @@
       "color": "RGB",
       "width": 720,
       "height": 900,
-      "bytes": 74112,
-      "sha256": "55979150fe394e32957dbe9e02a2ce5a49d03f56e403212aa6b274981150f3b2",
-      "gitBlobSha1": "d42c4cc971028f547094cbb1f6036889402d8f56",
-      "sourceSha256": "df5bbd9da5b2c678f4f94b5863b7f8df03418b2f12008bdabcd33b37dbbbfd26",
+      "bytes": 66364,
+      "sha256": "a20c33cd0d8c1a2ab501c0e5b9f698b207d5d0c936539fc37a389bb43d899bd9",
+      "gitBlobSha1": "38ff9ba1d7b885f46a28e7128d3eda6a432f604d",
+      "sourceSha256": "a56b21f966edc11b46e6e8ebce12bd5725e9b1f9e9cf915731a6d17d48e288d0",
       "sourceDimensions": [
         1122,
         1402
       ],
       "webpQuality": 89,
       "generationId": null,
-      "exportId": "f692a397-b168-42e5-b151-6ee5067dcc52",
+      "exportId": "aee199c3-4be5-453a-947c-5d17c25a1178",
       "status": "candidate",
       "review": {
         "status": "passed",
-        "summary": "Восс наблюдает за чистым листом, часы под колпаком у руки. Сделка не заключена, повреждение манжеты вне поля зрения."
+        "summary": "В окне кабинета ночь, настольная лампа освещает лицо Восса в профиль, часы под колпаком и неподписанный лист."
+      },
+      "lightingRevision": {
+        "wave": "1.1",
+        "timeOfDay": "night",
+        "previousGitBlobSha1": "d42c4cc971028f547094cbb1f6036889402d8f56"
       }
     },
     {
@@ -2245,21 +2310,26 @@
       "color": "RGB",
       "width": 720,
       "height": 900,
-      "bytes": 116034,
-      "sha256": "edb89390c281902659ac75e88a9dd67cd3fa071a49d4c588b732d49ddc0e365e",
-      "gitBlobSha1": "e78dd92e4941982794334ce8bbbf027b7f80fb42",
-      "sourceSha256": "85d596217dac2b2a701cf93a363f22b0938c894c3dd39e7ee8793fc92d575f18",
+      "bytes": 126834,
+      "sha256": "f313f07c5b6fddf3c4b0c4ceef67547bdfa0af75cc2511f50cddefd0483836c2",
+      "gitBlobSha1": "53cb9d520797e6e71a34a5e2ad07f561b2df3d12",
+      "sourceSha256": "e8f80d5eb5b7cdad89b28a4cb46480fe49c13b21a441f097bd73d4d2477ab79b",
       "sourceDimensions": [
         1122,
         1402
       ],
       "webpQuality": 89,
       "generationId": null,
-      "exportId": "d203b651-cc3d-44e0-b4d5-4c897f361db6",
+      "exportId": "1a4301f6-c6f3-4a68-a0db-e32133ad25af",
       "status": "candidate",
       "review": {
         "status": "passed",
-        "summary": "Сухие пустые полки, целый запор и место для описи. Хранение ещё не началось."
+        "summary": "Ночь за дальним окном. Тёплый свет от двери выделяет целый запор, пустые полки и чистую опись."
+      },
+      "lightingRevision": {
+        "wave": "1.1",
+        "timeOfDay": "night",
+        "previousGitBlobSha1": "e78dd92e4941982794334ce8bbbf027b7f80fb42"
       }
     }
   ]
