@@ -1,0 +1,704 @@
+{
+  "schemaVersion": 1,
+  "caseId": "003",
+  "reviewedHead": "08d4604f9ed2bcad71c384c29837a279630a1af4",
+  "sourceManifest": "docs/case003/art-candidates-v1.json",
+  "status": "partial-art-approval",
+  "counts": {
+    "reviewed": 83,
+    "approved": 69,
+    "reviseLighting": 14
+  },
+  "technicalVerification": {
+    "treeFiles": 83,
+    "matchingPathsSizesAndGitBlobIds": 83,
+    "uniqueGitBlobIds": 83,
+    "uniqueDeclaredSHA256": 83,
+    "uniqueDeclaredSourceSHA256": 83,
+    "totalBytes": 8893826,
+    "maxBytes": 220388,
+    "displayedImages": 83,
+    "independentSHA256Recalculation": false,
+    "localBrowserTestsRepeated": false
+  },
+  "records": [
+    {
+      "id": "briefing",
+      "path": "assets/case003/briefing/case003-briefing.webp",
+      "gitBlobSha1": "94985df223fbb3a79abec75be083dbad51e8f4a4",
+      "sha256": "bd32e53e7c7d9d1505d6e07cb8c0384ea3eb14a602c22d46711ed6dc8a10bfe8",
+      "bytes": 154152,
+      "decision": "art-approved"
+    },
+    {
+      "id": "clara",
+      "path": "assets/case003/portraits/clara.webp",
+      "gitBlobSha1": "e0d03744601dad42879cb4b0ee7d4d7af05e0488",
+      "sha256": "4238fb318e9d94053c2baadf1e555d5d4bfcbaf804266cb245a4ed86109ec7a0",
+      "bytes": 122050,
+      "decision": "art-approved"
+    },
+    {
+      "id": "bell",
+      "path": "assets/case003/portraits/bell.webp",
+      "gitBlobSha1": "a11f46ce3310b8b501bd21a2973e7f897b53043a",
+      "sha256": "db82eef010319beada7f4c37bf7e4a9b594cee403244ead25c5629dd29b068e6",
+      "bytes": 83262,
+      "decision": "art-approved"
+    },
+    {
+      "id": "voss",
+      "path": "assets/case003/portraits/voss.webp",
+      "gitBlobSha1": "15289398c0484512c7cbf4e283b4789172c10fd4",
+      "sha256": "c27bd40848294b920f905d458391098d25250baab1eed1058ddd89acd30ff7b0",
+      "bytes": 63694,
+      "decision": "art-approved"
+    },
+    {
+      "id": "ida",
+      "path": "assets/case003/portraits/ida.webp",
+      "gitBlobSha1": "4adddb1beb8457c717c001e3b1944c1064298ac5",
+      "sha256": "6a3d597c93b58b896e13db1e02a1ab23e3710d59063680c60189c41f627a11dd",
+      "bytes": 87866,
+      "decision": "art-approved"
+    },
+    {
+      "id": "marsh",
+      "path": "assets/case003/portraits/marsh.webp",
+      "gitBlobSha1": "996c641a4e45e6a6f7caec884feced66dba73c42",
+      "sha256": "298a91e89d600c2102df807eb871ceb40a96fe4722a12532353784e761bc5e11",
+      "bytes": 113730,
+      "decision": "art-approved"
+    },
+    {
+      "id": "darn",
+      "path": "assets/case003/portraits/darn.webp",
+      "gitBlobSha1": "f9bf3019e262425487ec679ddeeab927e18a02fb",
+      "sha256": "46b48ad62c9fd61dc5c0fff79d2f9fce25e1cc735890f361bac5aa71c3c23b2f",
+      "bytes": 95548,
+      "decision": "art-approved"
+    },
+    {
+      "id": "ash",
+      "path": "assets/case003/portraits/ash.webp",
+      "gitBlobSha1": "4c69ebc73560946229f3fc03bf7a14d5ca5a2a28",
+      "sha256": "a1fba727594202d02f62011a38fc20233695cb562a0056e1a1eca306e5921e18",
+      "bytes": 105850,
+      "decision": "art-approved"
+    },
+    {
+      "id": "nell",
+      "path": "assets/case003/portraits/nell.webp",
+      "gitBlobSha1": "0a1a78998157f91c2ddc838e5f31f0698310f23c",
+      "sha256": "5b605cdd24064bb71d8c359fc1e4d2591a72d3cca3cf0f0580dd994b6478532b",
+      "bytes": 109408,
+      "decision": "art-approved"
+    },
+    {
+      "id": "cole",
+      "path": "assets/case003/portraits/cole.webp",
+      "gitBlobSha1": "816cb8daad3b5e343f143dde6312364a9ed4036d",
+      "sha256": "7165bbc39d29996f7fe3a4a4da43b23f2b9f39a2d32e59665e82ca746dca5fd8",
+      "bytes": 82266,
+      "decision": "art-approved"
+    },
+    {
+      "id": "P01",
+      "path": "assets/case003/scenes/case003-p01.webp",
+      "gitBlobSha1": "976370b9f206e1601666bad76a1b469172792580",
+      "sha256": "01425fe55276a876b20ffadb9319297c84d23fdc173fb62860861afec6fcef90",
+      "bytes": 153286,
+      "decision": "art-approved"
+    },
+    {
+      "id": "P01a",
+      "path": "assets/case003/scenes/case003-p01a.webp",
+      "gitBlobSha1": "7976d245f1c1a703a227626522232a652ed96c8c",
+      "sha256": "607822e8d3d1c4d7a9f0b34bbfcb479c800a955adafa3daa9b44bb9f910d984c",
+      "bytes": 110336,
+      "decision": "art-approved"
+    },
+    {
+      "id": "A01",
+      "path": "assets/case003/scenes/case003-a01.webp",
+      "gitBlobSha1": "f5d42ade2f344d93488e6be1f0e7a38b1ae7b445",
+      "sha256": "dbe55e3857a8f490e913c74f660a91ac3226d9fd82799c742f894a7f08c760ce",
+      "bytes": 97898,
+      "decision": "art-approved"
+    },
+    {
+      "id": "A01a",
+      "path": "assets/case003/scenes/case003-a01a.webp",
+      "gitBlobSha1": "694b47880ebe027eaa69e2aad88cb960ff0f7287",
+      "sha256": "b9480943328bae9c25603b76a065f6b78f29c9a787adec5ce1b8fc548a07e11a",
+      "bytes": 82050,
+      "decision": "art-approved"
+    },
+    {
+      "id": "A02",
+      "path": "assets/case003/scenes/case003-a02.webp",
+      "gitBlobSha1": "09baf20805be18f146ba21ec843070a3507004cd",
+      "sha256": "ca6ffd089fe13005577ae0254452112080da07d57a3964833428e84f2b7cad6c",
+      "bytes": 170880,
+      "decision": "art-approved"
+    },
+    {
+      "id": "A03",
+      "path": "assets/case003/scenes/case003-a03.webp",
+      "gitBlobSha1": "7fa60e05046a9cb7f07e58ebe29c98302d2550c8",
+      "sha256": "f3e3c40708f32cd2d5dbddf5e49ccc5be7a22fc97e8de7084dcc575ab1fd4d91",
+      "bytes": 106664,
+      "decision": "art-approved"
+    },
+    {
+      "id": "A04",
+      "path": "assets/case003/scenes/case003-a04.webp",
+      "gitBlobSha1": "da035b5403e6eb5f4cfcc52c1718130f703aa294",
+      "sha256": "d1c018676e827b450cd0e07a91ab37e54f450df34d157e4788e4bdbddca260c5",
+      "bytes": 115538,
+      "decision": "art-approved"
+    },
+    {
+      "id": "A05",
+      "path": "assets/case003/scenes/case003-a05.webp",
+      "gitBlobSha1": "f475fa7316627e49cc04f7984e140c0d99f7d48a",
+      "sha256": "f6a96f07fab9e182741eefa9b876b46ab76f37b0801cbfe7ca8b1e9b883b28c5",
+      "bytes": 170740,
+      "decision": "art-approved"
+    },
+    {
+      "id": "B00",
+      "path": "assets/case003/scenes/case003-b00.webp",
+      "gitBlobSha1": "9a5d57dc70902f5cd2f97ff29a871ec8c6a1f221",
+      "sha256": "383d9bfad562b30009246cf298d93e92b4c6dd5f719be313678cfa6d7f2b3d42",
+      "bytes": 220388,
+      "decision": "art-approved"
+    },
+    {
+      "id": "B01",
+      "path": "assets/case003/scenes/case003-b01.webp",
+      "gitBlobSha1": "09a7d78c0696bcbf5fd772f349c6401bbbf1be97",
+      "sha256": "9c751732a0673c8dc9fc90231a59d47ceda9bbbaaf90c2e08640917146b3d60f",
+      "bytes": 96492,
+      "decision": "art-approved"
+    },
+    {
+      "id": "B01a",
+      "path": "assets/case003/scenes/case003-b01a.webp",
+      "gitBlobSha1": "66a7af2f6071878d36693dbb3c7a05b9bd0d2a60",
+      "sha256": "b6e64056a08f341932b5d58d6d9a2c9a6c66ce724dc33807ef62bf7e62b55234",
+      "bytes": 104978,
+      "decision": "art-approved"
+    },
+    {
+      "id": "B02",
+      "path": "assets/case003/scenes/case003-b02.webp",
+      "gitBlobSha1": "9157c832ba782831d35a3027e56157630cfda53b",
+      "sha256": "fe3c8e8fd118f54ebe1dd8554a38bca8a837a8adb543fecead97c0d9fe56f703",
+      "bytes": 59862,
+      "decision": "art-approved"
+    },
+    {
+      "id": "B03",
+      "path": "assets/case003/scenes/case003-b03.webp",
+      "gitBlobSha1": "12a868bd26d362cbce3908e98b7546d9152478c6",
+      "sha256": "d1e46a929e373b4a639b80a685ba3cbb04bc1639832c1ee57ff8a45b18db53eb",
+      "bytes": 73600,
+      "decision": "art-approved"
+    },
+    {
+      "id": "B04",
+      "path": "assets/case003/scenes/case003-b04.webp",
+      "gitBlobSha1": "69f9ee6a32ad28d2ac3b7f0f42a202220f7b07ca",
+      "sha256": "5d2bc9aac4e0ee6944a07470c728c6c893122e08d11446846b666632bb9ebd66",
+      "bytes": 114828,
+      "decision": "art-approved"
+    },
+    {
+      "id": "B04a",
+      "path": "assets/case003/scenes/case003-b04a.webp",
+      "gitBlobSha1": "701b9b11f9516f50c86a057cadec668cfff5e162",
+      "sha256": "2f455d8fbbcaf06009ea124587511787bd07066be9da8983d9e2d148a32db627",
+      "bytes": 97984,
+      "decision": "art-approved"
+    },
+    {
+      "id": "B05",
+      "path": "assets/case003/scenes/case003-b05.webp",
+      "gitBlobSha1": "a0b25fe4346c019a901b0669ed75d77a40d8c979",
+      "sha256": "04b37aa73e99d04dd87c51aa4420da9650794c5cf84d9c6bee9ed27a81d711d3",
+      "bytes": 104300,
+      "decision": "art-approved"
+    },
+    {
+      "id": "B06",
+      "path": "assets/case003/scenes/case003-b06.webp",
+      "gitBlobSha1": "d06e3af46b116a86296d9945aa149b7d10c83741",
+      "sha256": "0489cda24bc4b9fa672e75e0766244f1be179d0cbf20f5383c351da8ddfafbd5",
+      "bytes": 136186,
+      "decision": "art-approved"
+    },
+    {
+      "id": "B07",
+      "path": "assets/case003/scenes/case003-b07.webp",
+      "gitBlobSha1": "ca8d23517a392dde794f13ec74fa380d83a449e8",
+      "sha256": "a2fc66e459653543d3ff76c88b235ed76e3f02fcdeaaecb9ad728165dc97b443",
+      "bytes": 101364,
+      "decision": "art-approved"
+    },
+    {
+      "id": "B07a",
+      "path": "assets/case003/scenes/case003-b07a.webp",
+      "gitBlobSha1": "ad66f4b50e8bf36c25968c9bfb0ce2587d762924",
+      "sha256": "82463e03d656bc56e0b5f6f1bfc0c3276abc222703692e7c2a49ea356b8758a2",
+      "bytes": 79268,
+      "decision": "art-approved"
+    },
+    {
+      "id": "B08",
+      "path": "assets/case003/scenes/case003-b08.webp",
+      "gitBlobSha1": "f6f7bf2eb0d59b08ced8fc47718d18edfb6a4366",
+      "sha256": "4dc1425c92b28fa3837460daa201ff93abd1a8f59c542da43ed6884f25a47902",
+      "bytes": 93590,
+      "decision": "art-approved"
+    },
+    {
+      "id": "B09",
+      "path": "assets/case003/scenes/case003-b09.webp",
+      "gitBlobSha1": "5fe0ef659f0c3217286d15cf914232ece0967661",
+      "sha256": "80b82cff884a241a824749ba35f0d9674d50dfd65695b1788d15807ae70a3677",
+      "bytes": 120112,
+      "decision": "art-approved"
+    },
+    {
+      "id": "B10",
+      "path": "assets/case003/scenes/case003-b10.webp",
+      "gitBlobSha1": "746131eec56eb789149f19443ba6b7979016816c",
+      "sha256": "9c3f873fd53edc1de4b2a2824ae9b053cc41ed4563d5aaab5a99fef25a285d0f",
+      "bytes": 82352,
+      "decision": "art-approved"
+    },
+    {
+      "id": "C01",
+      "path": "assets/case003/scenes/case003-c01.webp",
+      "gitBlobSha1": "ea06636662aa4ea75851515afe00c4af893df078",
+      "sha256": "2abd649fe23fbc804182c5347899a532619261445417d3c1161aed6344d6cfa3",
+      "bytes": 119826,
+      "decision": "art-approved"
+    },
+    {
+      "id": "C01a",
+      "path": "assets/case003/scenes/case003-c01a.webp",
+      "gitBlobSha1": "42967a09fc20aa8c843677372c4ac0995e7afc02",
+      "sha256": "a1d7ceeb54be3d6bf004828f82d77f0b5061bc5a6e635e3deae2d2daa0d994f8",
+      "bytes": 97002,
+      "decision": "art-approved"
+    },
+    {
+      "id": "C02",
+      "path": "assets/case003/scenes/case003-c02.webp",
+      "gitBlobSha1": "e99b29930956949e76613eabf6a113470278b2f1",
+      "sha256": "b310eab819dbea2eea912c6fd2678d34778bba889fef25fae1d167c139354afb",
+      "bytes": 108562,
+      "decision": "art-approved"
+    },
+    {
+      "id": "C02a",
+      "path": "assets/case003/scenes/case003-c02a.webp",
+      "gitBlobSha1": "8cdaa0093ea0e3046826e775ac7c50323db385e6",
+      "sha256": "d1e8bbc3cd273270bcf9b3763fe4c480390d590fbdbfe617a9d79fc58f39b557",
+      "bytes": 115528,
+      "decision": "art-approved"
+    },
+    {
+      "id": "C03",
+      "path": "assets/case003/scenes/case003-c03.webp",
+      "gitBlobSha1": "6f251133663a9257874e3e6ab0b9723694278048",
+      "sha256": "f2dac1e56edceabc623d6c00b0af025360f024531ebcd7bf4e80c1d6954b244c",
+      "bytes": 86390,
+      "decision": "art-approved"
+    },
+    {
+      "id": "C03a",
+      "path": "assets/case003/scenes/case003-c03a.webp",
+      "gitBlobSha1": "9699f038f90e35ab56798b3d942f66d6b32d63d9",
+      "sha256": "6d5d89b37197920e1170549f3b62f4d3a2a546001b13771fad6b7d8545574c33",
+      "bytes": 103806,
+      "decision": "art-approved"
+    },
+    {
+      "id": "C04",
+      "path": "assets/case003/scenes/case003-c04.webp",
+      "gitBlobSha1": "d341801913a42d509eb1c528af49b85ee116b006",
+      "sha256": "079712569fbb2bc1e8119c51c4d2cf7291d40219399651aa6b4ed9c16886d230",
+      "bytes": 111540,
+      "decision": "art-approved"
+    },
+    {
+      "id": "C05",
+      "path": "assets/case003/scenes/case003-c05.webp",
+      "gitBlobSha1": "be15fb326969c4baf4533c83573b90ca9d08ccd8",
+      "sha256": "d1c6f6a796c95d37312c48115ed8c02006a0ba335604aae5ae655b60c410f8cb",
+      "bytes": 145694,
+      "decision": "art-approved"
+    },
+    {
+      "id": "D00",
+      "path": "assets/case003/scenes/case003-d00.webp",
+      "gitBlobSha1": "fae47ee0dfcee27a63d73744cd5c8fa0c70039af",
+      "sha256": "5c1d96c31fd7579e31ef088d1f15cc983028b751bf4f391ca3853d5c769a6320",
+      "bytes": 130230,
+      "decision": "art-approved"
+    },
+    {
+      "id": "D01",
+      "path": "assets/case003/scenes/case003-d01.webp",
+      "gitBlobSha1": "0aa8a4b533d67522a5bb47da02076d022c7f7acd",
+      "sha256": "40923bd0acf4f090a67c19853f5800bd85890ad46dab6ff85b2b98584fd6e45f",
+      "bytes": 96748,
+      "decision": "art-approved"
+    },
+    {
+      "id": "D01a",
+      "path": "assets/case003/scenes/case003-d01a.webp",
+      "gitBlobSha1": "fabbab6e4f881282f621a48ecb40157513a0b739",
+      "sha256": "aa505d73873f54eac551767c501c459645be9d58c7cb198e0b636ad527bc3996",
+      "bytes": 87710,
+      "decision": "art-approved"
+    },
+    {
+      "id": "D02",
+      "path": "assets/case003/scenes/case003-d02.webp",
+      "gitBlobSha1": "45f775a2f65bba9a8161d5598b2600704afadc65",
+      "sha256": "ae6f251ab5b22407b489f7ffe0a9555f253e6b426b10c3e72c29f23b49ee9bdd",
+      "bytes": 102628,
+      "decision": "art-approved"
+    },
+    {
+      "id": "D03",
+      "path": "assets/case003/scenes/case003-d03.webp",
+      "gitBlobSha1": "af9b9bcd19725de43283090814f95b851bfd3ee7",
+      "sha256": "69fbad58e2d226f0d00b6a0bb4234fc69d3bd769c755757546c97b5c3a649886",
+      "bytes": 123662,
+      "decision": "revise-lighting",
+      "reason": "Supplier interior is lit by strong daylight; relight to cool late dusk, warm practical lamp; preserve the clamp drawing and separate location."
+    },
+    {
+      "id": "D03a",
+      "path": "assets/case003/scenes/case003-d03a.webp",
+      "gitBlobSha1": "6810b2776e567254da5c29e7b15a79952a8bd7a8",
+      "sha256": "44709d6e1c52eed6181d277e724ec732cd051bb59692598a47ee0e7df44d2b45",
+      "bytes": 88230,
+      "decision": "revise-lighting",
+      "reason": "Daylight outside and sun patches on the counter; relight to dusk, preserve cuff tear and comparison sketch."
+    },
+    {
+      "id": "D04",
+      "path": "assets/case003/scenes/case003-d04.webp",
+      "gitBlobSha1": "4a1785f244476d2ab0ca779c47b92447e651a182",
+      "sha256": "1bb150359f433ec0ce5c6d7270876f435951f9da40b572d71284e623ab57a8fd",
+      "bytes": 85722,
+      "decision": "art-approved"
+    },
+    {
+      "id": "D05",
+      "path": "assets/case003/scenes/case003-d05.webp",
+      "gitBlobSha1": "4159a8da6bc6d9a21bf26ba640869ae4a053a1d9",
+      "sha256": "307c6458db7c2b86292d80aa4303e667e37bc24c972c2186ec57694e1323dd15",
+      "bytes": 89288,
+      "decision": "art-approved"
+    },
+    {
+      "id": "E00",
+      "path": "assets/case003/scenes/case003-e00.webp",
+      "gitBlobSha1": "4a10bfc2f4d2adf77bd55a10ef9f643f46b02bd9",
+      "sha256": "b9ac136c94cc65b390a1dee6c91686038291144ac02f66b49bddc63ad0128f5e",
+      "bytes": 83144,
+      "decision": "revise-lighting",
+      "reason": "Pale sky outside after D05 establishes night; darken outside to night, preserve the three envelopes and readable warm lamp."
+    },
+    {
+      "id": "E01",
+      "path": "assets/case003/scenes/case003-e01.webp",
+      "gitBlobSha1": "94c8ea7296bc8f81af0eedd92976c1f0678e68f9",
+      "sha256": "53baaef7c5cd5f8028bf8c7b960a32fd2fb72dce062c03e60267ec3654e8c55a",
+      "bytes": 60412,
+      "decision": "revise-lighting",
+      "reason": "Bright daytime window in Voss's office; use night outside, warm desk lamp and preserve face and unmarked sheet."
+    },
+    {
+      "id": "E01a",
+      "path": "assets/case003/scenes/case003-e01a.webp",
+      "gitBlobSha1": "160c33525561886bdca0e2adb06163030e0ec062",
+      "sha256": "704358a8c0261d80823c23c2d1fd34e793f1e35967a8f5afc958cc7a27401845",
+      "bytes": 66266,
+      "decision": "revise-lighting",
+      "reason": "Bright daylight window; match E01 night lighting and preserve the chairs, clock and unsigned sheet."
+    },
+    {
+      "id": "E02",
+      "path": "assets/case003/scenes/case003-e02.webp",
+      "gitBlobSha1": "4ba0404c6c2029a22b899df90a4b89cb692d6db6",
+      "sha256": "c67c41bd2a63af64c3b89e747e54ca560f2929a0fdb8b96c503b784a2eb10106",
+      "bytes": 105322,
+      "decision": "revise-lighting",
+      "reason": "Daylight visible through shutter slats and window; use night exterior, preserve the ring, watch, tray and Darn."
+    },
+    {
+      "id": "E02a",
+      "path": "assets/case003/scenes/case003-e02a.webp",
+      "gitBlobSha1": "ddd965a9c3d6d002ee74cf37e8598134b93230da",
+      "sha256": "15c1fefd94ad299b296219de26a9918551c1f783b2831cd789aaaa5a07e76ff2",
+      "bytes": 97752,
+      "decision": "revise-lighting",
+      "reason": "Daylight visible through shutters and window; match E02 night lighting, preserve empty compartments and cloth."
+    },
+    {
+      "id": "E03",
+      "path": "assets/case003/scenes/case003-e03.webp",
+      "gitBlobSha1": "475ad400a3f7a862200af789fea0df1dde96ca7c",
+      "sha256": "14a1464d192b7027952926effa2f3f7e2b78032b7c03ff490d089a0f29204af7",
+      "bytes": 106334,
+      "decision": "revise-lighting",
+      "reason": "Daylight behind Ash; use night exterior, warm practical light, preserve face and open case."
+    },
+    {
+      "id": "E03a",
+      "path": "assets/case003/scenes/case003-e03a.webp",
+      "gitBlobSha1": "718f9f895651344570d476ee0fad042610646700",
+      "sha256": "10739ed55f3a695b10fe6c9a912f0cbd643fdc682f7c66ee374c4d4d6f775d59",
+      "bytes": 98416,
+      "decision": "revise-lighting",
+      "reason": "Daylight behind Ash; match E03 night lighting and preserve envelopes."
+    },
+    {
+      "id": "E04",
+      "path": "assets/case003/scenes/case003-e04.webp",
+      "gitBlobSha1": "5b84d9c4bc87f7d7a1f824b9d09e17ccd934f667",
+      "sha256": "c410bdd8eba89358271a40aee176bd895bfbe847efb909c2b8e08799edc39415",
+      "bytes": 121142,
+      "decision": "revise-lighting",
+      "reason": "Direct sunlight through storeroom window; replace with warm lamp light and faint nighttime exterior, preserve empty shelves, door and inventory."
+    },
+    {
+      "id": "E05",
+      "path": "assets/case003/scenes/case003-e05.webp",
+      "gitBlobSha1": "cd26dad5d249d61aef735af5a34b810bff2d502f",
+      "sha256": "542e277bc89a93d5b821f6e69ce26266127076d0d00269ed252dac44f08de75b",
+      "bytes": 147970,
+      "decision": "art-approved"
+    },
+    {
+      "id": "E05a",
+      "path": "assets/case003/scenes/case003-e05a.webp",
+      "gitBlobSha1": "83c33c77749a110b888c2f036a7738c100e60ee1",
+      "sha256": "4846966e6145b16bf2384c4f991ae10141ab308ae8549d0f8e113526049858b2",
+      "bytes": 148010,
+      "decision": "art-approved"
+    },
+    {
+      "id": "F01",
+      "path": "assets/case003/scenes/case003-f01.webp",
+      "gitBlobSha1": "ee5c53c894c0703f4ff7109812464339893cf6c5",
+      "sha256": "c83adc2cdc462cc579f7287a8fa801d3307c78195667d25fe95d056b5fbc67e0",
+      "bytes": 110698,
+      "decision": "art-approved"
+    },
+    {
+      "id": "F01a",
+      "path": "assets/case003/scenes/case003-f01a.webp",
+      "gitBlobSha1": "d645bda76d10d7aad0b48d8a99d9d6b60c8295a6",
+      "sha256": "57ecff0f823b184360d6b33c2bc002580347579fe259dc12997580f970fe9a8d",
+      "bytes": 99442,
+      "decision": "art-approved"
+    },
+    {
+      "id": "F02",
+      "path": "assets/case003/scenes/case003-f02.webp",
+      "gitBlobSha1": "6a81a83316f714a00edcf3ad2bba2f263c637fda",
+      "sha256": "864ed54e52d97dfaa86e8178430a87a95a5770db564b0ae9f5b2190986a67058",
+      "bytes": 92642,
+      "decision": "art-approved"
+    },
+    {
+      "id": "Z01",
+      "path": "assets/case003/scenes/case003-z01.webp",
+      "gitBlobSha1": "2c5c74941257d93f1dbddb688bf1ed12915e4a08",
+      "sha256": "be732e865d6efba2ad5a4f6f2e796f7adea1d0e9daffae88fff1d6539d87cb68",
+      "bytes": 109760,
+      "decision": "art-approved"
+    },
+    {
+      "id": "Z02",
+      "path": "assets/case003/scenes/case003-z02.webp",
+      "gitBlobSha1": "d26333cab344765b802b6b08e198bf3b068ddd19",
+      "sha256": "54ce8debe926051456833f919de09fbfe4fcac85275b3f49075a66a58a4ab820",
+      "bytes": 112698,
+      "decision": "art-approved"
+    },
+    {
+      "id": "Z03",
+      "path": "assets/case003/scenes/case003-z03.webp",
+      "gitBlobSha1": "3032d6b6ca6764dbe5d34a90ccaee89a8e3ea7bf",
+      "sha256": "b8bc59058141c067b24e8a48d48c7ad8e90de7e9b310df0478cceebb2492ef89",
+      "bytes": 97456,
+      "decision": "art-approved"
+    },
+    {
+      "id": "Z04",
+      "path": "assets/case003/scenes/case003-z04.webp",
+      "gitBlobSha1": "f36a94499ae56ad728939ee796af9c1f3bd0f748",
+      "sha256": "c5e1609cb373a506afe7f1c26672eed9325338ac7935140499721ced87ccba03",
+      "bytes": 68692,
+      "decision": "art-approved"
+    },
+    {
+      "id": "Z05",
+      "path": "assets/case003/scenes/case003-z05.webp",
+      "gitBlobSha1": "09e1fc99fbafaf8b59a45c850bb07a0e92d1b6af",
+      "sha256": "7c512c6ef883cad85aab7a6d4cb64008c3469bd1f0ae181a6038d9ef8623a8ce",
+      "bytes": 102592,
+      "decision": "art-approved"
+    },
+    {
+      "id": "Z06",
+      "path": "assets/case003/scenes/case003-z06.webp",
+      "gitBlobSha1": "a5beed104acdd72469524387de069eb64ebaeff2",
+      "sha256": "b571d06af297e1eefa88aed7f6c0ddc3e774d995f1468d930e57ef0907359bd5",
+      "bytes": 89672,
+      "decision": "art-approved"
+    },
+    {
+      "id": "Z07",
+      "path": "assets/case003/scenes/case003-z07.webp",
+      "gitBlobSha1": "de729d6c8121d46d62356efc35a16933b4caba18",
+      "sha256": "76afb6379873fa9e77a63674d3c1097410fb005746faea22163a44d12088f394",
+      "bytes": 187728,
+      "decision": "art-approved"
+    },
+    {
+      "id": "HJ01",
+      "path": "assets/case003/scenes/case003-hj01.webp",
+      "gitBlobSha1": "ac6fdb1fabaadb55f068566d786aba6b0aaea082",
+      "sha256": "089189e04ccbd9fc4351d1a67d33eb260ad1dc6703be12c53f11272be0925d22",
+      "bytes": 82830,
+      "decision": "art-approved"
+    },
+    {
+      "id": "HJ02",
+      "path": "assets/case003/scenes/case003-hj02.webp",
+      "gitBlobSha1": "13068939bdaa562c149d0ecce0dccb1e590642ea",
+      "sha256": "3e3dbc799b42c2e6bdd8c07fbd186eadc20e310d29a294b7b783de22ef8980e4",
+      "bytes": 107786,
+      "decision": "art-approved"
+    },
+    {
+      "id": "HJ03",
+      "path": "assets/case003/scenes/case003-hj03.webp",
+      "gitBlobSha1": "a0404deb51e8bb0068747c87f02464a7c484ed1e",
+      "sha256": "612ad639611afd122322f09f43a200115fdd6b6868316cff839b54db01677504",
+      "bytes": 155714,
+      "decision": "art-approved"
+    },
+    {
+      "id": "HF01",
+      "path": "assets/case003/scenes/case003-hf01.webp",
+      "gitBlobSha1": "905256f58773d28328bbab8de134cdf048c74cbc",
+      "sha256": "99d82004166750ba6d876be1cf602d84cd1fd033289c6f08f43824d56665b6e4",
+      "bytes": 116680,
+      "decision": "art-approved"
+    },
+    {
+      "id": "HF02",
+      "path": "assets/case003/scenes/case003-hf02.webp",
+      "gitBlobSha1": "269b8753b620dda8ac7c7e7720a3c119515db7f5",
+      "sha256": "ea15b217c5bcfba3d8e02118f68971d1c4914c064fa0066a2839c6ddbd6e7a38",
+      "bytes": 105738,
+      "decision": "art-approved"
+    },
+    {
+      "id": "HF03",
+      "path": "assets/case003/scenes/case003-hf03.webp",
+      "gitBlobSha1": "f3b9184a8b5787f260bb3c330e96f371aa45a167",
+      "sha256": "e98cbdab062e773ca0b23e0661484684fd2722a0d0c748778ff8a1148b4cea9e",
+      "bytes": 84576,
+      "decision": "revise-lighting",
+      "reason": "Daylight through Darn's window and shutters; match E02 night environment, preserve gesture and party tag."
+    },
+    {
+      "id": "HE01",
+      "path": "assets/case003/scenes/case003-he01.webp",
+      "gitBlobSha1": "cfaeffd0a65a7fa3f6e356a148b5e63c9af63047",
+      "sha256": "2ba081533cb0ccf5c430237910b92f62201690b4afe912830dc6f1ebdd51a8fc",
+      "bytes": 153442,
+      "decision": "art-approved"
+    },
+    {
+      "id": "HE02",
+      "path": "assets/case003/scenes/case003-he02.webp",
+      "gitBlobSha1": "de1cb888bab0ee4b9f7024ecf5a2af17ba58409b",
+      "sha256": "e2c2ac4df8f72c4ad388fe06668050816a7705790e98d495b7e390f413d1058b",
+      "bytes": 82208,
+      "decision": "art-approved"
+    },
+    {
+      "id": "HE03",
+      "path": "assets/case003/scenes/case003-he03.webp",
+      "gitBlobSha1": "b45b5ff850ce54c9eea4e582b80d225990bcb4e2",
+      "sha256": "8c81f84ec6b6169f1f96359599594ad25b40d217274a9de256fcc5db41dc57fd",
+      "bytes": 91410,
+      "decision": "revise-lighting",
+      "reason": "Daylight outside Ash's window; match E03 night environment, preserve papers and open briefcase."
+    },
+    {
+      "id": "HV01",
+      "path": "assets/case003/scenes/case003-hv01.webp",
+      "gitBlobSha1": "08b6471bd615a23bcdc51f979ab2a4725c6cc0b8",
+      "sha256": "bb91b1991cb1e44f676ca26e0958116bc5cc3a0570deba1873f3cf0527b350c2",
+      "bytes": 89658,
+      "decision": "art-approved"
+    },
+    {
+      "id": "HV02",
+      "path": "assets/case003/scenes/case003-hv02.webp",
+      "gitBlobSha1": "cd938e18d1f28a2ca6631d82375a38bf49e49ad9",
+      "sha256": "369195d5e87ef5982768ea6fde0ee2e952be752921e98fef0b866179573e724f",
+      "bytes": 81986,
+      "decision": "art-approved"
+    },
+    {
+      "id": "HV03",
+      "path": "assets/case003/scenes/case003-hv03.webp",
+      "gitBlobSha1": "d42c4cc971028f547094cbb1f6036889402d8f56",
+      "sha256": "55979150fe394e32957dbe9e02a2ce5a49d03f56e403212aa6b274981150f3b2",
+      "bytes": 74112,
+      "decision": "revise-lighting",
+      "reason": "Bright daytime window in Voss's office; match E01 night lighting, preserve clock, person and sheet."
+    },
+    {
+      "id": "HS01",
+      "path": "assets/case003/scenes/case003-hs01.webp",
+      "gitBlobSha1": "2f66368fc82877bbd68767d669092d650baaae1a",
+      "sha256": "776a1db6d4546ce4f6e88b9df8cab5c5d29a1811ddd02ee531c6132e2c5b3a8a",
+      "bytes": 99834,
+      "decision": "art-approved"
+    },
+    {
+      "id": "HS02",
+      "path": "assets/case003/scenes/case003-hs02.webp",
+      "gitBlobSha1": "54f04aef5fc1cabff04904376fcf2e50b6e2d5a5",
+      "sha256": "b26c1ead8125f170fb7a72ad5507f297ac47ccf7583503bfada32843472b64f3",
+      "bytes": 142582,
+      "decision": "art-approved"
+    },
+    {
+      "id": "HS03",
+      "path": "assets/case003/scenes/case003-hs03.webp",
+      "gitBlobSha1": "e78dd92e4941982794334ce8bbbf027b7f80fb42",
+      "sha256": "edb89390c281902659ac75e88a9dd67cd3fa071a49d4c588b732d49ddc0e365e",
+      "bytes": 116034,
+      "decision": "revise-lighting",
+      "reason": "Direct sunlight beams in storeroom; match E04 night lighting, preserve door hardware and empty shelves."
+    }
+  ]
+}
