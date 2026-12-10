@@ -1,6 +1,8 @@
 # CURRENT-HANDOFF — 10.12.2026
 Передача проекта «Бирмингем: Цена власти» после рабочих ответов 1–10 и ответа 11 (документация). Новый чат/агент начинает с проверки фактов, а не с повторного производства. Источник постоянных правил — корневой AGENTS.md. Этот документ — снимок состояния, обновлять при смене агента.
 
+Current checkpoint (2026-12-10, new chat 1/10): runtime 85e36c1966312e2631a7d18d903cc68dbc869791; verified documentation HEAD 6673e4e99dba1fa9e90a39ce592b02dc8bd5895f. Full CI https://github.com/Ssyap4/Birmingham-Price-of-Power-Play/actions/runs/48557651877 SUCCESS, all local-package steps. This checkpoint supersedes older status lines below. Alina-PC online, local and remote refs matched, clean checkout. Two evidence replacements remain; see revision 11 of detective-evidence-parity-v1.md. Main and review HTTPS unchanged.
+
 ## A. Старт и приёмочная версия
 - Репозиторий Ssyap4/Birmingham-Price-of-Power-Play.
 - Текущая ветка `feat/case003-campaign-integration-v1`. Проверенный runtime `08e26688b00fa0d50e8adce5bf59d413fa3e0054`, игровой коммит `a95c57d3648e86954427d546801ee74b4c9c4908`. Точный HEAD с документацией проверять через `git rev-parse HEAD` и GitHub.

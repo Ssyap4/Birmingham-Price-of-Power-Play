@@ -1,6 +1,8 @@
 # AGENTS.md — «Бирмингем: Цена власти»
 Актуальная точка входа для ChatGPT, Codex и любых следующих агентов. Обновлено 10.12.2026 после завершения каталога улик 001–003. Репозиторий: Ssyap4/Birmingham-Price-of-Power-Play. Русский язык общения с автором. Сначала читать этот файл и docs/CURRENT-HANDOFF.md; затем только документы относящегося к задаче этапа. Исторические HEAD, планы, пути и счётчики в старых документах не являются текущим состоянием. Если HEAD изменился, проверить Git и CI, не продолжать вслепую.
 
+Current checkpoint (2026-12-10, new chat 1/10): runtime 85e36c1966312e2631a7d18d903cc68dbc869791; verified documentation HEAD 6673e4e99dba1fa9e90a39ce592b02dc8bd5895f; full CI 48557651877 SUCCESS (all local-package steps). This checkpoint supersedes older status lines below. Next: two individual evidence replacements 002:hale_coat and 003:note, independent review, then review HTTPS only with author approval. Main 3202991b and HTTPS a56eee2f remain unchanged.
+
 ## 1. Сейчас / обязательный старт
 - Рабочая ветка: feat/case003-campaign-integration-v1. Последний проверенный runtime — `08e26688b00fa0d50e8adce5bf59d413fa3e0054`. Последующие документационные коммиты допустимы; точный HEAD получать из GitHub и локального Git. Не переключаться обратно на устаревшие ветки арта или прототипа.
 - Защищённый main / V107 STABLE: 3202991bac2bfb86cc3cec151f7b8026c5a19172. Не менять main, стабильные домены и публикации, production основной игры без явного согласия автора. Не делать merge, force-push, reset --hard, clean -fd или удаление пользовательских файлов ради удобства.

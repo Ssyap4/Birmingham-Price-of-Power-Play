@@ -210,3 +210,7 @@ All 58 evidence images remain installed. Reviewed existing real WebKit screensho
 Final targeted Node 20/20, Chromium/WebKit 320/390 touch parity 12/12, both packages and all 58 WebP decodes/byte checks PASS. Unified export 792 files, 501 references, 79.20 MiB; Safari 172 files, 18.1 MiB. Initial older revision run timed out at map entry; increased loopback server backlog to 128, consistent with other suites; no forced taps. Final run passed. Full historical matrix not repeated locally. Last confirmed green CI 48554369794 (6f6befd); CI 48556346637 (40e15b9) was running when checked. New revision CI still required.
 
 Main 3202991b and review HTTPS a56eee2 unchanged. Physical iPhone/Telegram WebView not verified. Next: Codex replaces the two weak images, independent review, confirm CI, obtain approval for review HTTPS deployment, user acceptance and decision on main. Do not start 004/005. Chat counter 10/10; next response is handoff only.
+
+### Revision 11 follow-up - CI confirmed (2026-12-10)
+
+Full CI 48557651877 on 6673e4e99dba1fa9e90a39ce592b02dc8bd5895f completed SUCCESS. All local-package steps succeeded, including browser engines, previous modes and offline entry points. Runtime remains 85e36c1966312e2631a7d18d903cc68dbc869791. Two artwork replacements are still pending independent acceptance; no asset or runtime changes in this follow-up. Main and review HTTPS unchanged; physical iPhone and Telegram WebView remain unverified. New chat 1/10.
