@@ -118,3 +118,5 @@ Runtime `50af8fa0e6acfef7ca1e6aff8603a89c697b1d31`: общий финальны�
 ### Revision 11 (2026-12-10) — comparative acceptance
 
 Runtime 85e36c1966312e2631a7d18d903cc68dbc869791. Evidence 58/58; improved 003:glass and 003:trace; two remaining art replacements 002:hale_coat, 003:note. Unified unread badge. Targeted Node 20/20, Chromium/WebKit 320/390 12/12, packages and WebP checks PASS. Last confirmed CI 48554369794 SUCCESS; newer CI unconfirmed. See docs/detective-evidence-parity-v1.md revision 11. Main/HTTPS unchanged; physical device test pending. Counter 10/10, next reply handoff only. Next work: two art replacements, CI, review deployment with approval, user acceptance.
+
+2026-12-10 author clarification: small artwork corrections are handled directly in ChatGPT; reserve Codex delegation for large production tasks. Keep the one-image-per-turn review rule unless explicitly changed.

@@ -214,3 +214,7 @@ Main 3202991b and review HTTPS a56eee2 unchanged. Physical iPhone/Telegram WebVi
 ### Revision 11 follow-up - CI confirmed (2026-12-10)
 
 Full CI 48557651877 on 6673e4e99dba1fa9e90a39ce592b02dc8bd5895f completed SUCCESS. All local-package steps succeeded, including browser engines, previous modes and offline entry points. Runtime remains 85e36c1966312e2631a7d18d903cc68dbc869791. Two artwork replacements are still pending independent acceptance; no asset or runtime changes in this follow-up. Main and review HTTPS unchanged; physical iPhone and Telegram WebView remain unverified. New chat 1/10.
+
+### Revision 11 follow-up - rejected artwork attempt (2026-12-10)
+
+Author chose direct ChatGPT work for the two remaining replacements, reserving Codex for large tasks. ImageGen attempt 75a83d4f-a975-45c5-a00e-dd7f9d595f4c rejected: combined two documents into one diptych, invented case numbers, dates, names and details, and depicted physical fabric attached to the police document. No candidate installed; all 58 approved assets unchanged. Next: separate Hale document first, then Cole copy, one generation per turn. Chat counter 2/10.
