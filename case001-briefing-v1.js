@@ -17,12 +17,14 @@ root.innerHTML=`<div class="case001-briefing-panel" role="dialog" aria-modal="tr
 document.body.append(root);
 const start=root.querySelector('.briefing-start'),cancel=root.querySelector('.briefing-cancel');
 let onStart=null,returnFocus=null;
-function close(){root.hidden=true;document.body.classList.remove('case001-briefing-open');const el=returnFocus;onStart=null;returnFocus=null;el?.focus?.();}
+let underlying=null,previousInert=false;
+function close(){root.hidden=true;document.body.classList.remove('case001-briefing-open');if(underlying){underlying.inert=previousInert;underlying=null;}const el=returnFocus;onStart=null;returnFocus=null;el?.focus?.();}
 function open(callback,{force=false}={}){
  if(typeof callback!=='function')return;
  if(!force){try{if(localStorage.getItem(STORAGE)==='1'){callback();return}}catch{}}
  onStart=callback;returnFocus=document.activeElement;
  start.textContent=force?'ПОНЯТНО · К ВЫБОРУ':'ВСЁ ПОНЯТНО · НАЧАТЬ →';root.hidden=false;
+ underlying=document.getElementById('heroSelection');if(underlying){previousInert=underlying.inert;underlying.inert=true;}
  document.body.classList.add('case001-briefing-open');start.focus();
 }
 cancel.addEventListener('click',close);

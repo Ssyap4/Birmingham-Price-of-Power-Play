@@ -538,17 +538,9 @@ function renderNewFinds(){
  tray.replaceChildren();
  tray.hidden=pendingEvidence.length===0;
  if(tray.hidden)return;
- tray.append(make("span","НОВЫЕ УЛИКИ · ОТКРЫТЬ В ДОСЬЕ","scene-finds-title"));
- const links=make("div",undefined,"scene-finds-links");
- for(const id of pendingEvidence){
-  const link=make("button",evidenceName(id),"scene-finds-link");
-  link.type="button";
-  link.dataset.evidenceId=id;
-  link.setAttribute("aria-label","Открыть новую улику: "+evidenceName(id));
-  link.addEventListener("click",()=>jumpTo("evidence",id));
-  links.append(link);
- }
- tray.append(links);
+ const title=make("span",undefined,"scene-finds-title"),links=make("div",undefined,"scene-finds-links");
+ tray.append(title,links);
+ ui.discoveries(tray,title,links,pendingEvidence.map(id=>[id,evidenceName(id)]),id=>jumpTo("evidence",id));
 }
 /* In-scene shortcuts only for verified deductions and encountered witnesses.
  * This never shows future leads or unknown NPC identities. */
@@ -1200,7 +1192,7 @@ function renderReadingBridge(view){
   // No repeated scene-end headline, available-action count or explanation:
   // the following decision preflight already contains those facts.
   const button=make("button","К РЕШЕНИЯМ ↓","reader-bridge-button");
-  button.id="readerToChoices";
+  button.id="readerToChoices";ui.mark(button,"decision-action");
   button.type="button";
   button.setAttribute("aria-controls","choicesPanel");
   button.addEventListener("click",()=>jumpTo("choices"));
@@ -1214,7 +1206,7 @@ function renderReadingBridge(view){
   $("choiceList").insertAdjacentElement("beforebegin",back);
  }
  const finished=Boolean(view.state.finished);
- setText($("readerToChoices"),finished?"ПОСМОТРЕТЬ ИТОГ ↓":"ПЕРЕЙТИ К РЕШЕНИЯМ ↓");
+ setText($("readerToChoices"),finished?"К ОТЧЁТУ РАССЛЕДОВАНИЯ ↓":"К ВАРИАНТАМ ВЫБОРА ↓");
  setText($("choicesBackToText"),finished?
   "↑ ВЕРНУТЬСЯ К ЭПИЛОГУ":"↑ ВЕРНУТЬСЯ К ТЕКСТУ СЦЕНЫ");
  footer.dataset.finished=String(finished);
@@ -1434,7 +1426,7 @@ function renderSceneCast(stage,state){
    open.setAttribute("aria-label","Открыть досье: "+person.name);
    open.addEventListener("click",()=>jumpTo("witnesses",person.id));
    desc.append(open);
-   card.append(desc);root.append(card);
+   card.append(desc);ui.participant(card,card.querySelector("img")||mark,desc,open);root.append(card);
  }
 }
 // The ending scene is durable before separate completion/reward archive writes.
@@ -1537,6 +1529,7 @@ function render(){
  portrait.onload=()=>{portrait.hidden=false;};
  const region=$("sceneText");
  window.BirminghamCase002SceneProse.render(region,sceneNarration(v),document,scene.id);
+ ui.reader({root:host,story:$("storyPanel"),text:region,art:$("sceneArtwork"),read:$("readScene"),bridge:$("readerToChoices"),cast:$("sceneCast"),choices:$("choiceList")});
  const choices=$("choiceList");choices.replaceChildren();
  if(s.finished){
    renderEndingRecap(choices,v);
@@ -1562,6 +1555,7 @@ function render(){
     btn.dataset.to=c.to;btn.dataset.action=c.action;
     btn.dataset.decisionState=!c.enabled?"locked":c.confirm?"danger":
      visited?"visited":"available";
+    ui.choice(btn,btn.dataset.decisionState);
     let title=actionLabels[s.node+":"+c.to+":"+c.action]||c.actionTitle;
     if(c.action==="continue")title=c.title+(actionLabels[s.node+":"+c.to+":continue"]?" · "+title:"");
     btn.append(make("span",title,"choice-label"));

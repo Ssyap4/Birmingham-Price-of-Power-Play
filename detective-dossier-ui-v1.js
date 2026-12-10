@@ -91,5 +91,33 @@
   node.append(h,heading);return node;
  }
  function source(node){mark(node,"source");return node;}
- return Object.freeze({labels,copy,mark,make,count,card,tile,slots,check,header,conclusion,feedback,hint,journalSummary,journalEntry,source});
+ function reader({root,story,text,art,read,bridge,cast,choices}){
+  for(const [role,node] of [["reader",root],["story",story],["prose",text],["frame",art],["read-action",read],["decision-action",bridge],["cast",cast],["choices",choices]])
+   if(node)mark(node,role);
+  if(text)for(const line of text.querySelectorAll(".scene-spoken-line"))mark(line,"speech");
+ }
+ function choice(node,state){
+  mark(node,"decision");
+  node.dataset.readerDecision=state;
+  return node;
+ }
+ function participant(node,portrait,copy,action){
+  mark(node,"participant");
+  if(portrait)mark(portrait,"participant-photo");
+  if(copy)mark(copy,"participant-copy");
+  if(action)mark(action,"participant-action");
+  return node;
+ }
+ function discoveries(node,title,links,items,open){
+  mark(node,"discoveries");mark(title,"discoveries-title");mark(links,"discoveries-links");
+  const doc=node.ownerDocument;
+  node.hidden=!items.length;
+  title.textContent="НОВЫЕ УЛИКИ · "+items.length;
+  links.replaceChildren(...items.map(([id,name])=>{
+   const btn=make(doc,"button","discovery-link",name);btn.type="button";btn.classList.add("scene-finds-link");
+   btn.dataset.evidenceId=id;btn.setAttribute("aria-label","Открыть новую улику: "+name);
+   btn.addEventListener("click",()=>open(id));return btn;
+  }));
+ }
+ return Object.freeze({labels,copy,mark,make,count,card,tile,slots,check,header,conclusion,feedback,hint,journalSummary,journalEntry,source,reader,choice,participant,discoveries});
 });

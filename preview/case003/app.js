@@ -204,8 +204,8 @@
     }
     renderTools();
     updateNavigation();
-    const card = clue && Array.from($("toolContent").querySelectorAll("[data-clue],[data-claim-card],[data-journal-entry]"))
-      .find(node => node.dataset.clue === clue || node.dataset.claimCard === clue || node.dataset.journalEntry === clue);
+    const card = clue && Array.from($("toolContent").querySelectorAll("[data-clue],[data-claim-card],[data-journal-entry],[data-person]"))
+      .find(node => node.dataset.clue === clue || node.dataset.claimCard === clue || node.dataset.journalEntry === clue || node.dataset.person === clue);
     focusAt(card || $("caseTools"));
   }
 
@@ -249,6 +249,12 @@
     text.append(element("strong", name),
       element("span", role, inScene ? "scene-participant-role" : "person-role"));
     card.append(portrait, text);
+    if(inScene){
+      card.dataset.person=id;
+      const open=button("ЛИЧНОЕ ДЕЛО ↗","scene-participant-open",()=>go("witnesses",id));
+      open.setAttribute("aria-label","Открыть досье: "+name);text.append(open);
+      ui.participant(card,portrait,text,open);
+    }
     return card;
   }
 
@@ -270,14 +276,13 @@
     $("sceneCast").replaceChildren(...Array.from(cast, id => portraitCard(id, true)));
     $("sceneCast").hidden = !cast.size;
     $("sceneText").replaceChildren(...lines);
+    ui.reader({root:$("game"),story:$("storyPanel"),text:$("sceneText"),art:$("sceneArtwork"),read:$("readScene"),bridge:$("readerBridge"),cast:$("sceneCast"),choices:$("choiceList")});
   }
 
   function renderFinds(state, gained) {
     for (const id of gained) pendingFinds.add(id);
     const ids = [...pendingFinds].filter(id => state.evidence.includes(id));
-    $("sceneFinds").hidden = !ids.length;
-    $("sceneFindLinks").replaceChildren(...ids.map(id =>
-      button(evidenceTitles[id], "scene-finds-link", () => go("evidence", id))));
+    ui.discoveries($("sceneFinds"),$("sceneFinds").querySelector(".scene-finds-title"),$("sceneFindLinks"),ids.map(id=>[id,evidenceTitles[id]]),id=>go("evidence",id));
     $("notice").hidden = !gained.length;
     $("noticeContent").textContent = gained.map(id => evidenceTitles[id]).join(" · ");
     $("noticeJump").onclick = () => go("evidence", gained[0]);
@@ -312,8 +317,12 @@
       choice.dataset.action = action.id;
       choice.classList.toggle("is-danger", Boolean(action.fatal || action.id === "risk"));
       choice.disabled = !allowed;
+      const danger=Boolean(action.fatal||action.id==="risk");
+      ui.choice(choice,!allowed?"locked":danger?"danger":state.visited.includes(action.to)?"visited":"available");
       choice.append(element("span", action.label, "choice-label"));
-      if (!allowed) choice.append(element("small", explain(action, state), "choice-detail lock-reason"));
+      if (!allowed) choice.append(element("small","ПОКА ЗАКРЫТО","choice-locked-note"),element("small", explain(action, state), "choice-detail lock-reason"));
+      else if(danger)choice.append(element("small","ОПАСНО · РИСК","choice-risk-note"));
+      else if(state.visited.includes(action.to))choice.append(element("small","УЖЕ ПОСЕЩАЛИ","choice-visited-note"));
       (allowed ? live : locked).append(choice);
     }
     target.append(live);
@@ -608,7 +617,7 @@
       const discovered = discoveredPeople(state);
       target.append(element("h3", "Участники расследования"));
       for (const [id, source] of discovered) {
-        const card = portraitCard(id, false);
+        const card = portraitCard(id, false);card.dataset.person=id;card.tabIndex=-1;
         card.querySelector(".person-copy").append(element("small", "Известен по сцене: " + source, "evidence-origin"));
         target.append(card);
       }

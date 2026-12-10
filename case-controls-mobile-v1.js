@@ -17,6 +17,12 @@
   }else if(inCase)document.body.append(controls);
  }
  new MutationObserver(arrange).observe(caseScreen,{attributes:true,attributeFilter:['hidden']});
+ // Other screen observers may release their shared audio dock in a later
+ // microtask. Recheck the parent whenever the player is returned to body.
+ const dockObserver=new MutationObserver(arrange);
+ dockObserver.observe(document.body,{childList:true});
+ dockObserver.observe(caseScreen,{childList:true});
+
  window.addEventListener('resize',arrange,{passive:true});
  window.addEventListener('orientationchange',arrange,{passive:true});
  arrange();

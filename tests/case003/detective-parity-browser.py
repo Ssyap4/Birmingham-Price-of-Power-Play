@@ -105,6 +105,17 @@ def result_contract(p,kind,selector):
     assert result.locator(".detective-ui-result-title").is_visible()
     assert result.evaluate("e=>e.scrollWidth<=e.clientWidth+1")
 
+def reader_contract(p,case):
+    root=p.locator("#caseGame" if case=="001" else "#game")
+    assert root.get_attribute("class").find("detective-ui-reader")>=0
+    assert root.locator(".detective-ui-prose").is_visible()
+    assert root.locator(".detective-ui-read-action").is_visible()
+    assert root.locator(".detective-ui-decision-action").is_visible()
+    buttons=root.locator(".detective-ui-decision:visible")
+    assert buttons.count()>0
+    assert buttons.evaluate_all("els=>els.every(e=>e.getBoundingClientRect().height>=44&&e.scrollWidth<=e.clientWidth+1)")
+    assert buttons.evaluate_all("els=>els.every(e=>e.disabled===(e.dataset.readerDecision==='locked'))")
+
 def scene_at_top(p,selector):
     p.wait_for_function("s=>{const r=document.querySelector(s).getBoundingClientRect();return r.top>=-5&&r.top<160}",arg=selector)
 
@@ -119,7 +130,15 @@ def run(browser,engine,origin,width):
     tap(p,"#case001QuickNav [data-go=choices]")
     tap(p,'[data-choice-target=envelope]')
     scene_at_top(p,"#caseScene")
+    reader_contract(p,"001")
     snap(p,f"{engine}-{width}-001-scene")
+    raw=saved(p,"birmingham_case_smol_heath_v1_jack")
+    tap(p,".detective-ui-discovery-link[data-evidence-id=envelope]")
+    assert p.locator(".v33-shade[data-mode=inventory]").is_visible()
+    assert p.locator(".v33-tile[data-id=envelope]").is_visible()
+    assert saved(p,"birmingham_case_smol_heath_v1_jack")==raw
+    tap(p,".v33-close")
+    tap(p,".case001-reader-bridge")
     tap(p,'[data-choice-target=widow]')
     p.wait_for_function("() => BirminghamCase.dossierView()?.node === 'widow'")
     scene_at_top(p,"#caseScene")
@@ -196,8 +215,14 @@ def run(browser,engine,origin,width):
     tap(p,"#briefContinue");tap(p,"#begin")
     for target in ("P02","A01","A03","A05"): tap(p,f'button.choice[data-to="{target}"]')
     scene_at_top(p,"#storyPanel")
+    reader_contract(p,"002")
     raw=saved(p,"birmingham_case002_draft_v3_jack")
-    tap(p,"#quickNav [data-go=evidence]")
+    assert p.locator("#sceneCast .detective-ui-participant").count()>0
+    tap(p,"#sceneCast .detective-ui-participant-action")
+    assert p.locator("#caseTools .person-entry").count()>0
+    assert saved(p,"birmingham_case002_draft_v3_jack")==raw
+    tap(p,"#quickNav [data-go=scene]")
+    tap(p,"#sceneFinds .detective-ui-discovery-link[data-evidence-id=old_excursion_ticket]")
     assert p.locator(".evidence-card .detective-evidence-media").count()==1
     assert p.locator(".evidence-card .detective-evidence-media").get_attribute("data-art-id")=="old_excursion_ticket"
     assert "Хейла" in p.locator(".evidence-card .evidence-custody").inner_text()
@@ -263,9 +288,19 @@ def run(browser,engine,origin,width):
     p.goto(origin+"/preview/case003/index.html",wait_until="load")
     tap(p,"#briefContinue");tap(p,"#begin")
     assert p.locator("#sceneFinds").is_visible()
+    reader_contract(p,"003")
+    raw=saved(p,"birmingham_case003_draft_v1_jack")
+    cast=p.locator("#sceneCast .detective-ui-participant-action")
+    assert cast.count()>0
+    person=cast.first.locator("..").locator("..").get_attribute("data-person")
+    tap(p,"#sceneCast .detective-ui-participant-action")
+    assert p.locator(f"#toolContent [data-person='{person}']").is_visible()
+    assert p.evaluate("id=>document.activeElement?.dataset.person===id",person)
+    assert saved(p,"birmingham_case003_draft_v1_jack")==raw
     tap(p,"#quickNav [data-go=deductions]")
     assert p.locator("[data-claim=staged]").count()==0
-    tap(p,"#quickNav [data-go=evidence]")
+    tap(p,"#quickNav [data-go=scene]")
+    tap(p,"#sceneFindLinks [data-evidence-id=receipt]")
     assert p.locator('[data-art-id=sound]').count()==0
     expect_art(p, "[data-clue=receipt] img[data-art-status=approved]", "/003/receipt.webp")
     dossier_contract(p,"003",1)

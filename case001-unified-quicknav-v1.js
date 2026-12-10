@@ -8,6 +8,7 @@
  const choices=game?.querySelector("#caseChoices");
  const counter=game?.querySelector("#caseJournalCount");
  if(!game||!inventory||!scene||!choices||!counter)return;
+ const ui=window.BirminghamDossierUI;
  const compact=window.matchMedia("(orientation: portrait) and (max-width: 700px)");
  const detail=document.createElement("details");
  detail.className="case001-inline-evidence";
@@ -148,8 +149,28 @@
  const discovery=document.createElement('section');
  discovery.className='case001-evidence-discovery';discovery.hidden=true;
  const discoveryText=document.createElement('p');discoveryText.setAttribute('role','status');discoveryText.setAttribute('aria-live','polite');
+ const discoveryLinks=document.createElement('div');
  const discoveryButton=document.createElement('button');discoveryButton.type='button';discoveryButton.textContent='ОТКРЫТЬ УЛИКИ ↗';
- discovery.tabIndex=-1;discovery.append(discoveryText,discoveryButton);feedback.before(discovery);
+ discovery.tabIndex=-1;discovery.append(discoveryText,discoveryLinks,discoveryButton);feedback.before(discovery);
+ const readBridge=document.createElement('button');readBridge.type='button';readBridge.textContent='К ВАРИАНТАМ ВЫБОРА ↓';
+ readBridge.className='case001-reader-bridge';game.querySelector('#caseText').after(readBridge);
+ readBridge.addEventListener('click',()=>buttonBy('choices').click());
+ const dialogue=game.querySelector('.case-dialogue');
+ ui.mark(dialogue,'speech-card');
+ ui.mark(game.querySelector('#casePortrait'),'participant-photo');
+ ui.mark(game.querySelector('.case-dialogue-copy'),'participant-copy');
+ const personButton=document.createElement('button');personButton.type='button';personButton.textContent='К УЧАСТНИКАМ ↗';ui.mark(personButton,'participant-action');
+ game.querySelector('.case-dialogue-copy').append(personButton);
+ personButton.addEventListener('click',()=>buttonBy('witnesses').click());
+ function syncReader(){
+  ui.reader({root:game,story:game.querySelector('.case-paper'),text:game.querySelector('#caseText'),art:game.querySelector('#caseArt'),read:game.querySelector('.case001-read-scene'),bridge:readBridge,choices});
+  readBridge.textContent=scene.dataset.ending?'К ОТЧЁТУ РАССЛЕДОВАНИЯ ↓':'К ВАРИАНТАМ ВЫБОРА ↓';
+  for(const button of choices.querySelectorAll('.case-choice'))ui.choice(button,button.disabled?'locked':button.dataset.riskKind==='wound'?'wound':'available');
+ }
+ new MutationObserver(syncReader).observe(choices,{childList:true});
+ new MutationObserver(syncReader).observe(scene,{attributes:true,attributeFilter:['data-ending']});
+ syncReader();
+ let lastDiscoveryKey=null;
  let frame=0;
  function updateCount(){
   const parsed=Number.parseInt(counter.textContent.trim(),10);
@@ -163,8 +184,14 @@
   }
   knownItems=game.hidden?null:new Set(items.keys());
   unread=unreadItems.size>0;discovery.hidden=!unread;
-  const message=unread?'НОВЫЕ УЛИКИ · '+[...unreadItems.values()].join(' · '):'';
-  if(discoveryText.textContent!==message)discoveryText.textContent=message;
+  const key=JSON.stringify([...unreadItems]);
+  if(key!==lastDiscoveryKey){
+   lastDiscoveryKey=key;
+   ui.discoveries(discovery,discoveryText,discoveryLinks,[...unreadItems],id=>{
+    unreadItems.clear();updateCount();rememberReadingPoint();
+    window.BirminghamCase001Dossier?.open('inventory',buttonBy('evidence'),id);visibility();
+   });
+  }
   summary.textContent="СОБРАННЫЕ УЛИКИ · "+count+" · раскрыть список";
   const evidence=buttonBy("evidence");
   evidence.querySelector(".case001-quick-count").textContent=String(count);
