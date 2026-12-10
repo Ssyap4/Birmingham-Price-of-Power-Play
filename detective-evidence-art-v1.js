@@ -525,7 +525,7 @@
     "brief": "Нейтральная зарисовка разбитой оконной рамы и осколков снаружи; только наблюдаемое положение.",
     "fact": "Удар по раме изнутри; значительная часть стекла снаружи.",
     "path": "assets/detective-evidence/003/glass.webp",
-    "sha256": "9c1bee874e96fa839b2e83ff71a64d98030cda4c7479cf223a6c5f50a1bc52db",
+    "sha256": "78ee61727f83c5ec59fb42f81479d9edc97fecdcd0f21cdf73b8f312b68b761f",
     "width": 660,
     "height": 450,
     "origin": "reviewed-scene-detail",
@@ -533,9 +533,9 @@
     "sourceSha256": "ca6ffd089fe13005577ae0254452112080da07d57a3964833428e84f2b7cad6c",
     "crop": [
       0,
-      260,
-      720,
-      750
+      470,
+      660,
+      900
     ]
   },
   "003:sound": {
@@ -747,17 +747,17 @@
     "brief": "Крупный вид скола оттиска и небольшого фрагмента сургуча на прижиме; не показывать орудие как доказанный факт убийства.",
     "fact": "Скол оттиска папки Восса совпадает с фрагментом сургуча на прижиме.",
     "path": "assets/detective-evidence/003/trace.webp",
-    "sha256": "144e2beaf7659b09fda062d0826dcdcc213dc6b67ee2abd8ab676b96d9fbea7f",
+    "sha256": "c9ae36f15cdd2bbf5f612b254b31c462454b80ea6e538531afcb963d622c50fc",
     "width": 660,
     "height": 450,
     "origin": "reviewed-scene-detail",
     "source": "assets/case003/scenes/case003-d02.webp",
     "sourceSha256": "ae6f251ab5b22407b489f7ffe0a9555f253e6b426b10c3e72c29f23b49ee9bdd",
     "crop": [
-      0,
-      398,
-      720,
-      889
+      32,
+      510,
+      472,
+      810
     ]
   },
   "003:voss": {

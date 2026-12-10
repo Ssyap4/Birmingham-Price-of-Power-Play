@@ -1543,3 +1543,17 @@ body.case001-briefing-open #case001Briefing{z-index:21000!important;pointer-even
  }
  #game .detective-ui-finale-metrics>.detective-ui-finale-metric:last-child:nth-child(odd){grid-column:1/-1}
 }
+
+/* The thumb-nav badge always means unread finds, not the dossier total. */
+@media(orientation:portrait) and (max-width:700px){
+ .case001-quick-nav .case001-quick-count{display:none!important}
+ .case001-quick-nav button[data-go="evidence"][data-unread="true"]{padding-top:6px!important;padding-bottom:6px!important}
+ :is(.case001-quick-nav,.case-quick-nav,.tool-tabs) button[data-unread="true"][data-unread-count]::after{
+  content:attr(data-unread-count)!important;display:grid!important;place-items:center;
+  position:absolute!important;top:3px!important;right:3px!important;box-sizing:border-box!important;
+  min-width:17px!important;width:auto!important;height:17px!important;padding:0 3px!important;
+  border:1px solid #6c4927!important;border-radius:20px!important;
+  background:#e7bd7c!important;color:#28190f!important;box-shadow:none!important;
+  font:800 .63rem/1 system-ui,sans-serif!important;letter-spacing:0!important;
+ }
+}

@@ -12,6 +12,8 @@ ROOT=Path(__file__).resolve().parents[2]
 DIST=ROOT/"campaign-unified-dist"
 OUT=ROOT/"work/detective-parity"
 OUT.mkdir(parents=True,exist_ok=True)
+class LocalServer(ThreadingHTTPServer):
+    request_queue_size=128
 class Quiet(SimpleHTTPRequestHandler):
     def log_message(self,*args): pass
     def copyfile(self, source, outputfile):
@@ -133,7 +135,9 @@ def run(browser,engine,origin,width):
     reader_contract(p,"001")
     snap(p,f"{engine}-{width}-001-scene")
     raw=saved(p,"birmingham_case_smol_heath_v1_jack")
+    assert p.locator("#case001QuickNav [data-go=evidence]").get_attribute("data-unread-count")=="1"
     tap(p,".detective-ui-discovery-link[data-evidence-id=envelope]")
+    assert p.locator("#case001QuickNav [data-go=evidence]").get_attribute("data-unread-count")=="0"
     assert p.locator(".v33-shade[data-mode=inventory]").is_visible()
     assert p.locator(".v33-tile[data-id=envelope]").is_visible()
     assert saved(p,"birmingham_case_smol_heath_v1_jack")==raw
@@ -300,7 +304,9 @@ def run(browser,engine,origin,width):
     tap(p,"#quickNav [data-go=deductions]")
     assert p.locator("[data-claim=staged]").count()==0
     tap(p,"#quickNav [data-go=scene]")
+    assert p.locator("#quickNav [data-go=evidence]").get_attribute("data-unread-count")=="1"
     tap(p,"#sceneFindLinks [data-evidence-id=receipt]")
+    assert p.locator("#quickNav [data-go=evidence]").get_attribute("data-unread-count")=="0"
     assert p.locator('[data-art-id=sound]').count()==0
     expect_art(p, "[data-clue=receipt] img[data-art-status=approved]", "/003/receipt.webp")
     dossier_contract(p,"003",1)
@@ -399,7 +405,7 @@ if __name__=="__main__":
     engines=[args.engine] if args.engine else ["chromium"] if args.system_chromium else ["chromium","webkit"]
     if args.system_chromium and "webkit" in engines:
         parser.error("--system-chromium requires Chromium")
-    server=ThreadingHTTPServer(("127.0.0.1",0),partial(Quiet,directory=str(DIST)))
+    server=LocalServer(("127.0.0.1",0),partial(Quiet,directory=str(DIST)))
     Thread(target=server.serve_forever,daemon=True).start()
     try:
         with sync_playwright() as pw:

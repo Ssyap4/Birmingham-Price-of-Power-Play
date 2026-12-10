@@ -196,6 +196,7 @@
   const evidence=buttonBy("evidence");
   evidence.querySelector(".case001-quick-count").textContent=String(count);
   evidence.dataset.unread=unread?"true":"false";
+  evidence.dataset.unreadCount=String(unreadItems.size);
   evidence.setAttribute("aria-label",
    "Открыть инвентарь: "+count+" улик"+(unread?", есть новые":""));
  }

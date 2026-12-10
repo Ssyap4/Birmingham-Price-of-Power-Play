@@ -169,6 +169,12 @@
       }
     }
     for (const control of tabs) control.setAttribute("aria-pressed", String(control.dataset.tab === tool));
+    const n=pendingFinds.size;
+    for(const control of [...shortcuts,...tabs].filter(el=>el.dataset.go==="evidence"||el.dataset.tab==="evidence")){
+      control.dataset.unread=String(n>0);control.dataset.unreadCount=String(n);
+      if(n)control.setAttribute("aria-label","УЛИКИ · НОВЫХ: "+n);
+      else control.removeAttribute("aria-label");
+    }
     $("readerReturn").hidden = !showReturn;
     $("toolsReturn").hidden = !showReturn&&!finaleReturn;
     $("toolsReturn").textContent = finaleReturn?"↑ К ИТОГОВОМУ ОТЧЁТУ":ui.copy.returnReading;
