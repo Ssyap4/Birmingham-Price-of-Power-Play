@@ -177,6 +177,8 @@ def route(browser, origin, width, engine):
     assert page.locator("#finalePanel").get_attribute("data-ending") == "Z06"
     assert page.locator("#caseUnlockToast").is_visible()
     tap(page, "#rewardOpen")
+    assert page.locator("#caseUnlockToast").is_hidden()
+    assert page.locator(".finale-new-reward").is_visible()
     snapshot(page, prefix, "finale")
     terminal = page.evaluate("key => localStorage.getItem(key)", SAVE + "jack")
     tap(page, "#case003SharedArchiveLink")

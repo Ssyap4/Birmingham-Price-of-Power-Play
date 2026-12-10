@@ -607,7 +607,10 @@
   $("readerReturn").addEventListener("click", () => go("scene"));
   $("toolsReturn").addEventListener("click", () => go("scene"));
   $("noticeDismiss").addEventListener("click", () => { $("notice").hidden = true; });
-  $("rewardOpen").addEventListener("click", () => go("choices"));
+  $("rewardOpen").addEventListener("click", () => {
+    $("caseUnlockToast").hidden = true;
+    go("choices");
+  });
   $("rewardDismiss").addEventListener("click", () => { $("caseUnlockToast").hidden = true; });
   $("backToLaunch").addEventListener("click", launch);
   for (const item of shortcuts) item.addEventListener("click", () => go(item.dataset.go));
