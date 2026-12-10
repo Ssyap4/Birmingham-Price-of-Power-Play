@@ -16,10 +16,26 @@ function size(buf){
  }
  throw Error("No WebP dimensions");
 }
+const UUID="[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}";
+const legacyGeneratorId=new RegExp("^"+UUID+"$");
+const imageGenOutput=new RegExp("^exec-"+UUID+"\\.png$");
+function verifyIndividual(key,row,buf,sourceHashes){
+ if(row.origin!=="individual-reviewed"||!/^[a-f0-9]{64}$/.test(row.sourceSha256)||sourceHashes.has(row.sourceSha256))
+  throw Error("Missing or repeated individual artwork provenance "+key);
+ if(row.generator==="openai-imagegen"){
+  if(!imageGenOutput.test(row.generatorOutput)||row.generatorId!==undefined)
+   throw Error("Missing ImageGen output reference "+key);
+  const blob=crypto.createHash("sha1").update("blob "+buf.length+"\0").update(buf).digest("hex");
+  if(blob!==row.gitBlobSha1)throw Error("Individual artwork Git blob mismatch "+key);
+ }else if(row.generator!==undefined||row.generatorOutput!==undefined||!legacyGeneratorId.test(row.generatorId)){
+  throw Error("Missing individual artwork generation reference "+key);
+ }
+ sourceHashes.add(row.sourceSha256);
+}
 function verify(root){
  const expected=[...ids1.map(id=>"001:"+id),...ids2.map(id=>"002:"+id),...ids3.map(id=>"003:"+id)].sort();
  if(JSON.stringify(Object.keys(records).sort())!==JSON.stringify(expected))throw Error("Evidence ID coverage mismatch");
- const approved=[],hashes=new Set();
+ const approved=[],hashes=new Set(),sourceHashes=new Set();
  const approvedSources2=new Map(require("../src/case002/approved-art-v1.js").manifest.sceneImages.map(row=>["assets/case002/scenes/"+row.mobileFile,row.mobileSha256]));
  const approvedSources3=new Set(Object.values(require("../src/case003/verify-art-v1.js").verify(root)));
 
@@ -51,10 +67,7 @@ function verify(root){
    if(crypto.createHash("sha256").update(source).digest("hex")!==row.sourceSha256||
       (caseId==="002"&&approvedSources2.get(row.source)!==row.sourceSha256))
     throw Error("Derived source hash mismatch "+key);
-  }else if(caseId!=="001"){
-   if(row.origin!=="individual-reviewed"||!/^([a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12})$/.test(row.generatorId)||!/^[a-f0-9]{64}$/.test(row.sourceSha256))
-    throw Error("Missing individual artwork provenance "+key);
-  }
+  }else if(caseId!=="001")verifyIndividual(key,row,buf,sourceHashes);
   hashes.add(row.sha256);if(caseId!=="001")newBytes+=buf.length;
   approved.push({...row,caseId,id});
  }

@@ -1,4 +1,5 @@
 """Focused three-case touch parity: no user saves and no story replay suite."""
+import argparse
 from pathlib import Path
 from functools import partial
 from threading import Thread
@@ -24,6 +25,28 @@ def saved(p,k): return p.evaluate("k=>localStorage.getItem(k)",k)
 def snap(p,name):
     assert p.evaluate("document.documentElement.scrollWidth <= innerWidth+1")
     p.screenshot(path=str(OUT/(name+".png")),animations="disabled")
+def expect_art(p, selector, relative_path):
+    image = p.locator(selector)
+    assert image.count() == 1
+    assert image.get_attribute("src").endswith(relative_path)
+    image.scroll_into_view_if_needed()
+    # Scrolling only schedules lazy loading. In WebKit decode() on the
+    # pending request can be aborted when that request becomes current.
+    p.wait_for_function(
+        """([selector,path]) => {
+            const img = document.querySelector(selector);
+            return img?.complete && img.naturalWidth === 660 && img.naturalHeight === 450 &&
+                img.currentSrc.endsWith(path);
+        }""", arg=[selector, relative_path]
+    )
+    assert image.evaluate("""async img => {
+        const src = img.currentSrc;
+        await img.decode();
+        return img.isConnected && img.currentSrc === src &&
+            img.naturalWidth === 660 && img.naturalHeight === 450;
+    }""")
+
+
 def scene_at_top(p,selector):
     p.wait_for_function("s=>{const r=document.querySelector(s).getBoundingClientRect();return r.top>=-5&&r.top<160}",arg=selector)
 
@@ -62,6 +85,7 @@ def run(browser,engine,origin,width):
     assert p.locator(".v33-window").evaluate("e=>getComputedStyle(e).overflowY")=="visible"
     assert p.locator(".v33-tile .v33-clue-fact").first.is_visible()
     assert p.locator(".v33-tile [data-art-status=approved]").count()==2
+    expect_art(p, ".v33-tile[data-id=key] img[data-art-status=approved]", "/evidence-cinematic/key.webp")
     snap(p,f"{engine}-{width}-001-evidence")
     tap(p,".v33-tile")
     assert p.locator(".v33-shade").get_attribute("data-mode")=="deduction"
@@ -70,6 +94,8 @@ def run(browser,engine,origin,width):
     meta=saved(p,"birmingham_case_v20_findings_jack")
     tap(p,".v33-tile[data-id=key]")
     assert p.locator(".v33-tile[aria-pressed=true]").count()==2
+    expect_art(p, ".v33-tile[data-id=key][aria-pressed=true] img[data-art-status=approved]", "/evidence-cinematic/key.webp")
+    snap(p,f"{engine}-{width}-001-selected")
     assert saved(p,"birmingham_case_v20_findings_jack")==meta
     tap(p,".case001-check-proof")
     assert p.locator(".v33-result-status").get_attribute("data-saved")=="true"
@@ -86,41 +112,53 @@ def run(browser,engine,origin,width):
     tap(p,"#quickNav [data-go=evidence]")
     assert p.locator(".evidence-card .detective-evidence-media").count()==1
     assert p.locator(".evidence-card .detective-evidence-media").get_attribute("data-art-id")=="old_excursion_ticket"
+    assert p.locator('[data-art-id=freight_chalk]').count()==0
+    expect_art(p, ".evidence-card img[data-art-status=approved]", "/002/old_excursion_ticket.webp")
     snap(p,f"{engine}-{width}-002-evidence")
     tap(p,".evidence-to-board")
     assert p.locator(".pair-item[aria-pressed=true]").count()==1
     snap(p,f"{engine}-{width}-002-board")
     assert saved(p,"birmingham_case002_draft_v3_jack")==raw
     assert p.locator(".pair-check-proof").is_disabled()
-    # Find another clue through actual enabled scene actions, not by mutating the slot.
-    for _ in range(12):
-        if p.locator("#pulseEvidence").inner_text().endswith("2"):break
+    # Reach the bridge and canal through the normal story controls.
+    def go_to_002(target):
         tap(p,"#quickNav [data-go=choices]")
-        tap(p,"button.choice:not([disabled])")
-        if int(p.locator("#pulseEvidence").inner_text().split(":")[-1])>=2:break
+        tap(p,f'button.choice[data-to="{target}"]')
+
+    for target in ("A07","A08"):
+        go_to_002(target)
     raw=saved(p,"birmingham_case002_draft_v3_jack")
     tap(p,"#quickNav [data-go=deductions]")
     assert p.locator(".pair-item").count()>=2
     tap(p,".pair-item")
     tap(p,".pair-item[aria-pressed=false]")
     assert p.locator(".pair-item[aria-pressed=true]").count()==2
+    expect_art(p, ".pair-item[aria-pressed=true] img[data-art-id=old_excursion_ticket]", "/002/old_excursion_ticket.webp")
+    snap(p,f"{engine}-{width}-002-selected")
     assert saved(p,"birmingham_case002_draft_v3_jack")==raw
     tap(p,".pair-check-proof")
     assert p.locator(".pair-result").is_visible()
     assert saved(p,"birmingham_case002_draft_v3_jack")==raw
-    print(engine,width,"PASS 002 scene anchor, explicit proof and saved bytes",flush=True)
+    for target in ("A10","B01","B05"):
+        go_to_002(target)
+    raw=saved(p,"birmingham_case002_draft_v3_jack")
+    tap(p,"#quickNav [data-go=evidence]")
+    clue_002='.evidence-card[data-evidence-id=freight_chalk]'
+    expect_art(p,clue_002+" img[data-art-status=approved]","/002/freight_chalk.webp")
+    snap(p,f"{engine}-{width}-002-new-evidence")
+    tap(p,clue_002+" .evidence-to-board")
+    expect_art(p,'.pair-item[data-evidence-id=freight_chalk][aria-pressed=true] img',"/002/freight_chalk.webp")
+    assert saved(p,"birmingham_case002_draft_v3_jack")==raw
+    snap(p,f"{engine}-{width}-002-new-selected")
+    print(engine,width,"PASS 002 scene anchor, decoded evidence card, selected art and saved bytes",flush=True)
     p.goto(origin+"/preview/case003/index.html",wait_until="load")
     tap(p,"#briefContinue");tap(p,"#begin")
     assert p.locator("#sceneFinds").is_visible()
     tap(p,"#quickNav [data-go=deductions]")
     assert p.locator("[data-claim=staged]").count()==0
     tap(p,"#quickNav [data-go=evidence]")
-    first=p.locator("[data-clue=receipt] img[data-art-status=approved]")
-    assert first.count()==1
-    assert first.get_attribute("src").endswith("/003/receipt.webp")
-    first.evaluate("el=>el.scrollIntoView({block:'center',behavior:'instant'})")
-    first.evaluate("el=>el.decode()")
-    assert first.evaluate("el=>el.naturalWidth===660&&el.naturalHeight===450")
+    assert p.locator('[data-art-id=sound]').count()==0
+    expect_art(p, "[data-clue=receipt] img[data-art-status=approved]", "/003/receipt.webp")
     snap(p,f"{engine}-{width}-003-evidence")
     def choose(action):
         tap(p,"#quickNav [data-go=choices]");tap(p,f'[data-action="{action}"]')
@@ -148,8 +186,13 @@ def run(browser,engine,origin,width):
     assert p.locator("[data-clue=glass]").is_visible()
     choose("neighbour");choose("continue")
     tap(p,"#quickNav [data-go=evidence]")
+    expect_art(p,"[data-clue=sound] img[data-art-status=approved]","/003/sound.webp")
+    snap(p,f"{engine}-{width}-003-new-evidence")
     tap(p,"[data-clue=glass] .evidence-to-board")
-    tap(p,"[data-evidence=sound]");tap(p,"[data-prove=staged]")
+    tap(p,"[data-evidence=sound]")
+    expect_art(p,"[data-evidence=sound][aria-pressed=true] img[data-art-status=approved]","/003/sound.webp")
+    snap(p,f"{engine}-{width}-003-selected")
+    tap(p,"[data-prove=staged]")
     assert p.locator(".deduction-card.is-proven").count()==1
     raw=saved(p,"birmingham_case003_draft_v1_jack")
     tap(p,"[data-claim-card=staged] .deduction-sources button")
@@ -196,12 +239,21 @@ def run(browser,engine,origin,width):
     context.close()
 
 if __name__=="__main__":
+    parser=argparse.ArgumentParser()
+    parser.add_argument("--system-chromium",action="store_true")
+    parser.add_argument("--engine",choices=("chromium","webkit"))
+    args=parser.parse_args()
+    engines=[args.engine] if args.engine else ["chromium"] if args.system_chromium else ["chromium","webkit"]
+    if args.system_chromium and "webkit" in engines:
+        parser.error("--system-chromium requires Chromium")
     server=ThreadingHTTPServer(("127.0.0.1",0),partial(Quiet,directory=str(DIST)))
     Thread(target=server.serve_forever,daemon=True).start()
     try:
         with sync_playwright() as pw:
-            for engine,width in (("chromium",390),("webkit",320)):
-                browser=getattr(pw,engine).launch()
-                run(browser,engine,f"http://127.0.0.1:{server.server_port}",width)
+            for engine in engines:
+                options={"executable_path":"/usr/bin/chromium"} if args.system_chromium else {}
+                browser=getattr(pw,engine).launch(**options)
+                for width in (320,390):
+                    run(browser,engine,f"http://127.0.0.1:{server.server_port}",width)
                 browser.close()
     finally: server.shutdown()

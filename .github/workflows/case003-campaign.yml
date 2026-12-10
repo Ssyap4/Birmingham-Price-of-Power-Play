@@ -2,6 +2,10 @@ name: Case 003 campaign acceptance
 on:
   push:
     branches: [feat/case003-campaign-integration-v1]
+    paths-ignore:
+      - AGENTS.md
+      - docs/CURRENT-HANDOFF.md
+      - docs/detective-evidence-parity-v1.md
   workflow_dispatch:
 
 permissions:
@@ -44,6 +48,7 @@ jobs:
       - name: Play the original and campaign versions on both browser engines
         run: |
           python tests/case003/decode-art.py
+          python tests/case003/decode-detective-evidence.py
           python tests/case003/browser-prototype.py
           python tests/case003/browser-art-edge.py
           python tests/case003/campaign-browser.py
