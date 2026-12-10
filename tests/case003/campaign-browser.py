@@ -104,7 +104,15 @@ def route(browser, origin, width, engine):
     tap(page, "#briefContinue")
     assert page.locator("#heroGallery .hero-card").count() == 5
     snapshot(page, prefix, "heroes")
-    page.wait_for_function("BirminghamAudio.getState().mode === 'detective'")
+    # WebKit may reject a play request from a gesture that also replaces
+    # a screen. Exercise the dedicated consent gesture on the audio control.
+    tap(page, "#bhMusic")
+    assert page.locator("#bhMusic").get_attribute("aria-pressed") == "false"
+    tap(page, "#bhMusic")
+    page.wait_for_function("""() => {
+        const audio = BirminghamAudio.getState();
+        return audio.mode === 'detective' && audio.playing && audio.currentTime > .1;
+    }""")
     assert page.evaluate("['spy-glass','moil'].includes(BirminghamAudio.getState().trackId)")
     assert page.evaluate("BirminghamAudio.getState().activeCount === 1")
     tap(page, "#bhMusic")
