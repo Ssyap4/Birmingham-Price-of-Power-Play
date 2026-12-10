@@ -57,6 +57,34 @@ def expect_art(p, selector, relative_path):
     }""")
 
 
+def dossier_contract(p, case, count):
+    scope=p.locator(".v33-shade[data-inline=true] .detective-ui-dossier" if case=="001" else "#caseTools.detective-ui-dossier")
+    assert scope.count()==1
+    assert scope.locator(".detective-ui-tabs button").all_text_contents()==["УЛИКИ","ВЫВОДЫ","ЛЮДИ","ХОД ДЕЛА"]
+    assert scope.locator(".detective-ui-context").is_visible()
+    assert scope.locator(".detective-ui-return").is_visible()
+    assert scope.locator(".detective-ui-count").inner_text()==f"СОБРАННЫЕ МАТЕРИАЛЫ: {count}"
+    actions=scope.locator(".detective-ui-card-action")
+    assert actions.count()==count
+    assert actions.evaluate_all("els=>els.every(e=>e.getBoundingClientRect().height>=44&&e.getBoundingClientRect().width>=e.closest('.detective-ui-card,.v33-tile').clientWidth-25)")
+    assert scope.locator(".detective-ui-tabs button").evaluate_all("els=>els.every(e=>e.getBoundingClientRect().height>=44)")
+    assert scope.locator(".detective-ui-media").evaluate_all("els=>els.every(e=>{const r=e.getBoundingClientRect();return r.width===70&&r.height===52})")
+
+def proof_contract(p,case,count):
+    scope=p.locator(".v33-shade[data-inline=true] .detective-ui-dossier" if case=="001" else "#caseTools.detective-ui-dossier")
+    slots=scope.locator(".detective-ui-slots:visible")
+    assert slots.count()==1
+    assert slots.get_attribute("data-slots")==str(count)
+    assert slots.locator(".detective-ui-slot").count()==count
+    check=scope.locator(".detective-ui-check:visible")
+    assert check.count()==1
+    assert check.evaluate("e=>e.getBoundingClientRect().height>=44")
+    tiles=scope.locator(".v33-tile" if case=="001" else ".detective-ui-tile")
+    assert tiles.count()>0
+    assert tiles.evaluate_all("els=>els.every(e=>{const r=e.querySelector('.detective-ui-media').getBoundingClientRect();return r.width===70&&r.height===52})")
+    bottom=tiles.evaluate_all("els=>Math.max(...els.map(e=>e.getBoundingClientRect().bottom))")
+    assert check.bounding_box()["y"]>=bottom-1
+
 def scene_at_top(p,selector):
     p.wait_for_function("s=>{const r=document.querySelector(s).getBoundingClientRect();return r.top>=-5&&r.top<160}",arg=selector)
 
@@ -91,12 +119,13 @@ def run(browser,engine,origin,width):
     assert saved(p,"birmingham_case_smol_heath_v1_jack")==raw
     tap(p,"#case001QuickNav [data-go=evidence]")
     assert p.locator(".v33-shade").get_attribute("data-mode")=="inventory"
-    assert p.locator(".case-v18-middle .v33-shade").is_visible()
+    expect(p.locator(".case-v18-middle .v33-shade")).to_be_visible()
     assert p.locator(".v33-shade").evaluate("e=>getComputedStyle(e).position")=="relative"
     assert p.locator(".v33-window").evaluate("e=>getComputedStyle(e).overflowY")=="visible"
     assert p.locator(".v33-tile .v33-clue-fact").first.is_visible()
     assert p.locator(".v33-tile [data-art-status=approved]").count()==2
     expect_art(p, ".v33-tile[data-id=key] img[data-art-status=approved]", "/evidence-cinematic/key.webp")
+    dossier_contract(p,"001",2)
     snap(p,f"{engine}-{width}-001-evidence")
     tap(p,".v33-tile")
     assert p.locator(".v33-shade").get_attribute("data-mode")=="deduction"
@@ -106,6 +135,7 @@ def run(browser,engine,origin,width):
     tap(p,".v33-tile[data-id=key]")
     assert p.locator(".v33-tile[aria-pressed=true]").count()==2
     expect_art(p, ".v33-tile[data-id=key][aria-pressed=true] img[data-art-status=approved]", "/evidence-cinematic/key.webp")
+    proof_contract(p,"001",2)
     snap(p,f"{engine}-{width}-001-selected")
     assert saved(p,"birmingham_case_v20_findings_jack")==meta
     tap(p,".case001-check-proof")
@@ -123,11 +153,14 @@ def run(browser,engine,origin,width):
     tap(p,"#quickNav [data-go=evidence]")
     assert p.locator(".evidence-card .detective-evidence-media").count()==1
     assert p.locator(".evidence-card .detective-evidence-media").get_attribute("data-art-id")=="old_excursion_ticket"
+    assert "Хейла" in p.locator(".evidence-card .evidence-custody").inner_text()
     assert p.locator('[data-art-id=freight_chalk]').count()==0
     expect_art(p, ".evidence-card img[data-art-status=approved]", "/002/old_excursion_ticket.webp")
+    dossier_contract(p,"002",1)
     snap(p,f"{engine}-{width}-002-evidence")
     tap(p,".evidence-to-board")
     assert p.locator(".pair-item[aria-pressed=true]").count()==1
+    proof_contract(p,"002",2)
     snap(p,f"{engine}-{width}-002-board")
     assert saved(p,"birmingham_case002_draft_v3_jack")==raw
     assert p.locator(".pair-check-proof").is_disabled()
@@ -170,6 +203,7 @@ def run(browser,engine,origin,width):
     tap(p,"#quickNav [data-go=evidence]")
     assert p.locator('[data-art-id=sound]').count()==0
     expect_art(p, "[data-clue=receipt] img[data-art-status=approved]", "/003/receipt.webp")
+    dossier_contract(p,"003",1)
     snap(p,f"{engine}-{width}-003-evidence")
     def choose(action):
         tap(p,"#quickNav [data-go=choices]");tap(p,f'[data-action="{action}"]')
@@ -202,6 +236,7 @@ def run(browser,engine,origin,width):
     tap(p,"[data-clue=glass] .evidence-to-board")
     tap(p,"[data-evidence=sound]")
     expect_art(p,"[data-evidence=sound][aria-pressed=true] img[data-art-status=approved]","/003/sound.webp")
+    proof_contract(p,"003",2)
     snap(p,f"{engine}-{width}-003-selected")
     tap(p,"[data-prove=staged]")
     assert p.locator(".deduction-card.is-proven").count()==1
@@ -240,6 +275,7 @@ def run(browser,engine,origin,width):
     assert p.locator(".case003-connection-slots .pair-connection-slot").count()==3
     for clue in action["evidence"]:tap(p,f'[data-evidence="{clue}"]')
     assert p.locator(".case003-pair-builder .pair-item[aria-pressed=true]").count()==3
+    proof_contract(p,"003",3)
     snap(p,f"{engine}-{width}-003-three-proof")
     tap(p,f'[data-prove="{action["id"]}"]')
     assert p.locator(f'[data-claim-card="{action["id"]}"].is-proven').is_visible()

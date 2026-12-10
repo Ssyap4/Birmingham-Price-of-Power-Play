@@ -50,8 +50,38 @@ const evidenceLabels={
  public_contact:"Контакт Норы Келл",family_protection:"Гарантия безопасности семьи",
  mabel_confession:"Признание Мэйбл Кросс",clerk_witness:"Показания ночного клерка"
 };
+const ui=window.BirminghamDossierUI;
 const evidenceName=id=>evidenceLabels[id]||id.replaceAll("_"," ");
 const evidenceMedia=id=>window.BirminghamDetectiveEvidence.create("002",id,{base:"../../",fallback:row=>window.BirminghamCase002EvidenceArt.createKind(row.kind)});
+// Facts of the acquired record only. Cross-source conclusions belong on the board.
+const evidenceFacts=Object.freeze({
+ "old_excursion_ticket": "Билет «Curzon Street» XIX века найден среди личных вещей Хейла. По нему нельзя было ехать в день смерти.",
+ "hale_coat": "На полосе ткани шинели Хейла обнаружены следы крови. Полицейская версия — падение с высоты.",
+ "guard_bootmark": "Широкая подошва дорогой охранной обуви с повреждённым каблуком. Владелец пока не установлен.",
+ "dispatch_manifest": "В ведомости указаны F-4182, промышленное оборудование и подпись Мэйбл.",
+ "freight_chalk": "Угольный номер на стене обведён мелом; часть цифр стёрта.",
+ "seal_scrap": "Фрагмент сургучной полосы железнодорожной пломбы. Номер частично совпадает с номером вагона.",
+ "victim_register": "В реестре записаны выплаты семьям, не числящимся пострадавшими; у одной фамилии указан чужой счёт.",
+ "inspection_copy": "Акт подписан Мерсером. Строка защитного клапана выглядит переписанной.",
+ "clerk_witness": "Ночной служащий помнит количество вагонов и утверждает, что состав вышел целиком.",
+ "guard_payment": "Оплата внепланового сопровождения подрядчику охраны Вейла совпала по времени с ночной сменой стрелочника.",
+ "private_siding_map": "На техническом плане у старой стрелки есть частный путь, не отмеченный на обычной карте.",
+ "points_log": "В журнале поста отмечено короткое открытие частного пути.",
+ "mabel_confession": "Мэйбл признала, что скрыла людей под обозначением «Запасные части».",
+ "arrival_manifest": "Строка F-4182 внесена после остальных; на записи остался след штампа охраны.",
+ "bridge_witness": "Сторож опознал Брэкетта и запомнил дорогую обувь с повреждённым каблуком.",
+ "brackett_wire": "Зарегистрированное распоряжение охраны о грузчике сверено с журналом и подписью начальника.",
+ "pressure_log": "В записи смены отмечены показания давления и ручная блокировка клапана.",
+ "ada_statement": "Ада говорит, что клапан отключили за два дня до взрыва.",
+ "mercer_signed_statement": "Мерсер признал, что подписал акт об исправности клапана за плату.",
+ "valve_photo": "Зафиксированное состояние защитного клапана.",
+ "brackett_boots": "Зафиксирован повреждённый каблук обуви Брэкетта. Сам по себе снимок не доказывает вину.",
+ "brackett_accounts": "Скопированы записи из счетов начальника охраны.",
+ "evacuation_route": "Записан маршрут вывода людей из опасной зоны.",
+ "vale_guarantee": "Зафиксированы условия гарантии Вейла.",
+ "public_contact": "Получен контакт Норы Келл для возможной публичной проверки материалов.",
+ "family_protection": "Зафиксирована гарантия безопасности семьи."
+});
 const evidenceHints={
  dispatch_manifest:"Сравните строку отправления с показаниями того, кто её заполнял.",
  mabel_confession:"Сопоставьте признание с документом отправления.",
@@ -653,7 +683,7 @@ function refreshDossierReturn(){
  let button=$("dossierReturn");
  if(!button){
   button=make("button","← К МЕСТУ ЧТЕНИЯ","dossier-return");
-  button.id="dossierReturn";button.type="button";
+  button.id="dossierReturn";button.type="button";ui.mark(button,"return");
   button.addEventListener("click",returnFromDossier);
   panel.insertBefore(button,panel.querySelector(".tool-tabs"));
  }
@@ -663,7 +693,7 @@ function refreshDossierReturn(){
   const label=point.section==="choices"?
    (engine?.snapshot().finished?"К ИТОГУ":"К МЕСТУ ВЫБОРА"):
    "К МЕСТУ ЧТЕНИЯ";
-  setText(button,"← "+label+" · СЦЕНА "+point.sceneId);
+  setText(button,"↑ "+label+" · СЦЕНА "+point.sceneId);
  }
 }
 function returnFromDossier(){
@@ -1820,7 +1850,8 @@ function rememberDossierDisclosures(root,sceneId){
  }
 }
 function renderTools(){
- const sectionLabels={evidence:"УЛИКИ",deductions:"ВЫВОДЫ",witnesses:"ЛЮДИ",journal:"ХОД ДЕЛА"};
+ const sectionLabels=ui.labels;
+ ui.header($("caseTools"),$("caseTools").querySelector(".scene-tools-context"),$("caseTools").querySelector(".tool-tabs"),$("dossierReturn"));
  setText($("toolsSectionLabel"),sectionLabels[tab]||"МАТЕРИАЛЫ");
  for(const b of document.querySelectorAll(".tool-tab"))b.setAttribute("aria-pressed",String(b.dataset.tab===tab));
  const root=$("toolContent"),v=engine.view();
@@ -1861,7 +1892,7 @@ function renderTools(){
      origin.scrollIntoView({block:"nearest",behavior:"auto"});
     }
    });
-   root.append(button);
+   ui.mark(button,"cross-return");root.append(button);
  }
  if(tab==="deductions"){
    const compare=window.BirminghamCase002DeductionBoard,held=v.state.evidence;
@@ -1881,13 +1912,8 @@ function renderTools(){
     panel.append(make("p",single?"Пока найдена одна улика. Нажмите на неё, чтобы прочитать подсказку. Для сопоставления потребуется ещё одна находка.":"Выберите две улики и проверьте вывод. Повторное нажатие снимает выбор. Ошибки не мешают расследованию.","pair-instruction"));
     const wire=make("div",undefined,"pair-connection");
     wire.setAttribute("aria-label",pairSecond?"Выбраны: "+evidenceName(pairFirst)+" и "+evidenceName(pairSecond):single?(pairFirst?"Первая улика выбрана: "+evidenceName(pairFirst)+". Нужна ещё одна находка.":"Найдена одна улика. Нужна ещё одна находка."):(pairFirst?"Первая улика выбрана: "+evidenceName(pairFirst)+". Выберите вторую.":"Первая и вторая улики пока не выбраны"));
-    const left=make("span",pairFirst?evidenceName(pairFirst):"ПЕРВАЯ УЛИКА","pair-connection-slot");
-    const join=make("span","◆","pair-connection-symbol");
-    join.setAttribute("aria-hidden","true");
-    const right=make("span",pairSecond?evidenceName(pairSecond):single?"НУЖНА ЕЩЁ УЛИКА":(pairFirst?"ВЫБЕРИТЕ ВТОРУЮ":"ВТОРАЯ УЛИКА"),"pair-connection-slot");
-    if(pairSecond)right.classList.add("is-filled");
-    if(pairFirst)left.classList.add("is-filled");
-    wire.append(left,join,right);
+    ui.slots(wire,2,[pairFirst,pairSecond].filter(Boolean).map(evidenceName),
+     ["УЛИКА 1",single?"НУЖНА ЕЩЁ УЛИКА":"УЛИКА 2"]);
     panel.append(wire);
     const gallery=make("div",undefined,"pair-items");
     for(const id of held){
@@ -1904,7 +1930,7 @@ function renderTools(){
        copy.append(make("small",evidenceHints[id]||"Сравните с независимым свидетельством.","pair-item-hint"));
      }
      if(pairSecond===id)copy.append(make("small","ВЫБРАНА · ВТОРАЯ УЛИКА","pair-item-state"));
-     btn.append(icon,copy);
+     ui.tile(btn,icon,copy);
      btn.addEventListener("click",()=>{
       if(id===pairFirst){pairFirst=pairSecond;pairSecond=null;}
       else if(id===pairSecond){pairSecond=null;}
@@ -1923,7 +1949,7 @@ function renderTools(){
      gallery.append(btn);
     }
     panel.append(gallery);
-    const check=make("button","ПРОВЕРИТЬ ВЫВОД","pair-check-proof");
+    const check=ui.check(make("button",undefined,"pair-check-proof"));
     check.type="button";check.disabled=!pairFirst||!pairSecond;
     check.addEventListener("click",()=>{
      if(!pairFirst||!pairSecond)return;
@@ -1935,7 +1961,7 @@ function renderTools(){
     });
     panel.append(check);
     if(pairFeedback){
-     const result=make("div",undefined,"pair-result");
+     const result=ui.mark(make("div",undefined,"pair-result"),"feedback");
      result.dataset.kind=pairFeedback.kind||"hint";
      result.setAttribute("role","status");result.setAttribute("aria-live","polite");
      result.tabIndex=-1;
@@ -2115,7 +2141,7 @@ function renderTools(){
       root.append(make("p","Улик пока нет. Найденные предметы и записи появятся здесь.","empty"));
       return;
     }
-    root.append(make("p","Собранные материалы: "+dossier.length,"evidence-heading"));
+    root.append(ui.count(make("p",undefined,"evidence-heading"),dossier.length));
     const list=make("ul",undefined,"evidence-gallery");
     for(const item of dossier){
       const place=item.holder==="workers"?"Передано представителю рабочих":
@@ -2131,14 +2157,15 @@ function renderTools(){
       icon.setAttribute("aria-hidden","true");
       const description=make("div",undefined,"evidence-description");
       description.append(make("strong",evidenceName(item.id)));
-      description.append(make("span",place,"evidence-custody"));
+      description.append(make("span",evidenceFacts[item.id],"evidence-custody"));
+      description.append(make("small",place,"evidence-origin evidence-holder"));
       if(icon.dataset.artStatus!=="approved")description.append(make("small","Условное изображение","evidence-origin"));
       else if(window.BirminghamDetectiveEvidence.get("002",item.id).origin==="reviewed-scene-detail")description.append(make("small","Деталь сцены получения","evidence-origin"));
       const source=data.graph.nodes.find(node=>node.id===item.source);
       if(source)description.append(make("small","Получено: "+source.title,"evidence-origin"));
       else if(item.source==="legacy-save")description.append(
         make("small","Перенесено из старого сохранения","evidence-origin"));
-      const openPair=make("button","НА ДОСКУ","evidence-to-board");
+      const openPair=make("button",ui.copy.board,"evidence-to-board");
       openPair.type="button";
       openPair.setAttribute("aria-label","Сопоставить улику: "+evidenceName(item.id));
       openPair.addEventListener("click",()=>{
@@ -2154,7 +2181,7 @@ function renderTools(){
        selected?.focus({preventScroll:true});
        selected?.scrollIntoView({block:"center",behavior:"auto"});
       });
-      li.append(icon,description,openPair);
+      ui.card(li,icon,description,openPair);
       const known=discoveredLeads.filter(lead=>
        lead.knownEvidence.includes(item.id));
       if(known.length){

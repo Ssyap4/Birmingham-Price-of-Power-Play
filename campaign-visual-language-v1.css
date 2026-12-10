@@ -1148,3 +1148,165 @@ body.v34-dossier-open #caseHealthToasts{display:none!important}
   flex:0 0 70px;width:70px!important;height:52px!important;
  }
 }
+
+/* Detective dossier V3: shared component roles, independent story controllers. */
+.case001-material-count{display:none}
+@media(orientation:portrait) and (max-width:700px){
+ :is(#caseGame,#game) .detective-ui-dossier{
+  --du-bg:#201810;--du-border:#8b6a43;--du-ink:#ead5b1;
+  --du-paper:#e8d1ad;--du-paper-ink:#302216;--du-gold:#e5c28b;
+  -webkit-tap-highlight-color:transparent;
+ }
+ #caseGame .v33-shade[data-inline="true"] .detective-ui-dossier{padding:0!important;border-radius:6px;box-shadow:none;background:linear-gradient(145deg,#2c2118,#191510)}
+ #caseGame .v33-shade[data-inline="true"] .v33-head{display:none!important}
+ :is(#caseGame,#game) .detective-ui-dossier .detective-ui-context{
+  display:flex!important;justify-content:space-between;align-items:flex-start;gap:8px;
+  min-height:40px;padding:10px 11px!important;box-sizing:border-box;
+  color:#e7c89b;background:#211910;border:0;border-bottom:1px solid var(--du-border);
+  margin:0!important;font:750 .72rem/1.45 system-ui,sans-serif;letter-spacing:.025em;
+ }
+ :is(#caseGame,#game) .detective-ui-context>span{min-width:0;overflow-wrap:anywhere;flex:1}
+ :is(#caseGame,#game) .detective-ui-context>strong{font:800 .73rem/1.45 system-ui,sans-serif;text-align:right;color:#f2d9ad;max-width:42%}
+ :is(#caseGame,#game) .detective-ui-dossier .detective-ui-return:not([hidden]),
+ :is(#caseGame,#game) .detective-ui-dossier .detective-ui-cross-return:not([hidden]){
+  box-sizing:border-box;display:flex!important;align-items:center;justify-content:center;text-align:center;
+  width:100%;min-height:48px!important;padding:9px 10px!important;
+  border:1px solid #9a764b!important;border-radius:5px!important;
+  background:#302219!important;color:#efd2a6!important;
+  font:750 .75rem/1.4 system-ui,sans-serif!important;letter-spacing:0;
+  white-space:normal;overflow-wrap:anywhere;transform:none;
+ }
+ :is(#caseGame,#game) .detective-ui-dossier .detective-ui-return[hidden]{display:none!important}
+ :is(#caseGame,#game) .detective-ui-dossier .detective-ui-tabs{
+  display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:0!important;
+  margin:8px 0 12px!important;border-block:1px solid var(--du-border);
+ }
+ :is(#caseGame,#game) .detective-ui-tabs button{
+  display:block;box-sizing:border-box;min-width:0;min-height:48px!important;padding:4px 2px!important;
+  margin:0!important;border:0!important;border-right:1px solid #765837!important;border-radius:0!important;
+  background:#2c2118!important;color:#f1d6ac!important;
+  font:750 .69rem/1.35 system-ui,sans-serif!important;letter-spacing:0!important;
+  white-space:normal;overflow-wrap:anywhere;
+ }
+ :is(#caseGame,#game) .detective-ui-tabs button:last-child{border-right:0!important}
+ :is(#caseGame,#game) .detective-ui-tabs button[aria-pressed="true"]{background:#c9a572!important;color:#271b12!important}
+ #caseGame .v33-shade[data-inline="true"] :is(.v33-board,.v33-solved,.v33-stats,.v33-selection-note,.case001-connection-slots,.case001-material-count,.v33-findings,.case001-dossier-extra,.case001-dossier-back,.case001-check-proof){margin-inline:12px!important}
+ #caseGame .v33-shade[data-inline="true"] .case001-check-proof{width:calc(100% - 24px)!important}
+ #caseGame .v33-shade[data-inline="true"] .case001-dossier-back{width:calc(100% - 24px)!important}
+ #caseGame .v33-shade[data-inline="true"][data-mode="inventory"] .v33-stats{display:none!important}
+ #caseGame .v33-shade[data-inline="true"][data-mode="inventory"] .case001-material-count{display:block}
+ :is(#caseGame,#game) .detective-ui-count{
+  box-sizing:border-box;padding:9px 10px!important;margin-block:0 12px!important;
+  background:#302219!important;border:1px solid #80613d!important;border-radius:5px;
+  color:#e8c99a!important;font:750 .73rem/1.4 system-ui,sans-serif!important;letter-spacing:.025em;
+ }
+ :is(#caseGame,#game) .detective-ui-dossier .detective-ui-card,
+ #caseGame .v33-shade[data-inline="true"][data-mode="inventory"] .detective-ui-legacy-tile{
+  display:grid!important;grid-template-columns:70px minmax(0,1fr)!important;gap:6px 11px!important;
+  align-content:start!important;align-items:start!important;min-height:0!important;min-width:0;
+  box-sizing:border-box;padding:11px!important;margin:0;
+  background:linear-gradient(145deg,#2c2118,#191510)!important;
+  border:1px solid #80613d!important;border-radius:6px!important;color:#ead5b1!important;
+  text-align:left!important;transform:none!important;
+ }
+ :is(#caseGame,#game) .detective-ui-card .detective-ui-media,
+ #caseGame .v33-shade[data-inline="true"][data-mode="inventory"] .detective-ui-legacy-tile .detective-ui-media{
+  grid-column:1;grid-row:1 / span 3;box-sizing:border-box;width:70px!important;height:52px!important;
+  object-fit:contain!important;align-self:start;padding:2px!important;border:1px solid #896540!important;
+  background:#21180f;border-radius:4px;
+ }
+ #game .detective-ui-card .detective-ui-description{grid-column:2;min-width:0;display:grid;gap:4px}
+ #game .detective-ui-card .detective-ui-description strong,
+ #caseGame .v33-shade[data-inline="true"] .detective-ui-legacy-tile .detective-ui-title{
+  font:700 .94rem/1.4 Georgia,serif!important;overflow-wrap:anywhere;
+ }
+ #game .detective-ui-card .evidence-custody,#caseGame .detective-ui-legacy-tile .detective-ui-fact{
+  font:400 .8rem/1.5 system-ui,sans-serif!important;color:#e4c9a5!important;
+ }
+ :is(#caseGame,#game) .detective-ui-dossier .detective-ui-card-action{
+  grid-column:1/-1!important;display:flex;align-items:center;justify-content:center;
+  box-sizing:border-box;width:100%!important;min-height:48px!important;margin:6px 0 0!important;padding:9px 8px!important;
+  border:1px solid #a17b4e!important;border-radius:6px!important;
+  background:linear-gradient(120deg,#5b4025,#38271a)!important;color:#f2d8ab!important;
+  font:750 .75rem/1.4 system-ui,sans-serif!important;letter-spacing:.025em;text-align:center!important;
+ }
+ #caseGame .v33-shade[data-inline="true"]:not([data-mode="inventory"]) .detective-ui-card-action{display:none!important}
+ #game .detective-ui-card .evidence-connections{grid-column:1/-1}
+ #caseGame .v33-shade[data-inline="true"][data-mode="inventory"] .v33-tile .v33-tile-state{display:none!important}
+ #caseGame .v33-shade[data-inline="true"][data-mode="inventory"] .v33-tile .detective-ui-title{grid-column:2;grid-row:1}
+ #caseGame .v33-shade[data-inline="true"][data-mode="inventory"] .v33-tile .detective-ui-fact{grid-row:2}
+ #caseGame .v33-shade[data-inline="true"][data-mode="inventory"] .v33-tile .v33-clue-source{grid-row:3}
+ :is(#caseGame,#game) .detective-ui-dossier .detective-ui-slots{
+  display:grid;grid-template-columns:repeat(var(--slot-count,2),minmax(0,1fr))!important;gap:6px!important;
+  background:transparent!important;border:0!important;padding:0!important;margin-block:10px 12px!important;
+ }
+ :is(#caseGame,#game) .detective-ui-slots[data-slots="3"]{--slot-count:3}
+ :is(#caseGame,#game) .detective-ui-slots .detective-ui-slot{
+  display:flex;align-items:center;justify-content:center;min-width:0;min-height:44px;
+  box-sizing:border-box;padding:8px 5px!important;background:#241a12!important;
+  border:1px dashed #997347!important;border-radius:5px;color:#cbb28e!important;
+  text-align:center;font:700 .72rem/1.4 system-ui,sans-serif!important;overflow-wrap:anywhere;
+ }
+ :is(#caseGame,#game) .detective-ui-slot.is-filled{border-style:solid!important;color:#f1d1a0!important;background:#39291b!important}
+ #caseGame .v33-shade[data-inline="true"]:not([data-mode="deduction"]) .detective-ui-slots{display:none!important}
+ #game .detective-ui-tile,
+ #caseGame .v33-shade[data-inline="true"][data-mode="deduction"] .detective-ui-legacy-tile{
+  background:linear-gradient(145deg,#ead6b4,#bd9f78)!important;color:#302216!important;
+  border:1px solid #80613d!important;border-radius:6px!important;
+  box-sizing:border-box;min-height:88px!important;padding:11px!important;transform:none!important;
+  -webkit-tap-highlight-color:transparent!important;box-shadow:none!important;
+ }
+ #game .detective-ui-tile[aria-pressed="true"],
+ #caseGame .v33-shade[data-inline="true"][data-mode="deduction"] .detective-ui-legacy-tile[aria-pressed="true"]{
+  background:linear-gradient(145deg,#f7e2b9,#d1b183)!important;
+  border-color:#a47840!important;box-shadow:inset 0 0 0 2px #805a2e!important;
+ }
+ #caseGame .v33-shade[data-inline="true"][data-mode="deduction"] .detective-ui-legacy-tile[data-selection="compatible"]{border-color:#497951!important;box-shadow:inset 0 0 0 2px #497951!important}
+ #game .detective-ui-tile .detective-ui-tile-copy{min-width:0;display:grid;gap:6px}
+ #game .detective-ui-tile .detective-ui-tile-copy strong{font:700 .94rem/1.4 Georgia,serif!important}
+ #game .detective-ui-tile .pair-item-state,#caseGame .detective-ui-legacy-tile .detective-ui-state:not([hidden]){
+  display:block;background:#39291b!important;color:#f3d9b1!important;
+  border-radius:3px;padding:4px 7px!important;text-align:left!important;
+  font:750 .68rem/1.4 system-ui,sans-serif!important;text-transform:uppercase;
+ }
+ :is(#caseGame,#game) .detective-ui-dossier .detective-ui-check{
+  box-sizing:border-box;min-height:48px!important;padding:10px!important;margin-block:10px 12px!important;
+  border:1px solid #edcc97!important;border-radius:6px!important;
+  background:linear-gradient(125deg,#d9b885,#9d713d)!important;color:#28190e!important;
+  font:800 .75rem/1.4 system-ui,sans-serif!important;letter-spacing:.025em;
+ }
+ :is(#caseGame,#game) .detective-ui-check:disabled{opacity:.63;cursor:default}
+ #caseGame .v33-shade[data-inline="true"]:not([data-mode="deduction"]) .detective-ui-check{display:none!important}
+ :is(#caseGame,#game) .detective-ui-dossier :is(button,[tabindex]):focus-visible{
+  outline:2px solid #f5cc88!important;outline-offset:3px;
+ }
+ :is(#caseGame,#game) .detective-ui-dossier button:focus:not(:focus-visible){outline:none!important}
+ #game .detective-ui-feedback{padding:12px!important;border-radius:6px;overflow-wrap:anywhere}
+}
+
+/* V3.1: equal thumbnail geometry and touch feedback, including old 001 overrides. */
+#game .detective-ui-slots[data-slots="2"]{grid-template-columns:repeat(2,minmax(0,1fr))}
+#game .detective-ui-slots[data-slots="3"]{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(orientation:portrait) and (max-width:700px){
+ #caseGame .v33-shade[data-inline="true"] .v33-tile .detective-ui-media,
+ #game .detective-ui-dossier .detective-ui-tile .detective-ui-media{
+  width:70px!important;height:52px!important;flex-basis:70px!important;object-fit:contain!important;
+  padding:2px!important;grid-column:1;align-self:start;
+ }
+ #caseGame .v33-shade[data-inline="true"][data-mode="deduction"] .v33-tile .detective-ui-media{grid-row:1 / span 2}
+ #game .detective-ui-card .detective-ui-media{grid-row:1}
+ #game .detective-ui-card .detective-ui-card-action{grid-row:2}
+ #game .detective-ui-card .evidence-connections{grid-row:3}
+ #caseGame .v33-shade[data-inline="true"][data-mode="inventory"] .detective-ui-card-action{grid-row:4}
+ #caseGame .v33-shade[data-inline="true"] .v33-board,#caseGame .v33-shade[data-inline="true"] .v33-solved-board,
+ #game .detective-ui-dossier :is(.evidence-gallery,.pair-items){gap:8px!important}
+ #caseGame .v33-shade[data-inline="true"] .v33-findings h3{font:700 1.18rem/1.35 Georgia,serif!important;margin:0 0 10px}
+ #caseGame .v33-shade[data-inline="true"] .v33-findings{margin-block:8px 14px;padding-top:12px}
+ #game .detective-ui-tile .pair-item-state[hidden],#caseGame .detective-ui-legacy-tile .detective-ui-state[hidden]{display:none!important}
+ #game .detective-ui-card.is-focused{outline:2px solid #d5ad73;outline-offset:2px}
+ :is(.case-quick-nav,.case001-quick-nav) button{-webkit-tap-highlight-color:transparent!important}
+ :is(.case-quick-nav,.case001-quick-nav) button[aria-current="location"]{
+  background:linear-gradient(125deg,#d9b885,#9d713d)!important;color:#28190e!important;border-color:#efcf97!important;
+ }
+ :is(.case-quick-nav,.case001-quick-nav) button:focus-visible{outline:2px solid #f5cc88!important;outline-offset:-3px}
+}

@@ -75,6 +75,7 @@
   return true;
  }
  clearReadingPoint();
+ document.addEventListener("birmingham:dossier-returned",()=>{clearReadingPoint();scheduleActive()});
  function markRead(){
   decisionButton.dataset.newDecision="false";
   decisionButton.setAttribute("aria-label",scene.dataset.ending?"Перейти к итогу":"Перейти к решениям");

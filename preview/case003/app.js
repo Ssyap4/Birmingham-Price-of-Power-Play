@@ -30,7 +30,8 @@
     "office-private": "Кабинет Восса", ash: "Кабинет Мириам Эш",
     storage: "Кладовая", yard: "Двор мастерских"
   };
-  const labels = {evidence: "Улики", deductions: "Выводы", witnesses: "Люди", journal: "Ход дела"};
+  const ui = window.BirminghamDossierUI;
+  const labels = ui.labels;
   const statuses = {
     empty: "Здесь можно начать расследование.",
     active: "Можно продолжить сохранённое расследование.",
@@ -168,6 +169,7 @@
     for (const control of tabs) control.setAttribute("aria-pressed", String(control.dataset.tab === tool));
     $("readerReturn").hidden = !showReturn;
     $("toolsReturn").hidden = !showReturn;
+    $("toolsReturn").textContent = ui.copy.returnReading;
   }
 
   function go(target, clue) {
@@ -393,7 +395,8 @@
     $("pulseEvidence").textContent = "Улик: " + state.evidence.length;
     $("pulseProof").textContent = "Выводов: " + state.claims.length;
     $("pulseSafe").hidden = !state.flags.includes("witnessProtected");
-    for (const id of ["readingSceneMarker", "decisionSceneMarker", "toolsSceneMarker"]) $(id).textContent = chapter;
+    for (const id of ["readingSceneMarker", "decisionSceneMarker"]) $(id).textContent = chapter;
+    $("toolsSceneMarker").textContent = chapter + " · " + node.id;
     $("readingScenePlace").textContent = $("decisionSceneTitle").textContent = node.title;
     $("readerBridge").textContent = state.ending ? "К ОТЧЁТУ РАССЛЕДОВАНИЯ ↓" : "К ВАРИАНТАМ ВЫБОРА ↓";
     $("caseUnlockToast").hidden = !freshReward;
@@ -443,7 +446,7 @@
       target.append(element("p", "Пока нет найденных улик.", "empty"));
       return;
     }
-    target.append(element("p", "СОБРАННЫЕ МАТЕРИАЛЫ: " + state.evidence.length, "deduction-map-summary"));
+    target.append(ui.count(element("p", undefined, "deduction-map-summary"), state.evidence.length));
     const list = element("ul", undefined, "evidence-gallery");
     for (const id of state.evidence) {
       const card = element("li", undefined, "evidence-card");
@@ -451,15 +454,13 @@
       card.tabIndex = -1;
       const thumb = evidenceMedia(id);
       thumb.classList.add("evidence-symbol");
-      card.append(thumb);
       const words = element("div", undefined, "evidence-description");
       words.append(element("strong", evidenceTitles[id]), element("span", clueFacts[id], "evidence-custody"));
       const source = state.visited.find(node => nodes[node]?.grants.includes(id));
       if (source) words.append(element("small", "Получено: " + nodes[source].title, "evidence-origin"));
       if (thumb.dataset.artStatus !== "approved") words.append(element("small", "Условное изображение", "evidence-origin"));
       else if (window.BirminghamDetectiveEvidence.get("003", id).origin === "reviewed-scene-detail") words.append(element("small", "Деталь сцены получения", "evidence-origin"));
-      card.append(words);
-      const open = button("НА ДОСКУ", "evidence-to-board", () => {
+      const open = button(ui.copy.board, "evidence-to-board", () => {
         const relevant = contract.claims.filter(c => !state.claims.includes(c.id) &&
           c.alternatives.some(group => group.includes(id)));
         const first = relevant.length === 1 ? relevant[0] : null;
@@ -471,7 +472,7 @@
         go("deductions", first?.id);
       });
       open.setAttribute("aria-label", "Сопоставить улику: " + evidenceTitles[id]);
-      card.append(open);
+      ui.card(card, thumb, words, open);
       list.append(card);
     }
     target.append(list);
@@ -533,8 +534,7 @@
     slots.setAttribute("aria-live", "polite");
     function selectionSummary() {
       count.textContent = "Выберите " + required.join(" или ") + " улики · выбрано: " + selected.size;
-      slots.replaceChildren(...Array.from({length: Math.max(...required)}, (_, i) =>
-        element("span", evidenceTitles[[...selected][i]] || "УЛИКА " + (i + 1), "pair-connection-slot" + (i < selected.size ? " is-filled" : ""))));
+      ui.slots(slots, Math.max(...required), [...selected].map(clue => evidenceTitles[clue]));
     }
     selectionSummary();
     box.append(count, slots);
@@ -561,12 +561,11 @@
       pick.dataset.evidence = clue;
       const thumb = evidenceMedia(clue);
       thumb.classList.add("evidence-symbol");
-      pick.append(thumb);
-      pick.append(copy);
+      ui.tile(pick, thumb, copy);
       pick.setAttribute("aria-pressed", String(selected.has(clue)));
       choices.append(pick);
     }
-    const feedback = element("p", undefined, "pair-result");
+    const feedback = ui.mark(element("p", undefined, "pair-result"), "feedback");
     feedback.setAttribute("role", "status");
     feedback.hidden = true;
     const check = button("ПРОВЕРИТЬ ВЫВОД", "case003-prove", () => {
@@ -582,6 +581,7 @@
         feedback.textContent = "Эти улики пока не образуют нужную цепочку. Попробуйте другой набор.";
       }
     });
+    ui.check(check);
     check.disabled = !selected.size;
     check.dataset.prove = id;
     box.append(choices, check, feedback);
@@ -593,12 +593,13 @@
     const target = $("toolContent");
     target.replaceChildren();
     $("toolsSectionLabel").textContent = labels[tool];
+    ui.header($("caseTools"), $("caseTools").querySelector(".scene-tools-context"), $("caseTools").querySelector(".tool-tabs"), $("toolsReturn"));
     if (dossierBack && dossierBack.section !== tool && ["evidence", "deductions"].includes(tool)) {
-      target.append(button(dossierBack.section === "evidence" ? "← К УЛИКЕ" : dossierBack.section === "journal" ? "← К ЗАПИСИ" : "← К ВЫВОДУ", "reader-return", () => {
+      target.append(ui.mark(button(dossierBack.section === "evidence" ? "← К УЛИКЕ" : dossierBack.section === "journal" ? "← К ЗАПИСИ" : "← К ВЫВОДУ", "reader-return", () => {
         const back = dossierBack;
         dossierBack = null;
         go(back.section, back.id);
-      }));
+      }), "cross-return"));
     }
     if (tool === "evidence") evidenceCards(state, target);
     if (tool === "deductions") deductionCards(state, target);

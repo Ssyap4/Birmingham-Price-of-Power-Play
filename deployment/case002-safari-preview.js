@@ -51,7 +51,7 @@ for(const id of ["jack","finn","eleanor","victor","samuel"])
  copy("assets/heroes/"+id+".webp");
 for(const name of fs.readdirSync(path.join(ROOT,"src/case002")))
  if(name.endsWith(".js"))copy("src/case002/"+name);
-for(const name of ["audio-v1.js","audio-v1.css","src/audio/playlist-v27.js","campaign-visual-language-v1.css","detective-evidence-art-v1.js"])copy(name);
+for(const name of ["audio-v1.js","audio-v1.css","src/audio/playlist-v27.js","campaign-visual-language-v1.css","detective-evidence-art-v1.js","detective-dossier-ui-v1.js"])copy(name);
 for(const row of require("./verify-detective-evidence-v1.js").verify(ROOT))
  if(row.caseId==="002")copy(row.path,row.sha256);
 copy("docs/criminal-operations/MUSIC-CREDITS-v30.txt",null,"MUSIC-CREDITS.txt");
