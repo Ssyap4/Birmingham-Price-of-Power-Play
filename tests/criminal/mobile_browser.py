@@ -269,7 +269,7 @@ def run():
                         profile_art.evaluate("i=>i.decode()")
                         assert page.locator("#playerCampaignOverview").is_visible()
                         assert page.locator('#profile .campaign-portal-v13').count() == 0
-                        assert page.locator(".player-overview-card").count() == 3
+                        assert page.locator(".player-overview-card").count() == 4
                         assert page.locator("#profileBtn").inner_text().endswith("ПРОФИЛЬ")
                         if width == 390:
                             page.screenshot(path=str(OUT / (name + "-personal-profile.png")), full_page=True)

@@ -307,10 +307,12 @@ function renderHistory(el,runs){
   if(id==='campaignAchievements'){
    add(box.querySelector('#campaignFirstCaseAchievements'),false,'campaignFirstCaseAchievements');
    add(box.querySelector('#campaignSecondCaseAchievements'),false,'campaignSecondCaseAchievements');
+   add(box.querySelector('#campaignThirdCaseAchievements'),false,'campaignThirdCaseAchievements');
    add(box.querySelector('#campaignCriminalAchievements'),false,'campaignCriminalAchievements');
   }else if(id==='campaignHistory'){
    add(box.querySelector('.campaign-history-list'),true,'campaignFirstCaseHistory');
    add(box.querySelector('#campaignSecondCaseHistory'),false,'campaignSecondCaseHistory');
+   add(box.querySelector('#campaignThirdCaseHistory'),false,'campaignThirdCaseHistory');
    add(box.querySelector('#campaignCriminalHistory'),false,'campaignCriminalHistory');
   }else if(id==='campaignDossiers'){
    const target=box.querySelector('#campaignCriminalDossiers');

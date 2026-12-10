@@ -1,0 +1,79 @@
+/* Case 003 uses the V107 detective reader and campaign tokens from the linked
+   stylesheets. These rules cover the third case's own content and anchors. */
+#case003SharedArchiveLink {
+  border-color: #cab07c;
+  background: #372617;
+  color: #fff1ce;
+}
+
+#app[data-screen="game"] #case003AudioDock {
+  margin-bottom: calc(80px + env(safe-area-inset-bottom, 0px));
+}
+
+@media (max-width: 359px) {
+  #app[data-screen="game"] #case003AudioDock {
+    margin-bottom: calc(136px + env(safe-area-inset-bottom, 0px));
+  }
+}
+
+#sceneCast { scroll-margin-top: 18px; }
+
+.case003-person-photo,
+.case003-evidence-image {
+  object-fit: cover;
+  border: 1px solid #856540;
+  border-radius: 5px;
+}
+
+.case003-hint { margin: 0 0 10px; }
+.case003-hint summary {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  cursor: pointer;
+  color: #e9c792;
+  font: 700 .8rem system-ui, sans-serif;
+}
+.case003-hint summary::before { content: "▸"; margin-inline-end: 8px; }
+.case003-hint[open] summary::before { content: "▾"; }
+#game .case003-prove {
+  width: 100%;
+  margin-top: 10px;
+  min-height: 48px;
+  background: linear-gradient(125deg,#d9b885,#9d713d);
+  border-color: #edcc97;
+  color: #28190e;
+  font: 800 .75rem system-ui, sans-serif;
+}
+#game .case003-prove:disabled { opacity: .63; cursor: default; }
+.case003-pair-builder { margin-top: 10px; }
+
+#game .case003-finale-actions {
+  display: grid;
+  gap: 8px;
+}
+
+.case003-link-button {
+  display: grid;
+  place-items: center;
+  min-height: 48px;
+  padding: 10px;
+  border: 1px solid #9b743e;
+  border-radius: 5px;
+  color: #f6e5cd;
+  background: #28211b;
+  text-align: center;
+  text-decoration: none;
+  font: 700 .75rem system-ui, sans-serif;
+}
+
+.case003-link-button:focus-visible { outline: 3px solid #ffe1ad; outline-offset: 3px; }
+
+.case003-accessible-speaker {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

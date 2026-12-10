@@ -389,7 +389,7 @@ def run():
                 tap(page,"#homeBtn")
                 tap(page,"#cabinetProfile")
                 page.locator("#profile").wait_for(state="visible")
-                assert page.locator("#profile .player-overview-live").evaluate_all("els=>els.map(e=>e.dataset.active)")==["1","1","1"]
+                assert page.locator("#profile .player-overview-live").evaluate_all("els=>els.map(e=>e.dataset.active)")==["1","1","0","1"]
                 assert page.locator("#profile .player-overview-live").evaluate_all("els=>els.every(e=>e.dataset.issues==='0')")
                 assert page.evaluate("localStorage.getItem('birmingham_case_smol_heath_v1_jack')")==first
                 assert page.evaluate("localStorage.getItem('birmingham_case002_draft_v3_jack')")==second
@@ -405,7 +405,7 @@ def run():
                 window.dispatchEvent(new StorageEvent('storage',{key:null}));return {values,old}}""")
                 slot_parity_failed=False
                 try:
-                    assert page.locator("#profile .player-overview-live").evaluate_all("els=>els.map(e=>[e.dataset.active,e.dataset.finished,e.dataset.issues])")==[["1","0","2"],["1","0","1"],["1","0","0"]]
+                    assert page.locator("#profile .player-overview-live").evaluate_all("els=>els.map(e=>[e.dataset.active,e.dataset.finished,e.dataset.issues])")==[["1","0","2"],["1","0","1"],["0","0","0"],["1","0","0"]]
                     print("TRACE map entry after profile fixture",name,flush=True)
                     tap(page,"#homeBtn")
                     tap(page,"#districtsCard")

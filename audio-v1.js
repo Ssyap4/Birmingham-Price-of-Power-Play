@@ -2,6 +2,7 @@
 const core=window.BirminghamPlaylistV27,script=document.currentScript;
 if(!core||!script)return;
 const casePage=script.dataset.soundtrack==='detective';
+const detectiveDock=casePage?document.querySelector('[data-detective-audio-dock],#case002AudioDock'):null;
 const base=new URL('assets/audio/soundtrack/',script.src).href;
 const rotation=core.createRotation();
 const credits=[{"title":"Covert Affair","author":"Kevin MacLeod","license":"CC BY 4.0","source":"https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100795","licenseUrl":"https://creativecommons.org/licenses/by/4.0/"},{"title":"Just As Soon","author":"Kevin MacLeod","license":"CC BY 4.0","source":"https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100185","licenseUrl":"https://creativecommons.org/licenses/by/4.0/"},{"title":"Spy Glass","author":"Kevin MacLeod","license":"CC BY 4.0","source":"https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1500058","licenseUrl":"https://creativecommons.org/licenses/by/4.0/"},{"title":"Moil","author":"Ruskerdax","license":"CC0 1.0","source":"https://opengameart.org/content/moil","licenseUrl":"https://creativecommons.org/publicdomain/zero/1.0/"},{"title":"Hard Boiled","author":"Kevin MacLeod","license":"CC BY 4.0","source":"https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1700076","licenseUrl":"https://creativecommons.org/licenses/by/4.0/"},{"title":"Dances and Dames","author":"Kevin MacLeod","license":"CC BY 4.0","source":"https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100595","licenseUrl":"https://creativecommons.org/licenses/by/4.0/"},{"title":"Deadly Roulette","author":"Kevin MacLeod","license":"CC BY 4.0","source":"https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1600033","licenseUrl":"https://creativecommons.org/licenses/by/4.0/"}];
@@ -13,12 +14,12 @@ const volume=.075,fadeMs=3400;
 let active=-1,mode=null,trackId=null,phase='idle',token=0,unlocked=false,pending=null,blocked=false;
 const wrap=document.createElement('div');wrap.className='bh-audio-controls';
 wrap.innerHTML='<button id="bhMusic" type="button" aria-label="Включить или выключить музыку"></button><button id="bhEffects" type="button" aria-label="Включить или выключить звуковые эффекты"></button><button id="bhMenuTrack" type="button" aria-label="Следующая композиция"></button>';
-(casePage?document.getElementById('case002AudioDock')||document.body:document.body).append(wrap);
+(detectiveDock||document.body).append(wrap);
 const mBtn=wrap.querySelector('#bhMusic'),sBtn=wrap.querySelector('#bhEffects'),trackBtn=wrap.querySelector('#bhMenuTrack');
 function paintTrack(){const busy=phase!=='idle';trackBtn.disabled=!musicOn||busy;trackBtn.textContent=busy?'♪ Смена записи…':'♪ Следующая запись';}
 function paint(){paintTrack();mBtn.textContent=musicOn?'♫ Музыка: вкл':'♫ Музыка: выкл';sBtn.textContent=effectsOn?'♧ Эффекты: вкл':'♧ Эффекты: выкл';mBtn.setAttribute('aria-pressed',String(musicOn));sBtn.setAttribute('aria-pressed',String(effectsOn))}
 function addCredits(){
- const host=casePage?document.getElementById('case002AudioDock'):document.getElementById('profile');
+ const host=casePage?detectiveDock:document.getElementById('profile');
  if(!host)return;const details=document.createElement('details');details.className='bh-music-credits';
  const summary=document.createElement('summary');summary.textContent='Музыка и авторы';details.append(summary);
  for(const item of credits){const p=document.createElement('p');p.append(document.createTextNode(item.title+' — '+item.author+' · '));

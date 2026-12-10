@@ -196,7 +196,7 @@ function renderDossiers(doc,box,archive,heroes){
  });
  showAlert(doc,box,archive);
 }
-function renderAchievements(doc,box,archive,oldAchievements,heroes){
+function renderAchievements(doc,box,archive,oldAchievements,heroes,third){
  const intro=box.querySelector(".campaign-intro");
  if(intro)intro.textContent="Достижения и знаки каждого расследования учитываются отдельно. В этом архиве показаны только сохранённые записи; повторное прохождение не создаёт новый знак.";
  const oldCount=Array.isArray(oldAchievements)?
@@ -210,8 +210,8 @@ function renderAchievements(doc,box,archive,oldAchievements,heroes){
  const total=make(doc,"div","campaign-002-metrics");
  for(const [label,value] of [
   ["ДОСТИЖЕНИЯ",oldOpen+archive.earned.items.length+" / "+(oldCount+18)],
-  ["ЗНАКИ СУДЬБЫ",originalRewards+archive.confirmed.size+" / 65"],
-  ["ДЕЛА В КАМПАНИИ","2"]
+  ["ЗНАКИ СУДЬБЫ",(originalRewards+archive.confirmed.size+(third?.rewards.length||0))+" / "+(65+(third?.capacity||0))],
+  ["ДЕЛА В КАМПАНИИ",third?"3":"2"]
  ]){
   const cell=make(doc,"div","campaign-002-metric");
   appendText(doc,cell,"small","",label);
@@ -231,7 +231,8 @@ function renderAchievements(doc,box,archive,oldAchievements,heroes){
  box.append(firstFold);
  if(intro)intro.after(jumpNav(doc,[
   ["campaignFirstCaseAchievements","ДЕЛО №001"],
-  ["campaignSecondCaseAchievements","ДЕЛО №002"]
+  ["campaignSecondCaseAchievements","ДЕЛО №002"],
+  ...(third?[["campaignThirdCaseAchievements","ДЕЛО №003"]]:[])
  ],"Переход к наградам расследований"));
  box.prepend(top);
  // Preserve the original Case 001 cards and their live notification lifecycle.
@@ -298,15 +299,15 @@ function renderAchievements(doc,box,archive,oldAchievements,heroes){
  showAlert(doc,group,archive);
  box.append(group);
 }
-function renderHistory(doc,box,archive,oldRuns,heroes){
+function renderHistory(doc,box,archive,oldRuns,heroes,third){
  const intro=box.querySelector(".campaign-intro");
  if(intro)intro.textContent="Архив завершённых расследований. Повторные попытки сохраняются в истории, но уникальные знаки считаются только один раз за сочетание «дело × герой × концовка».";
  const oldCombos=new Set(oldRuns.filter(r=>r.caseId==="001").map(r=>
   "001:"+r.heroId+":"+r.ending));
  const totals=[
-  oldRuns.length+archive.completed.length,
-  oldCombos.size+archive.combos.size+" / 65",
-  Number(oldRuns.length>0)+Number(archive.completed.length>0)
+  oldRuns.length+archive.completed.length+(third?.records.length||0),
+  (oldCombos.size+archive.combos.size+(third?.rewards.length||0))+" / "+(65+(third?.capacity||0)),
+  Number(oldRuns.length>0)+Number(archive.completed.length>0)+Number(Boolean(third?.records.length))
  ];
  const summary=box.querySelector(".campaign-summary");
  if(summary){
@@ -320,7 +321,8 @@ function renderHistory(doc,box,archive,oldRuns,heroes){
  if(firstHeading){firstHeading.id="campaignFirstCaseHistory";firstHeading.tabIndex=-1;}
  const jumps=jumpNav(doc,[
   ["campaignFirstCaseHistory","ДЕЛО №001"],
-  ["campaignSecondCaseHistory","ДЕЛО №002"]
+  ["campaignSecondCaseHistory","ДЕЛО №002"],
+  ...(third?[["campaignThirdCaseHistory","ДЕЛО №003"]]:[])
  ],"Переход к истории расследования");
  if(summary)summary.after(jumps);else box.prepend(jumps);
  const group=make(doc,"section","campaign-002-section campaign-002-history");
@@ -382,11 +384,12 @@ function append(id,box,oldRuns,root){
  const heroes=root.BirminghamHero?.heroes||[];
  const title=doc.querySelector("#"+id+" .campaign-head p");
  if(title)title.textContent="Расследования · «Работа для своих» · Испытания. Общий архив этого устройства.";
+ const third=id==="campaignDossiers"?null:root.BirminghamCase003?.campaign.snapshot(store);
  if(id==="campaignDossiers")renderDossiers(doc,box,archive,heroes);
  if(id==="campaignAchievements")renderAchievements(doc,box,archive,
-  [...box.querySelectorAll(".campaign-award")],heroes);
+  [...box.querySelectorAll(".campaign-award")],heroes,third);
  if(id==="campaignHistory")renderHistory(doc,box,archive,
-  Array.isArray(oldRuns)?oldRuns:[],heroes);
+  Array.isArray(oldRuns)?oldRuns:[],heroes,third);
 }
 function attach(root){
  if(!root.document)return;

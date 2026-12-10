@@ -72,6 +72,16 @@
       return {status:r.orphaned||r.withoutSeals||(r.earned&&r.earned.status!=="ready")?"partial":"ready",count:r.completed.length,unique:r.confirmed.size,...slots};
     }catch(_){return {status:"unavailable"};}
   }
+  function case003(api,store) {
+    const archive=api.campaign.snapshot(store);
+    const states=archive.saves.map(row=>row.status);
+    const slots=slotSummary(states);
+    let status=slots.slotIssues?"partial":"ready";
+    if(states.every(state=>state==="unavailable"))status="unavailable";
+    if(states.every(state=>state==="damaged"))status="damaged";
+    return {name:"Дело №003",status,...slots,
+      count:archive.records.length,unique:archive.rewards.length,capacity:archive.capacity};
+  }
   function criminal(root,store) {
     const api=root.CriminalArchive;
     if(!api)return {status:"unavailable"};
@@ -85,11 +95,17 @@
   }
   function snapshot(root){
     let store;
-    try{store=root.localStorage;}catch(_){return [{name:"Дело №001",status:"unavailable"},{name:"Дело №002",status:"unavailable"},{name:"Работа для своих",status:"unavailable"}];}
-    if(!store)return [{name:"Дело №001",status:"unavailable"},{name:"Дело №002",status:"unavailable"},{name:"Работа для своих",status:"unavailable"}];
+    try{store=root.localStorage;}catch(_){}
+    if(!store){
+      const names=["Дело №001","Дело №002"];
+      if(root.BirminghamCase003)names.push("Дело №003");
+      names.push("Работа для своих");
+      return names.map(name=>({name,status:"unavailable"}));
+    }
     return [
       {name:"Дело №001",...case001(store),...firstSlots(root,store)},
       {name:"Дело №002",...case002(root,store)},
+      ...(root.BirminghamCase003?[case003(root.BirminghamCase003,store)]:[]),
       {name:"Работа для своих",...criminal(root,store),...criminalSlots(root,store)}
     ];
   }

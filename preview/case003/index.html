@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0e0b0a">
+<title>Дело №003 — Цена чужого золота</title>
+<link rel="stylesheet" href="../case002-prototype/style.css">
+<link rel="stylesheet" href="../../audio-v1.css">
+<link rel="stylesheet" href="../../campaign-visual-language-v1.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav id="case003MapReturnBar" class="case002-map-return-bar" aria-label="Навигация между делом и картой">
+  <a id="case003MapReturn" href="../../index.html#district-jewellery" aria-label="К карте Бирмингема">
+    <span class="map-nav-wide" aria-hidden="true">← К КАРТЕ БИРМИНГЕМА</span>
+    <span class="map-nav-compact" aria-hidden="true">← К КАРТЕ</span>
+  </a>
+  <a id="case003SharedArchiveLink" href="../../index.html#campaignAchievements" aria-label="Общий архив достижений и наград">
+    <span class="map-nav-wide" aria-hidden="true">✦ ОБЩИЙ АРХИВ</span>
+    <span class="map-nav-compact" aria-hidden="true">✦ ОБЩИЙ АРХИВ</span>
+  </a>
+</nav>
+<div id="app" class="app-shell" data-screen="briefing">
+  <header class="masthead">
+    <small>БИРМИНГЕМ · ЮВЕЛИРНЫЙ КВАРТАЛ</small>
+    <h1>Цена чужого золота</h1>
+    <p>Дело №003 · Материалы ближнего круга</p>
+  </header>
+  <section class="case002-briefing" id="caseBriefing" aria-labelledby="briefTitle" aria-describedby="briefPremise" tabindex="-1">
+    <div class="briefing-visual">
+      <img src="../../assets/case003/briefing/case003-briefing.webp" alt="Улица Ювелирного квартала на рассвете: мастерская с пустой повреждённой витриной" width="720" height="900" decoding="async" fetchpriority="high">
+      <div class="briefing-visual-stamp" aria-hidden="true">ЮВЕЛИРНЫЙ КВАРТАЛ</div>
+    </div>
+    <div class="briefing-copy">
+      <span class="briefing-index">ДОСЬЕ №003 · ПЕРЕД НАЧАЛОМ</span>
+      <h2 id="briefTitle">Цена чужого золота</h2>
+      <p class="briefing-premise" id="briefPremise">На рассвете в ювелирной мастерской находят мёртвого гравёра. Сейф открыт. Витрина пуста. Ночной сторож исчез. Вдова приносит квитанцию на кольцо, которое, по документам, ей уже вернули.</p>
+      <div class="briefing-rules" aria-label="Краткие правила расследования">
+        <h3>Как играть</h3>
+        <div class="briefing-rule"><span aria-hidden="true">01</span><p>Читайте сцены и выбирайте действия. Решения влияют на судьбы людей и исход дела.</p></div>
+        <div class="briefing-rule"><span aria-hidden="true">02</span><p>Собирайте улики. На «Доске» сопоставляйте независимые находки. Подсказка к каждому вопросу указывает, сколько улик потребуется.</p></div>
+        <div class="briefing-rule"><span aria-hidden="true">03</span><p>Прогресс сохраняется после решений, если браузер разрешает хранение. Продолжайте за тем, кому доверили дело.</p></div>
+      </div>
+      <p id="briefError" class="briefing-note" role="status" hidden></p>
+      <button id="briefContinue" type="button" class="briefing-enter" disabled>ВЫБРАТЬ СВОЕГО <span aria-hidden="true">→</span></button>
+    </div>
+  </section>
+  <section class="launch" id="launch" hidden aria-labelledby="launchTitle">
+    <p class="launch-eyebrow">ДЕЛО №003 · ЮВЕЛИРНЫЙ КВАРТАЛ</p>
+    <h2 id="launchTitle" tabindex="-1">Кому доверить дело?</h2>
+    <p class="launch-intro">Пятеро своих. Пять способов добраться до правды. Выберите, кто возьмётся за это дело.</p>
+    <div id="heroGallery" class="hero-gallery" role="group" aria-label="Выбор человека ближнего круга">
+      <button type="button" class="hero-card" data-hero="jack" aria-pressed="true"><img src="../../assets/heroes/jack.webp" alt="" width="88" height="110"><span>Джек Харпер<small>Сила</small></span></button>
+      <button type="button" class="hero-card" data-hero="finn" aria-pressed="false"><img src="../../assets/heroes/finn.webp" alt="" width="88" height="110"><span>Финн О’Коннор<small>Скрытность</small></span></button>
+      <button type="button" class="hero-card" data-hero="eleanor" aria-pressed="false"><img src="../../assets/heroes/eleanor.webp" alt="" width="88" height="110"><span>Элеонора Блэквуд<small>Дедукция</small></span></button>
+      <button type="button" class="hero-card" data-hero="victor" aria-pressed="false"><img src="../../assets/heroes/victor.webp" alt="" width="88" height="110"><span>Виктор Мэллоу<small>Переговоры</small></span></button>
+      <button type="button" class="hero-card" data-hero="samuel" aria-pressed="false"><img src="../../assets/heroes/samuel.webp" alt="" width="88" height="110"><span>Сэмюэл Рид<small>Механика</small></span></button>
+    </div>
+    <p id="selectedHeroStatus" class="hero-selection-status" role="status"></p>
+    <div class="launch-actions">
+      <button id="begin" type="button">НАЧАТЬ НОВОЕ ДЕЛО</button>
+      <button id="resume" type="button" class="secondary" hidden>ПРОДОЛЖИТЬ СОХРАНЕНИЕ</button>
+    </div>
+    <button id="backToBriefing" class="launch-brief-back" type="button">← ОПИСАНИЕ ДЕЛА И ПРАВИЛА</button>
+    <p class="error" id="launchError" role="alert" hidden></p>
+    <details id="caseRewardArchive" class="case-reward-archive">
+      <summary>НАГРАДЫ ДЕЛА №003 <span id="caseRewardCount">0</span></summary>
+      <div id="caseRewardList" class="case-reward-list" aria-label="Уже полученные награды этого дела"></div>
+    </details>
+  </section>
+  <main id="game" hidden>
+    <div class="chapter-row">
+      <span id="chapterLabel">ГЛАВА</span><span id="sceneId">P01</span>
+    </div>
+    <section id="chapterIntertitle" class="chapter-intertitle" tabindex="-1" aria-label="Начало главы" hidden>
+      <div id="intertitleName" class="chapter-intertitle-name"></div>
+    </section>
+    <div class="notice" id="notice" role="status" aria-live="polite" hidden>
+      <div class="notice-kicker" id="noticeKicker">ИЗМЕНЕНИЯ В ДЕЛЕ</div>
+      <div id="noticeContent" class="notice-content"></div>
+      <div class="notice-actions">
+        <button id="noticeJump" type="button" class="notice-open">ОТКРЫТЬ В ДОСЬЕ</button>
+        <button id="noticeDismiss" type="button" class="notice-close">ПОНЯТНО</button>
+      </div>
+    </div>
+    <aside id="caseUnlockToast" class="case-unlock-toast"
+      role="status" aria-live="polite" aria-atomic="true"
+      aria-label="Награда или достижение Дела номер три" aria-relevant="additions text"
+      hidden>
+      <span class="case-unlock-toast-seal" aria-hidden="true">✦</span>
+      <div class="case-unlock-toast-copy">
+        <strong class="case-unlock-toast-name">Новая уникальная награда</strong>
+      </div>
+      <div class="case-unlock-toast-actions">
+        <button type="button" id="rewardOpen" class="case-unlock-toast-details">К ОТЧЁТУ</button>
+        <button type="button" id="rewardDismiss" class="case-unlock-toast-close">ПОНЯТНО</button>
+      </div>
+    </aside>
+    <div class="case-pulse" id="casePulse" aria-label="Состояние расследования">
+      <span id="pulseEvidence">Улик: 0</span>
+      <span id="pulseProof">Выводов: 0</span>
+      <span id="pulseSafe">В безопасности: 0</span>
+    </div>
+    <article class="story" id="storyPanel" aria-labelledby="sceneTitle" tabindex="-1">
+      <div class="scene-heading">
+        <img id="heroPortrait" class="hero-portrait" alt="" width="80" height="100" decoding="async">
+        <div class="scene-heading-title"><span class="portrait-label" id="portraitLabel">ИСТОРИЯ ГЕРОЯ</span><h2 id="sceneTitle"></h2><span id="heroName" class="hero-name"></span></div>
+      </div>
+      <div id="sceneLocation" class="scene-location"></div>
+      <figure id="sceneArtwork" class="scene-artwork" hidden>
+        <img id="sceneArtworkImage" alt="" decoding="async" loading="eager">
+        <figcaption class="scene-art-caption" aria-label="Подпись кадра">
+          <span id="sceneArtChapter">КАДР</span><span id="sceneArtPlace">Ювелирный квартал</span>
+        </figcaption>
+      </figure>
+      <div id="artRecovery" class="art-recovery" role="status" hidden>
+        <p>Иллюстрация временно недоступна. Текст и решения можно читать дальше.</p>
+        <button id="artRetry" type="button" class="art-retry">ПОВТОРИТЬ ЗАГРУЗКУ</button>
+      </div>
+      <div class="story-read-action"><button id="readScene" class="story-read-button" type="button">К ТЕКСТУ СЦЕНЫ ↓</button></div>
+      <section id="sceneCast" class="scene-cast" tabindex="-1" aria-label="Участники текущей сцены" hidden></section>
+      <div class="narrative-divider" aria-hidden="true"><span>✦</span> ДЕЛО №003 <span>✦</span></div>
+      <div class="scene-context scene-reading-context" aria-label="Место в расследовании">
+        <span id="readingSceneMarker"></span><span id="readingScenePlace"></span>
+      </div>
+      <div class="story-content" id="sceneText" role="region" aria-label="Текст текущей сцены" tabindex="-1"></div>
+      <section id="sceneFinds" class="scene-finds" aria-label="Найденные улики" hidden>
+        <strong class="scene-finds-title">УЛИКИ ЭТОЙ СЦЕНЫ</strong>
+        <div id="sceneFindLinks" class="scene-finds-links"></div>
+      </section>
+      <div class="reader-bridge"><button id="readerBridge" class="reader-bridge-button" type="button">К ВАРИАНТАМ ВЫБОРА ↓</button></div>
+    </article>
+    <section class="choices" id="choicesPanel" aria-label="Действия" tabindex="-1">
+      <div class="scene-context scene-decision-context" aria-label="Сцена, для которой принимается решение">
+        <span id="decisionSceneMarker"></span><strong id="decisionSceneTitle"></strong>
+      </div>
+      <button id="readerReturn" class="reader-return" type="button" hidden>↑ ВЕРНУТЬСЯ К ТЕКСТУ</button>
+      <h3><span id="choicesHeading">Ваше решение</span> <span class="choices-hint" id="choicesHint">Каждый выбор имеет последствия</span></h3>
+      <div id="choiceList" class="choice-list"></div>
+    </section>
+    <section class="case-tools" id="caseTools" aria-label="Досье расследования" tabindex="-1">
+      <div class="scene-context scene-tools-context" aria-label="Текущая глава и раздел досье">
+        <span id="toolsSceneMarker"></span><strong id="toolsSectionLabel"></strong>
+      </div>
+      <button id="toolsReturn" class="reader-return" type="button" hidden>↑ ВЕРНУТЬСЯ К ТЕКСТУ</button>
+      <div class="tool-tabs" role="group" aria-label="Вспомогательные разделы">
+        <button class="tool-tab" data-tab="evidence" aria-pressed="true">УЛИКИ</button>
+        <button class="tool-tab" data-tab="deductions" aria-pressed="false">ВЫВОДЫ</button>
+        <button class="tool-tab" data-tab="witnesses" aria-pressed="false">ЛЮДИ</button>
+        <button class="tool-tab" data-tab="journal" aria-pressed="false">ХОД ДЕЛА</button>
+      </div>
+      <div id="toolContent" class="tool-content" tabindex="-1"></div>
+    </section>
+    <nav id="quickNav" class="case-quick-nav" aria-label="Быстрый переход по делу">
+      <div id="readingProgress" class="case-reading-progress" hidden aria-hidden="true">
+        <span id="readingProgressFill" class="case-reading-progress-fill"></span>
+      </div>
+      <button type="button" data-go="scene">СЦЕНА</button>
+      <button type="button" data-go="choices">ВЫБОР</button>
+      <button type="button" data-go="evidence">УЛИКИ</button>
+      <button type="button" data-go="deductions">ДОСКА</button>
+      <button type="button" data-go="witnesses">ЛЮДИ</button>
+      <button type="button" data-go="journal">АРХИВ</button>
+    </nav>
+    <p id="saveError" class="error" role="alert" tabindex="-1" hidden></p>
+    <div class="underbar">
+      <span id="saveStatus">Автосохранение после каждого решения</span>
+      <button id="backToLaunch" type="button" class="text-button">К ВЫБОРУ ГЕРОЯ</button>
+    </div>
+  </main>
+  <div id="case003AudioDock" data-detective-audio-dock aria-label="Управление музыкой расследования"></div>
+</div>
+<!-- Browsers cannot lock physical rotation consistently. A landscape phone
+     shows this pause screen; the running game and saved choices are untouched. -->
+<div id="portraitGate" class="portrait-gate" role="status" aria-live="polite">
+  <div class="portrait-gate-content">
+    <span class="portrait-gate-mark" aria-hidden="true">◈</span>
+    <strong>Верните телефон в вертикальное положение</strong>
+    <p>Расследование создано для вертикального экрана. Ваш прогресс сохранён.</p>
+  </div>
+</div>
+<script src="../../src/case002/telegram-safe-area-v1.js"></script>
+<script src="../../src/case003/browser-v1.js"></script>
+<script src="app.js"></script>
+<script src="../../src/audio/playlist-v27.js"></script>
+<script src="../../audio-v1.js" data-soundtrack="detective"></script>
+</body>
+</html>

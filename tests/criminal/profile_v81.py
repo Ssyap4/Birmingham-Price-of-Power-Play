@@ -33,9 +33,9 @@ def run():
                     before=storage()
                     tap('#cabinetProfile')
                     cards=page.locator('#profile .player-overview-card')
-                    assert cards.count()==3
-                    assert cards.locator('.player-overview-completion strong').all_inner_texts()==['0','0','0']
-                    assert cards.locator('.player-overview-completion span').count()==3
+                    assert cards.count()==4
+                    assert cards.locator('.player-overview-completion strong').all_inner_texts()==['0','0','0','0']
+                    assert cards.locator('.player-overview-completion span').count()==4
                     assert page.locator('#profile .campaign-profile-links button').count()==3
                     assert page.evaluate("document.querySelector('#playerCampaignOverview').nextElementSibling.matches('.campaign-profile-links')")
                     assert page.evaluate("document.querySelector('.campaign-profile-links').getBoundingClientRect().bottom<=document.querySelector('.profile-v21-subheading').getBoundingClientRect().top")

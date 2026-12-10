@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 "use strict";
-/* Unified, same-origin campaign export — Cases 001 + 002.
+/* Unified, same-origin campaign export — Cases 001, 002 and 003.
  * Keep the isolated Case 002 beta exporter intact for comparison.
  * No game saves, engine rules or stable main are altered by this build.
  */
@@ -8,6 +8,10 @@ const fs=require("node:fs"),path=require("node:path"),crypto=require("node:crypt
 const ROOT=path.resolve(__dirname,"..");
 const DIST=path.join(ROOT,"campaign-unified-dist");
 const approved=require("../src/case002/approved-art-v1.js").manifest;
+const thirdArt=require("../src/case003/verify-art-v1").verify(ROOT);
+const thirdBrowser="src/case003/browser-v1.js";
+if(fs.readFileSync(path.join(ROOT,thirdBrowser),"utf8")!==require("../src/case003/build-browser.cjs").source())
+ throw Error("Case 003 browser data is stale");
 const copied=new Set();let bytes=0;
 // The active menu is cinema-home-v1. Keep its retired cabinet sources in Git,
 // but never ship dead CSS/JS in the unified offline campaign.
@@ -52,7 +56,7 @@ function recurseAssets(relative){
   const item=relative+"/"+entry.name;
   if(entry.isSymbolicLink())throw Error("Symlink in published assets: "+item);
   if(entry.isDirectory()){
-   if(item==="assets/case002"||item==="assets/criminal")continue; // only approved manifest assets may enter this subtree
+   if(["assets/case002","assets/case003","assets/criminal"].includes(item))continue; // only approved manifest assets may enter this subtree
    recurseAssets(item);continue;
   }
   if(entry.name===".gitkeep")continue; // source marker, never a web resource
@@ -174,11 +178,18 @@ for(const id of gearIds){
   throw Error("Unsafe criminal equipment SVG "+id);
  copy(name);
 }
+// Preserve the V107 payload cap and give the third case its own verified budget.
+copy(thirdBrowser);
+for(const name of ["index.html","style.css","app.js"])copy("preview/case003/"+name);
+const baseBytes=bytes;
+for(const name of Object.values(thirdArt))copy(name);
 let references=0;
+for(const name of Object.values(thirdArt))
+ if(assertReference("index.html",name))references++;
 for(const frame of criminalArt.frames)
  if(assertReference("index.html",frame.path))references++;
 
-for(const entry of ["index.html","preview/case002-prototype/index.html"]){
+for(const entry of ["index.html","preview/case002-prototype/index.html","preview/case003/index.html"]){
  const markup=fs.readFileSync(path.join(DIST,entry),"utf8");
  for(const match of markup.matchAll(/<(?:script|link|img|source)\b[^>]*?\b(?:src|href)\s*=\s*(["'])(.*?)\1/gi))
   if(assertReference(entry,match[2]))references++;
@@ -197,13 +208,16 @@ if(!home.includes('case002-map-entry-v1.js')||
    !second.includes('../../index.html#district-digbeth'))
  throw Error("Broken main-map-to-Digbeth integration");
 if(references<75)throw Error("Incomplete static reference scan: "+references);
-if(bytes>75*1024*1024)throw Error("Unified publication exceeds 75 MiB: "+bytes);
+if(!home.includes('id="launchThirdCase"')||
+   !fs.readFileSync(path.join(DIST,"preview/case003/index.html"),"utf8").includes("../../index.html#district-jewellery"))
+ throw Error("Broken Jewellery Quarter integration");
+if(baseBytes>75*1024*1024)throw Error("Unified publication excluding Case 003 art exceeds 75 MiB: "+baseBytes);
 for(const forbidden of ["assets/case002/candidates",
  "assets/case002/scenes/case002-p01-scene.webp"]){
  if(fs.existsSync(path.join(DIST,forbidden)))
   throw Error("Unapproved Case 002 material shipped: "+forbidden);
 }
 console.log("PASS unified campaign release: "+scenes.size+" scenes / "+shots.size+
- " reviewed WebPs, "+approved.npcPortraits.length+" NPCs, Cases 001+002, "+
+ " reviewed WebPs, "+approved.npcPortraits.length+" NPCs, 83 reviewed Case 003 WebPs, Cases 001–003, "+
  copied.size+" files, "+references+" staged references, "+
  (bytes/1048576).toFixed(2)+" MiB");

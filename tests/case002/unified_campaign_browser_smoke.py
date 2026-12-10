@@ -664,7 +664,7 @@ def run():
                     assert milestones.get_attribute("open") is None
                     assert archive.locator(".campaign-002-achievement").first.is_hidden()
                     jumps=page.locator("#campaignAchievements .campaign-002-jumps")
-                    assert jumps.locator("button").count()==2
+                    assert jumps.locator("button").count()==3
                     jumps.locator('[data-jump-to="campaignFirstCaseAchievements"]').click()
                     assert first_fold.get_attribute("open") is not None
                     assert first_fold.locator(".campaign-award").first.is_visible()
@@ -704,20 +704,20 @@ def run():
                     assert page.locator("#campaignSecondCaseHistory").is_visible()
                     assert page.locator(".campaign-002-attempt").count()==3
                     history_jumps=page.locator("#campaignHistory .campaign-002-jumps")
-                    assert history_jumps.locator("button").count()==2
+                    assert history_jumps.locator("button").count()==3
                     history_jumps.locator('[data-jump-to="campaignSecondCaseHistory"]').click()
                     assert page.locator("#campaignSecondCaseHistory").is_visible()
                     assert page.evaluate("""() => document.activeElement.id""")==(
                         "campaignSecondCaseHistory"
                     )
                     summary=page.locator("#campaignHistory .campaign-summary").inner_text()
-                    assert "4 / 65" in summary, (
+                    assert "4 / 100" in summary, (
                         "One Case 001 and three Case 002 unique outcomes must share the total"
                     )
                     assert "4" in summary
                     page.locator('#campaignHistory [data-open-section="campaignDossiers"]').click()
                     assert page.locator("#campaignDossiers").is_visible()
-                    assert page.locator(".campaign-002-card-title").count()==5
+                    assert page.locator('.campaign-002-card-title[data-case-id="002"]').count()==5
                     hero_jumps=page.locator("#campaignDossiers .campaign-002-jumps")
                     assert hero_jumps.locator("button").count()==5
                     hero_jumps.locator('[data-jump-to="campaignHerofinn"]').click()

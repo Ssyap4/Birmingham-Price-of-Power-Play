@@ -1,0 +1,655 @@
+(() => {
+  "use strict";
+
+  const $ = id => document.getElementById(id);
+  const api = window.BirminghamCase003;
+  if (!api) {
+    $("briefError").textContent = "Не удалось загрузить материалы дела. Обновите страницу или вернитесь к карте.";
+    $("briefError").hidden = false;
+    return;
+  }
+  const {engine, graph: {nodes, contract}, narrative, art, locations, storage, presentation, campaign} = api;
+  const {heroes, claims, evidenceTitles, clueFacts, confirmed, flagTitles} = presentation;
+  const chapterNames = new Map(contract.chapters.map(({id, title}) => [id, title]));
+  const people = {
+    clara: ["Клара Хейт", "Владелица заложенного кольца"],
+    bell: ["Август Белл", "Владелец мастерской"],
+    voss: ["Эдмунд Восс", "Управляющий конторой"],
+    ida: ["Ида Меррик", "Бухгалтер"],
+    marsh: ["Рубен Марш", "Ночной сторож"],
+    darn: ["Феликс Дарн", "Торговец"],
+    ash: ["Мириам Эш", "Поверенная"],
+    nell: ["Нелл Прайс", "Соседка мастерской"]
+  };
+  const places = {
+    street: "Улицы Ювелирного квартала", workshop: "Мастерская «Чёрный напёрсток»",
+    bindery: "Переплётная лавка Нелл", office: "Контора «Медный ключ»",
+    "office-back": "Задняя комната конторы", dealer: "Лавка Дарна",
+    carrier: "Двор перевозчика", service: "Служебный коридор", watch: "Будка ночного сторожа",
+    hideout: "Укрытие сторожа", supplier: "Мастерская поставщика", decision: "Ювелирный квартал",
+    "office-private": "Кабинет Восса", ash: "Кабинет Мириам Эш",
+    storage: "Кладовая", yard: "Двор мастерских"
+  };
+  const labels = {evidence: "Улики", deductions: "Выводы", witnesses: "Люди", journal: "Ход дела"};
+  const statuses = {
+    empty: "Здесь можно начать расследование.",
+    active: "Можно продолжить сохранённое расследование.",
+    finished: "Доступен итог расследования. Можно начать новую попытку.",
+    damaged: "Сохранение требует проверки. Замена возможна с подтверждением и резервной копией.",
+    unavailable: "Хранилище недоступно."
+  };
+  const badges = {active: "В работе", finished: "Завершено", damaged: "Требует проверки",
+    unavailable: "Недоступно"};
+  const store = {
+    getItem: key => localStorage.getItem(key),
+    setItem: (key, value) => localStorage.setItem(key, value)
+  };
+  const tabs = [...document.querySelectorAll(".tool-tab")];
+  const shortcuts = [...$("quickNav").querySelectorAll("[data-go]")];
+  const requested = new URLSearchParams(location.search);
+  let hero = Object.hasOwn(heroes, requested.get("hero")) ? requested.get("hero") : "jack";
+  let active = null;
+  let section = "scene";
+  let tool = "evidence";
+  let readerY = null;
+  let claimOpen = null;
+  const claimSelections = new Map();
+  let freshReward = false;
+  let chapterChanged = true;
+
+  function element(tag, text, className) {
+    const node = document.createElement(tag);
+    if (text !== undefined) node.textContent = text;
+    if (className) node.className = className;
+    return node;
+  }
+
+  function button(text, className, action) {
+    const node = element("button", text, className);
+    node.type = "button";
+    node.addEventListener("click", action);
+    return node;
+  }
+
+  function link(text, className, href) {
+    const node = element("a", text, className);
+    node.href = href;
+    return node;
+  }
+
+  function show(screen) {
+    $("app").dataset.screen = screen;
+    $("caseBriefing").hidden = screen !== "briefing";
+    $("launch").hidden = screen !== "selection";
+    $("game").hidden = screen !== "game";
+  }
+
+  function top(target) {
+    window.scrollTo({top: 0, behavior: "instant"});
+    target?.focus({preventScroll: true});
+  }
+
+  function focusAt(target) {
+    target.scrollIntoView({block: "start", behavior: "instant"});
+    target.focus({preventScroll: true});
+  }
+
+  function message(id, text = "") {
+    $(id).textContent = text;
+    $(id).hidden = !text;
+  }
+
+  function attemptId() {
+    return Date.now().toString(36) + "-" +
+      Array.from(crypto.getRandomValues(new Uint32Array(2)), n => n.toString(36)).join("-");
+  }
+
+  function renderHeroes() {
+    const archive = campaign.snapshot(store);
+    for (const {hero: id, status} of archive.saves) {
+      const card = $("heroGallery").querySelector('[data-hero="' + id + '"]');
+      card.setAttribute("aria-pressed", String(hero === id));
+      card.dataset.saveStatus = status;
+      card.querySelector(".hero-save-badge")?.remove();
+      if (badges[status]) card.lastElementChild.append(element("small", badges[status], "hero-save-badge"));
+    }
+    const {status} = archive.saves.find(save => save.hero === hero);
+    $("selectedHeroStatus").textContent = heroes[hero][0] + " · " + statuses[status];
+    $("resume").hidden = status !== "active" && status !== "finished";
+    $("resume").textContent = status === "finished" ? "ОТКРЫТЬ ОТЧЁТ" : "ПРОДОЛЖИТЬ РАССЛЕДОВАНИЕ";
+    $("begin").disabled = status === "unavailable";
+    $("begin").textContent = status === "damaged" ? "ЗАМЕНИТЬ ПОВРЕЖДЁННУЮ ПОПЫТКУ" :
+      status === "empty" ? "НАЧАТЬ НОВОЕ ДЕЛО" : "НАЧАТЬ НОВУЮ ПОПЫТКУ";
+    $("caseRewardCount").textContent = archive.rewards.length + " / " + archive.capacity;
+    const list = element("ul", undefined, "case-reward-gallery");
+    for (const record of archive.rewards) {
+      const card = element("li", undefined, "case-reward-entry");
+      const seal = element("span", "✦", "case-reward-seal");
+      seal.setAttribute("aria-hidden", "true");
+      const description = element("div", undefined, "case-reward-description");
+      description.append(element("strong", record.title), element("span", record.name));
+      card.append(seal, description);
+      list.append(card);
+    }
+    $("caseRewardList").replaceChildren(list.childElementCount ? list :
+      element("p", "Знаки появляются после завершения расследования за выбранного героя.", "case-reward-note"));
+  }
+
+  function launch() {
+    active = null;
+    message("launchError");
+    show("selection");
+    renderHeroes();
+    top($("launchTitle"));
+  }
+
+  function load(slot) {
+    active = slot;
+    freshReward = false;
+    chapterChanged = true;
+    show("game");
+    renderScene();
+  }
+
+  function updateNavigation() {
+    const showReturn = readerY !== null && section !== "scene";
+    for (const control of shortcuts) {
+      const target = control.dataset.go;
+      if (target === section) control.setAttribute("aria-current", "location");
+      else control.removeAttribute("aria-current");
+      if (target === "scene") {
+        control.dataset.returnPoint = String(showReturn);
+        control.textContent = showReturn ? "НАЗАД" : "СЦЕНА";
+      }
+    }
+    for (const control of tabs) control.setAttribute("aria-pressed", String(control.dataset.tab === tool));
+    $("readerReturn").hidden = !showReturn;
+    $("toolsReturn").hidden = !showReturn;
+  }
+
+  function go(target, clue) {
+    if (!active) return;
+    if (section === "scene" && target !== "scene") {
+      readerY = window.scrollY;
+    }
+    section = target;
+    $("notice").hidden = true;
+    if (target === "scene") {
+      const point = readerY;
+      readerY = null;
+      updateNavigation();
+      if (point === null) focusAt($("storyPanel"));
+      else {
+        window.scrollTo({top: point, behavior: "instant"});
+        $("sceneText").focus({preventScroll: true});
+      }
+      return;
+    }
+    if (target === "choices") {
+      updateNavigation();
+      focusAt($("choicesPanel"));
+      return;
+    }
+    tool = target;
+    renderTools();
+    updateNavigation();
+    const card = clue && $("toolContent").querySelector('[data-clue="' + clue + '"]');
+    focusAt(card || $("caseTools"));
+  }
+
+  function frame(id, className, alt = "") {
+    const img = element("img", undefined, className);
+    img.alt = alt;
+    img.width = 720;
+    img.height = 900;
+    img.decoding = "async";
+    img.src = art.pathFor(id);
+    return img;
+  }
+
+  function showArtwork(node) {
+    const img = frame(node.id, "", node.title);
+    img.id = "sceneArtworkImage";
+    $("sceneArtworkImage").replaceWith(img);
+    $("artRecovery").hidden = true;
+    $("sceneArtwork").hidden = false;
+    $("sceneArtChapter").textContent = "ГЛАВА " + node.chapter;
+    $("sceneArtPlace").textContent = places[locations[node.id]];
+    img.decode().catch(() => {
+      if ($("sceneArtworkImage") !== img) return;
+      $("sceneArtwork").hidden = true;
+      $("artRecovery").hidden = false;
+    });
+  }
+
+  function speaker(line) {
+    const match = /^([^—]{1,35}) — (.+)$/.exec(line);
+    if (!match) return null;
+    return {name: match[1], text: match[2], id: art.speakerArt(match[1])};
+  }
+
+  function portraitCard(id, inScene) {
+    const [name, role] = people[id];
+    const card = element("div", undefined, inScene ? "scene-participant" : "person-entry");
+    const portrait = frame(id, inScene ? "scene-participant-portrait" : "scene-participant-portrait case003-person-photo");
+    portrait.addEventListener("error", () => { portrait.hidden = true; });
+    const text = element("div", undefined, inScene ? "scene-participant-description" : "person-copy");
+    text.append(element("strong", name),
+      element("span", role, inScene ? "scene-participant-role" : "person-role"));
+    card.append(portrait, text);
+    return card;
+  }
+
+  function renderProse(state) {
+    const cast = new Set();
+    const lines = narrative.sceneText(state).map(line => {
+      const said = speaker(line);
+      const paragraph = element("p", said ? undefined : line, "story-paragraph");
+      if (said) {
+        const spoken = element("span", undefined, "scene-spoken-line");
+        spoken.dataset.speaker = said.name;
+        spoken.append(element("span", said.name + " — ", "case003-accessible-speaker"),
+          document.createTextNode(said.text));
+        paragraph.append(spoken);
+        if (said.id) cast.add(said.id);
+      }
+      return paragraph;
+    });
+    $("sceneCast").replaceChildren(...Array.from(cast, id => portraitCard(id, true)));
+    $("sceneCast").hidden = !cast.size;
+    $("sceneText").replaceChildren(...lines);
+  }
+
+  function renderFinds(state, gained) {
+    const ids = nodes[state.node].grants.filter(id => state.evidence.includes(id));
+    $("sceneFinds").hidden = !ids.length;
+    $("sceneFindLinks").replaceChildren(...ids.map(id =>
+      button(evidenceTitles[id], "scene-finds-link", () => go("evidence", id))));
+    $("notice").hidden = !gained.length;
+    $("noticeContent").textContent = gained.map(id => evidenceTitles[id]).join(" · ");
+    $("noticeJump").onclick = () => go("evidence", gained[0]);
+  }
+
+  function explain(action, state) {
+    if (action.needEvidence?.some(id => !state.evidence.includes(id))) return "Сначала проверьте соответствующее направление.";
+    if (action.needClaims?.some(id => !state.claims.includes(id))) return "Подтвердите необходимый вывод на доске.";
+    const missing = action.needFlags?.find(id => !state.flags.includes(id));
+    return flagTitles[missing] || "Недоступно после принятого решения.";
+  }
+
+  function renderChoices(state) {
+    const target = $("choiceList");
+    target.replaceChildren();
+    $("choicesHeading").textContent = state.ending ? "Отчёт по делу" : "Ваше решение";
+    $("choicesHint").hidden = Boolean(state.ending);
+    if (state.ending) {
+      renderFinale(state, target);
+      return;
+    }
+    const available = new Set(engine.available(state));
+    const live = element("div", undefined, "choice-available");
+    const locked = element("div", undefined, "choice-locked");
+    locked.hidden = true;
+    locked.id = "lockedChoices";
+    for (const action of nodes[state.node].actions) {
+      if (action.hero && action.hero !== state.hero || action.once && state.visited.includes(action.to)) continue;
+      const allowed = available.has(action);
+      if (action.ending && !allowed) continue;
+      const choice = button(undefined, "choice", () => commit({type: "step", id: action.id}));
+      choice.dataset.action = action.id;
+      choice.classList.toggle("is-danger", Boolean(action.fatal || action.id === "risk"));
+      choice.disabled = !allowed;
+      choice.append(element("span", action.label, "choice-label"));
+      if (!allowed) choice.append(element("small", explain(action, state), "choice-detail lock-reason"));
+      (allowed ? live : locked).append(choice);
+    }
+    target.append(live);
+    if (locked.childElementCount) {
+      const toggle = button("ПОКАЗАТЬ ЗАКРЫТЫЕ РЕШЕНИЯ", "", () => {
+        locked.hidden = !locked.hidden;
+        toggle.setAttribute("aria-expanded", String(!locked.hidden));
+        toggle.textContent = locked.hidden ? "ПОКАЗАТЬ ЗАКРЫТЫЕ РЕШЕНИЯ" : "СКРЫТЬ ЗАКРЫТЫЕ РЕШЕНИЯ";
+      });
+      toggle.id = "choice-locked-toggle";
+      toggle.setAttribute("aria-controls", locked.id);
+      toggle.setAttribute("aria-expanded", "false");
+      target.append(toggle, locked);
+    }
+    if (state.node === "F02" && available.size < nodes.F02.actions.length) {
+      target.append(element("p", "Другие решения зависят от подтверждённых выводов и принятых обязательств.", "choices-hint"));
+    }
+  }
+
+  function renderFinale(state, target) {
+    const panel = element("section", undefined, "finale-panel");
+    panel.id = "finalePanel";
+    panel.dataset.ending = state.ending;
+    panel.append(element("p", "БИРМИНГЕМ · ДЕЛО №003 ЗАКРЫТО", "finale-eyebrow"),
+      element("h4", nodes[state.node].title, "finale-title"),
+      element("p", heroes[hero][0], "finale-subtitle"));
+    if (freshReward) {
+      const receipt = element("section", undefined, "finale-new-reward");
+      receipt.setAttribute("role", "status");
+      receipt.append(element("strong", "✦ ПОЛУЧЕНА НОВАЯ УНИКАЛЬНАЯ НАГРАДА", "finale-new-reward-title"),
+        element("p", "Этот исход впервые завершён за выбранного героя."));
+      panel.append(receipt);
+    }
+    const metrics = element("div", undefined, "finale-metrics");
+    for (const [label, value] of [["Собрано улик", state.evidence.length],
+      ["Доказано выводов", state.claims.length], ["В безопасности", Number(state.flags.includes("witnessProtected"))]]) {
+      const metric = element("div", undefined, "finale-metric");
+      metric.append(element("strong", String(value)), element("span", label));
+      metrics.append(metric);
+    }
+    panel.append(metrics);
+    if (state.claims.length) {
+      const proofs = element("div", undefined, "finale-proved-summary");
+      proofs.append(element("strong", "ПОДТВЕРЖДЕНО УЛИКАМИ"));
+      for (const id of state.claims) proofs.append(element("span", confirmed(id, state)));
+      panel.append(proofs);
+    }
+    const actions = element("div", undefined, "finale-actions case003-finale-actions");
+    actions.append(button("К ВЫБОРУ ГЕРОЯ", "", launch),
+      link("ОБЩИЙ АРХИВ →", "case003-link-button", "../../index.html#campaignAchievements"),
+      link("← К КАРТЕ", "case003-link-button", "../../index.html#district-jewellery"));
+    panel.append(actions);
+    target.append(panel);
+  }
+
+  function renderScene(gained = []) {
+    const state = active.slot.state;
+    const node = nodes[state.node];
+    const chapter = "ГЛАВА " + node.chapter;
+    const place = places[locations[node.id]];
+    section = "scene";
+    tool = "evidence";
+    readerY = null;
+    claimOpen = null;
+    claimSelections.clear();
+    $("chapterLabel").textContent = chapter;
+    $("sceneId").textContent = chapterNames.get(node.chapter);
+    $("sceneLocation").textContent = place;
+    $("intertitleName").textContent = chapter + " · " + chapterNames.get(node.chapter);
+    $("chapterIntertitle").hidden = !chapterChanged || Boolean(state.ending);
+    $("sceneTitle").textContent = node.title;
+    $("heroName").textContent = heroes[hero][0];
+    $("heroPortrait").src = "../../assets/heroes/" + hero + ".webp";
+    $("portraitLabel").textContent = state.ending ? "ИТОГ РАССЛЕДОВАНИЯ" : "ИСТОРИЯ ГЕРОЯ";
+    $("pulseEvidence").textContent = "Улик: " + state.evidence.length;
+    $("pulseProof").textContent = "Выводов: " + state.claims.length;
+    $("pulseSafe").textContent = "В безопасности: " + Number(state.flags.includes("witnessProtected"));
+    for (const id of ["readingSceneMarker", "decisionSceneMarker", "toolsSceneMarker"]) $(id).textContent = chapter;
+    $("readingScenePlace").textContent = $("decisionSceneTitle").textContent = node.title;
+    $("readerBridge").textContent = state.ending ? "К ОТЧЁТУ РАССЛЕДОВАНИЯ ↓" : "К ВАРИАНТАМ ВЫБОРА ↓";
+    $("caseUnlockToast").hidden = !freshReward;
+    showArtwork(node);
+    renderProse(state);
+    renderFinds(state, gained);
+    renderChoices(state);
+    renderTools();
+    updateNavigation();
+    $("storyPanel").focus({preventScroll: true});
+    ($("chapterIntertitle").hidden ? $("storyPanel") : $("chapterIntertitle"))
+      .scrollIntoView({block: "start", behavior: "instant"});
+    updateReadingProgress();
+  }
+
+  function commit(operation) {
+    const previous = active.slot.state;
+    let result;
+    try {
+      result = storage.advance(store, hero, active.raw, operation);
+    } catch {
+      message("saveError", "Решение не сохранено. Вернитесь к выбору героя и откройте актуальную попытку.");
+      focusAt($("saveError"));
+      return null;
+    }
+    if (!result.changed) return false;
+    active = result;
+    message("saveError");
+    const state = result.slot.state;
+    if (operation.type === "step") {
+      freshReward = result.earned;
+      chapterChanged = nodes[previous.node].chapter !== nodes[state.node].chapter;
+      renderScene(state.evidence.filter(id => !previous.evidence.includes(id)));
+    } else {
+      $("pulseProof").textContent = "Выводов: " + state.claims.length;
+      renderChoices(state);
+    }
+    return true;
+  }
+
+  function evidenceCards(state, target) {
+    if (!state.evidence.length) {
+      target.append(element("p", "Пока нет найденных улик.", "empty"));
+      return;
+    }
+    const list = element("ul", undefined, "evidence-gallery");
+    for (const id of state.evidence) {
+      const card = element("li", undefined, "evidence-card");
+      card.dataset.clue = id;
+      card.tabIndex = -1;
+      const picture = art.evidenceArt(state, id);
+      if (picture) {
+        const thumb = frame(picture, "evidence-symbol case003-evidence-image",
+          picture === "cole" ? "Архивный портрет Натана Коула" : "");
+        thumb.loading = "lazy";
+        thumb.addEventListener("error", () => { thumb.hidden = true; });
+        card.append(thumb);
+      }
+      const words = element("div", undefined, "evidence-description");
+      words.append(element("strong", evidenceTitles[id]), element("span", clueFacts[id], "evidence-custody"));
+      if (picture === "cole") words.append(element("span", "Архив", "evidence-origin"));
+      card.append(words);
+      list.append(card);
+    }
+    target.append(list);
+  }
+
+  function deductionCards(state, target) {
+    const list = element("div", undefined, "deduction-gallery");
+    for (const {id} of contract.claims) {
+      const proven = state.claims.includes(id);
+      const card = element("section", undefined, "deduction-card");
+      card.classList.toggle("is-proven", proven);
+      card.append(element("span", proven ? "ПОДТВЕРЖДЕНО" : "ОТКРЫТЫЙ ВОПРОС", "deduction-status"),
+        element("h4", claims[id][0]));
+      if (proven) card.append(element("p", confirmed(id, state), "deduction-explanation"));
+      if (!proven && !state.ending) {
+        const expanded = claimOpen === id;
+        const toggle = button(expanded ? "СКРЫТЬ УЛИКИ" : "СОПОСТАВИТЬ УЛИКИ", "deduction-source", () => {
+          claimOpen = expanded ? null : id;
+          renderTools();
+          $("toolContent").querySelector('[data-claim="' + id + '"]')?.focus({preventScroll: true});
+        });
+        toggle.dataset.claim = id;
+        toggle.setAttribute("aria-expanded", String(expanded));
+        card.append(toggle);
+        if (expanded) card.append(deductionForm(state, id));
+      }
+      list.append(card);
+    }
+    target.append(list);
+  }
+
+  function deductionForm(state, id) {
+    const box = element("div", undefined, "case003-pair-builder");
+    const hint = element("details", undefined, "case003-hint");
+    hint.append(element("summary", "Подсказка"), element("p", claims[id][1]));
+    box.append(hint);
+    if (!claimSelections.has(id)) claimSelections.set(id, new Set());
+    const selected = claimSelections.get(id);
+    const choices = element("div", undefined, "pair-items");
+    for (const clue of state.evidence) {
+      const copy = element("span", undefined, "pair-item-copy");
+      const marker = element("span", "ВЫБРАНО", "pair-item-state");
+      marker.hidden = !selected.has(clue);
+      copy.append(element("strong", evidenceTitles[clue]), marker);
+      const pick = button(undefined, "pair-item", () => {
+        if (selected.has(clue)) selected.delete(clue);
+        else selected.add(clue);
+        pick.setAttribute("aria-pressed", String(selected.has(clue)));
+        marker.hidden = !selected.has(clue);
+        check.disabled = !selected.size;
+      });
+      pick.dataset.evidence = clue;
+      pick.append(copy);
+      pick.setAttribute("aria-pressed", String(selected.has(clue)));
+      choices.append(pick);
+    }
+    const feedback = element("p", undefined, "pair-result");
+    feedback.setAttribute("role", "status");
+    feedback.hidden = true;
+    const check = button("ПРОВЕРИТЬ ВЫВОД", "case003-prove", () => {
+      const accepted = commit({type: "prove", id, evidence: [...selected]});
+      if (accepted) {
+        claimOpen = null;
+        claimSelections.delete(id);
+        renderTools();
+        $("toolContent").focus({preventScroll: true});
+      } else if (accepted === false) {
+        feedback.hidden = false;
+        feedback.textContent = "Эти улики пока не образуют нужную цепочку. Попробуйте другой набор.";
+      }
+    });
+    check.disabled = !selected.size;
+    check.dataset.prove = id;
+    box.append(choices, check, feedback);
+    return box;
+  }
+
+  function renderTools() {
+    const state = active.slot.state;
+    const target = $("toolContent");
+    target.replaceChildren();
+    $("toolsSectionLabel").textContent = labels[tool];
+    if (tool === "evidence") evidenceCards(state, target);
+    if (tool === "deductions") deductionCards(state, target);
+    if (tool === "witnesses") {
+      const discovered = new Set();
+      for (const id of state.visited) {
+        for (const line of nodes[id].text) {
+          const person = speaker(line)?.id;
+          if (person) discovered.add(person);
+        }
+      }
+      target.append(...Array.from(discovered, id => portraitCard(id, false)));
+      if (!discovered.size) target.append(element("p", "Здесь появятся знакомые по расследованию.", "empty"));
+    }
+    if (tool === "journal") {
+      const list = element("ol", undefined, "case-journal");
+      for (const id of state.visited) {
+        const node = nodes[id];
+        const entry = element("li");
+        entry.append(element("strong", node.title),
+          element("span", " · Глава " + node.chapter, "evidence-origin"));
+        list.append(entry);
+      }
+      target.append(list);
+    }
+  }
+
+  function updateReadingProgress() {
+    if ($("game").hidden) return;
+    const rect = $("sceneText").getBoundingClientRect();
+    const reading = rect.top < innerHeight * 0.65 && rect.bottom > 0;
+    $("quickNav").dataset.reading = String(reading);
+    $("readingProgress").hidden = !reading;
+    if (reading) {
+      const value = Math.min(1, Math.max(0, (innerHeight * 0.65 - rect.top) / rect.height));
+      $("readingProgressFill").style.transform = "scaleX(" + value + ")";
+    }
+  }
+
+  $("briefContinue").disabled = false;
+  $("briefContinue").addEventListener("click", launch);
+  $("backToBriefing").addEventListener("click", () => {
+    show("briefing");
+    top($("caseBriefing"));
+  });
+  $("heroGallery").addEventListener("click", event => {
+    const card = event.target.closest("[data-hero]");
+    if (!card) return;
+    hero = card.dataset.hero;
+    message("launchError");
+    renderHeroes();
+  });
+  $("resume").addEventListener("click", () => {
+    const slot = storage.read(store, hero);
+    if (!slot.slot) {
+      renderHeroes();
+      return;
+    }
+    load(slot);
+    if (slot.status === "finished") go("choices");
+  });
+  $("begin").addEventListener("click", () => {
+    const slot = storage.read(store, hero);
+    if (slot.status === "unavailable") return;
+    if (slot.status !== "empty" && !confirm(slot.status === "damaged"
+      ? "Сохранить повреждённую запись в резерве и начать заново?"
+      : "Начать новую попытку? Текущая заменится, полученные награды останутся.")) return;
+    let saved;
+    try {
+      const start = slot.status === "damaged" ? storage.replaceDamaged : storage.begin;
+      saved = start(store, hero, slot.raw, attemptId());
+    } catch {
+      message("launchError", "Не удалось начать. Проверьте доступ к хранилищу и откройте актуальное сохранение.");
+      renderHeroes();
+      return;
+    }
+    load(saved);
+  });
+
+  $("artRetry").addEventListener("click", () => showArtwork(nodes[active.slot.state.node]));
+  $("readScene").addEventListener("click", () => focusAt($("sceneCast").hidden ? $("sceneText") : $("sceneCast")));
+  $("readerBridge").addEventListener("click", () => go("choices"));
+  $("readerReturn").addEventListener("click", () => go("scene"));
+  $("toolsReturn").addEventListener("click", () => go("scene"));
+  $("noticeDismiss").addEventListener("click", () => { $("notice").hidden = true; });
+  $("rewardOpen").addEventListener("click", () => go("choices"));
+  $("rewardDismiss").addEventListener("click", () => { $("caseUnlockToast").hidden = true; });
+  $("backToLaunch").addEventListener("click", launch);
+  for (const item of shortcuts) item.addEventListener("click", () => go(item.dataset.go));
+  for (const item of tabs) item.addEventListener("click", () => go(item.dataset.tab));
+  let readingFrame = 0;
+  function queueReadingProgress() {
+    if (readingFrame) return;
+    readingFrame = requestAnimationFrame(() => {
+      readingFrame = 0;
+      updateReadingProgress();
+    });
+  }
+  window.addEventListener("scroll", queueReadingProgress, {passive: true});
+  window.addEventListener("resize", queueReadingProgress);
+  window.addEventListener("pageshow", syncSave);
+  window.addEventListener("storage", event => {
+    if (event.key === null || event.key.startsWith(engine.SAVE_PREFIX)) syncSave();
+  });
+
+  function syncSave() {
+    if (active && storage.read(store, hero).raw !== active.raw) {
+      launch();
+      message("launchError", "Сохранение изменилось в другой вкладке. Откройте актуальную попытку.");
+    } else if (!$("launch").hidden) renderHeroes();
+  }
+
+  window.BirminghamCase002TelegramSafeArea?.bind(window);
+  if (requested.get("report") === "1") {
+    const slot = storage.read(store, hero);
+    if (slot.status === "finished") {
+      load(slot);
+      go("choices");
+    } else launch();
+  } else if (requested.has("hero")) launch();
+  else {
+    const saves = campaign.snapshot(store).saves;
+    const latest = status => saves.filter(save => save.status === status)
+      .sort((a, b) => b.started - a.started)[0];
+    const preferred = latest("active") || latest("finished") || latest("damaged");
+    if (preferred) {
+      hero = preferred.hero;
+      launch();
+    }
+  }
+})();

@@ -79,6 +79,7 @@ test("all hero episodes have proper route, return and no repeat",()=>{
  }
 });
 test("sampled legitimate routes always offer progress and terminate",()=>{
+ const scenes=new Set(),clues=new Set(),claims=new Set();
  let seed=193;const rnd=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296;};
  for(const hero of contract.heroes){
   for(let i=0;i<200;i++){
@@ -89,8 +90,14 @@ test("sampled legitimate routes always offer progress and terminate",()=>{
    }
    assert.ok(s.ending,"stuck at "+s.node);assert.ok(s.history.length<250);
    assert.equal(new Set(s.evidence).size,s.evidence.length);
+   for(const id of s.visited)scenes.add(id);
+   for(const id of s.evidence)clues.add(id);
+   for(const id of s.claims)claims.add(id);
   }
  }
+ assert.deepEqual([...scenes].sort(),Object.values(nodes).filter(n=>!n.virtual).map(n=>n.id).sort());
+ assert.equal(clues.size,21);
+ assert.deepEqual([...claims].sort(),contract.claims.map(c=>c.id).sort());
 });
 test("alternate provenance bundle does not require the widow's property",()=>{
  let s=take(e.create("samuel"),"continue","summarize","investigate","market","carrier","continue","return","owner","continue","finish","continue","continue","continue","summary","continue","finish","continue","dealer","leave");

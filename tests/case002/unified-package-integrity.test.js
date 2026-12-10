@@ -88,7 +88,7 @@ assert(hub.includes('return localStorage.getItem(k)===encoded')&&
  hub.includes('if(dirty&&!put(AWARD_KEY,a))return previous'),
  "Case 001 award notifications must never precede verified storage writes");
 assert(old.includes("launchFirstCase")&&old.includes("caseBack")&&
- shell.includes("Дело №001 доступно в Смолл-Хите"),
+ shell.includes('data-district="small-heath"'),
  "Case 001 district, original map return and launch must remain present");
 assert(second.includes("case002MapReturnBar")&&
  second.includes('../../index.html#district-digbeth')&&

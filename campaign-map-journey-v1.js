@@ -8,6 +8,7 @@
  const desc=document.getElementById("districtCaseDescription");
  const first=document.getElementById("launchFirstCase");
  const second=document.getElementById("launchSecondCase");
+ const third=document.getElementById("launchThirdCase");
  if(!map||!detail||!desc||!first||!second)return;
  const heroes=["jack","finn","eleanor","victor","samuel"];
  const names={jack:"Джек Харпер",finn:"Финн О’Коннор",
@@ -58,10 +59,15 @@
  function paint(){
   if(map.hidden)return;
   const district=map.querySelector(".map-pin.selected")?.dataset.district;
-  const id=district==="small-heath"?"001":district==="digbeth"?"002":null;
+  const id=district==="small-heath"?"001":district==="digbeth"?"002":district==="jewellery"&&third?"003":null;
   board.hidden=!id;
   if(!id)return;
-  const rows=heroes.map(hero=>id==="001"?case001(hero):case002(hero));
+  const slots=id==="003"?window.BirminghamCase003?.campaign.snapshot({
+   getItem:key=>window.localStorage.getItem(key)
+  }).saves:null;
+  const rows=id==="003"
+   ?slots?.map(row=>["active","finished"].includes(row.status)?row:row.status)||[]
+   :heroes.map(hero=>id==="001"?case001(hero):case002(hero));
   const valid=rows.filter(row=>row&&typeof row==="object");
   const active=valid.filter(row=>row.status==="active");
   const complete=valid.filter(row=>row.status==="finished");
@@ -100,12 +106,18 @@
     valid.length?"ВЫБРАТЬ ГЕРОЯ · ОТЧЁТ ИЛИ НОВОЕ ДЕЛО →":
     issues?"ВЫБРАТЬ ГЕРОЯ · ДЕЛО №001 →":"ОТКРЫТЬ ДЕЛО · ДОЛГ, КОТОРЫЙ НЕ ПРОЩАЮТ →";
    first.setAttribute("aria-label","Дело №001: выбор героя и расследования");
-  }else{
+  }else if(id==="002"){
    second.textContent=active.length?
     "ВЫБРАТЬ ГЕРОЯ · ПРОДОЛЖИТЬ №002 →":
     valid.length?"ВЫБРАТЬ ГЕРОЯ · ОТЧЁТ ИЛИ НОВОЕ ДЕЛО №002 →":
     issues?"ВЫБРАТЬ ГЕРОЯ · ДЕЛО №002 →":"ОТКРЫТЬ ДЕЛО №002 · ПОСЛЕДНИЙ ПОЕЗД ИЗ БИРМИНГЕМА →";
    second.setAttribute("aria-label","Дело №002: выбор героя и расследования");
+  }else{
+   third.textContent=active.length?
+    "ВЫБРАТЬ ГЕРОЯ · ПРОДОЛЖИТЬ №003 →":
+    valid.length?"ВЫБРАТЬ ГЕРОЯ · ОТЧЁТ ИЛИ НОВОЕ ДЕЛО №003 →":
+    issues?"ВЫБРАТЬ ГЕРОЯ · ДЕЛО №003 →":"ОТКРЫТЬ ДЕЛО №003 · ЦЕНА ЧУЖОГО ЗОЛОТА →";
+   third.setAttribute("aria-label","Дело №003: выбор героя и расследования");
   }
  }
  let revealGeneration=0;

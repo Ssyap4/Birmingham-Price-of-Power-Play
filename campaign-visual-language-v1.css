@@ -835,8 +835,8 @@
  #launch #heroGallery .hero-card:last-child:nth-child(odd){grid-column:1/-1}
  #launch .launch-actions{margin-top:12px}
  #launch #caseRewardArchive{margin-top:18px}
- #case002AudioDock{margin:18px 0 8px}
- #case002AudioDock .bh-music-credits:not([open]) summary{min-height:44px}
+ :is(#case002AudioDock,#case003AudioDock){margin:18px 0 8px}
+ :is(#case002AudioDock,#case003AudioDock) .bh-music-credits:not([open]) summary{min-height:44px}
 }
 
 /* The separate audio dock is after #game, so it needs its own space

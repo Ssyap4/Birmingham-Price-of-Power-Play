@@ -47,7 +47,7 @@ with sync_playwright() as p:
   if page.locator('[data-action=ack]').count():tap('[data-action=ack]')
   tap('[data-action=map]');tap('.cr-top [data-action=chronicle]');snap('chronicle')
   tap('[data-action=commonArchive]');tap('#profileBtn')
-  assert page.locator('#playerCampaignOverview .player-overview-card').count()==3
+  assert page.locator('#playerCampaignOverview .player-overview-card').count()==4
   assert page.evaluate("localStorage.getItem(CriminalArchive.key('CR10'))")==raw
   assert page.evaluate("localStorage.getItem('birmingham_case_smol_heath_v1_jack')")==first
   # file:// storage sharing between distinct HTML paths varies by engine.
