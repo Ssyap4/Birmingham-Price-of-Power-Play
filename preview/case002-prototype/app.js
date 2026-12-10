@@ -1752,27 +1752,7 @@ function renderEndingRecap(target,view){
  const archiveCheck=completionArchiveStatus(view.state);
  const archive=make("section",undefined,"finale-archive");
  archive.id="finaleArchive";
- archive.dataset.status=archiveCheck.status;
- archive.setAttribute("role","status");
- archive.append(make("span","СТАТУС АРХИВА","finale-archive-kicker"));
- const statusText=archiveCheck.status==="verified"?"ОБЕ ЗАПИСИ ПОДТВЕРЖДЕНЫ":
-   archiveCheck.status==="damaged"?"АРХИВ ПОВРЕЖДЁН":
-   archiveCheck.status==="unavailable"?"ХРАНИЛИЩЕ НЕДОСТУПНО":
-   "ТРЕБУЕТ ПРОВЕРКИ";
- archive.append(make("strong",statusText,"finale-archive-status"));
- archive.append(make("p",archiveCheck.message));
- const checks=make("div",undefined,"finale-archive-checks");
- for(const [kind,label,ok] of [
-  ["result","ЗАПИСЬ ПРОХОЖДЕНИЯ",archiveCheck.recorded],
-  ["reward","КЛЮЧ УНИКАЛЬНОЙ НАГРАДЫ",archiveCheck.reward]
- ]){
-  const entry=make("div",undefined,"finale-archive-check");
-  entry.dataset.kind=kind;entry.dataset.verified=String(Boolean(ok));
-  entry.append(make("span",label),make("strong",ok?"НАЙДЕНО":"НЕ ПОДТВЕРЖДЕНО"));
-  checks.append(entry);
- }
- archive.append(checks);
- archive.append(make("small","Наличие ключа награды не означает повторную выдачу за уже полученную комбинацию «дело × герой × концовка».","finale-archive-note"));
+ ui.finaleArchive(archive,archiveCheck);
  panel.append(archive);
  // Read the existing archives without guessing which awards a run would
  // have earned. The counts distinguish verified keys from unconfirmed ones.
@@ -1820,6 +1800,7 @@ function renderEndingRecap(target,view){
  summaryEnd.after(archive,actions);
  const detailHeading=make("h5","Материалы итогового отчёта","finale-detail-heading");
  actions.after(detailHeading);
+ ui.finale(panel,{title:panel.querySelector(".finale-title"),eyebrow:panel.querySelector(".finale-eyebrow"),subtitle:panel.querySelector(".finale-subtitle"),metrics:facts,actions,details:[panel.querySelector(".finale-people"),panel.querySelector(".finale-history"),collection]});
  target.append(panel);
 }
 // The dossier uses replaceChildren on each tab, which used to collapse

@@ -955,7 +955,7 @@ def run():
                         ".v33-ending-head small").inner_text()
                     assert finale.locator(".v33-ending-metrics>div").count()==3
                     assert finale.locator(
-                        ".case001-finale-actions button").count()==2
+                        ".case001-finale-actions button").count()==3
                     assert ended.locator(
                         "#caseGame .case-paper>.case-section-label").last.inner_text()==(
                             "СЛЕДУЮЩИЙ ШАГ")

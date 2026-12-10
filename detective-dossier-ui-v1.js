@@ -119,5 +119,35 @@
    btn.addEventListener("click",()=>open(id));return btn;
   }));
  }
- return Object.freeze({labels,copy,mark,make,count,card,tile,slots,check,header,conclusion,feedback,hint,journalSummary,journalEntry,source,reader,choice,participant,discoveries});
+ // The caller supplies verified archive facts. This component never writes saves.
+ function finaleArchive(node,{status,recorded,reward,message}){
+  const doc=node.ownerDocument;
+  mark(node,"finale-archive");node.dataset.status=status;node.setAttribute("role","status");
+  const heading=make(doc,"span","finale-archive-kicker","СТАТУС АРХИВА");
+  heading.classList.add("finale-archive-kicker");
+  const title=make(doc,"strong","finale-archive-status",status==="verified"?"ОБЕ ЗАПИСИ ПОДТВЕРЖДЕНЫ":status==="damaged"?"АРХИВ ПОВРЕЖДЁН":status==="unavailable"?"ХРАНИЛИЩЕ НЕДОСТУПНО":"ТРЕБУЕТ ПРОВЕРКИ");
+  title.classList.add("finale-archive-status");
+  const text=make(doc,"p","finale-archive-message",message);
+  const checks=make(doc,"div","finale-archive-checks");checks.classList.add("finale-archive-checks");
+  for(const [kind,label,ok] of [["result","ЗАПИСЬ ПРОХОЖДЕНИЯ",recorded],["reward","КЛЮЧ УНИКАЛЬНОЙ НАГРАДЫ",reward]]){
+   const item=make(doc,"div","finale-archive-check");item.classList.add("finale-archive-check");
+   item.dataset.kind=kind;item.dataset.verified=String(Boolean(ok));
+   item.append(make(doc,"span","finale-check-label",label),make(doc,"strong","finale-check-value",ok?"НАЙДЕНО":"НЕ ПОДТВЕРЖДЕНО"));
+   checks.append(item);
+  }
+  const note=make(doc,"small","finale-archive-note","Повторный исход за того же героя не даёт второй уникальной награды.");
+  note.classList.add("finale-archive-note");
+  node.replaceChildren(heading,title,text,checks,note);return node;
+ }
+ function finale(node,{title,eyebrow,subtitle,metrics,actions,details}){
+  mark(node,"finale");
+  for(const [role,el] of [["finale-title",title],["finale-eyebrow",eyebrow],["finale-subtitle",subtitle],["finale-metrics",metrics],["finale-actions",actions]]){
+   if(el)mark(el,role);
+  }
+  if(metrics)for(const child of metrics.children)mark(child,"finale-metric");
+  if(actions)for(const child of actions.children)mark(child,"finale-action");
+  for(const child of details||[])if(child)mark(child,"finale-detail");
+  return node;
+ }
+ return Object.freeze({labels,copy,mark,make,count,card,tile,slots,check,header,conclusion,feedback,hint,journalSummary,journalEntry,source,reader,choice,participant,discoveries,finaleArchive,finale});
 });

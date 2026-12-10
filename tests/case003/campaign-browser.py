@@ -305,9 +305,9 @@ def recovery(browser, origin, engine):
     print(engine, "PASS damaged save backup, stale tab, blocked art and audio", flush=True)
 
 
-def endings(browser, origin, engine):
-    context, page, errors = open_page(browser, 430)
-    for case in FIXTURES:
+def endings(browser, origin, engine, width=430, sample=False):
+    context, page, errors = open_page(browser, width)
+    for case in (FIXTURES[:1] if sample else FIXTURES):
         hero, state = case["hero"], case["slot"]
         page.goto(origin + CASE + "?hero=" + hero, wait_until="domcontentloaded")
         page.evaluate("([key,value]) => localStorage.setItem(key, JSON.stringify(value))", [SAVE + hero, state])
@@ -321,8 +321,12 @@ def endings(browser, origin, engine):
         assert page.locator("#finalePanel .finale-metric").count() == 2
         assert page.locator("#finalePanel .case003-witness-status").count() == int(protected)
         assert page.locator("#caseUnlockToast").is_visible()
+        assert page.locator("#finalePanel.detective-ui-finale").count()==1
+        assert page.locator("#finaleArchive").get_attribute("data-status")=="verified"
+        assert page.locator("#finaleArchive .finale-archive-check[data-verified=true]").count()==2
+        assert page.locator(".detective-ui-finale-action").count()==4
         tap(page, "#rewardOpen")
-        snapshot(page, engine + "-430", case["ending"])
+        snapshot(page, engine + "-"+str(width), case["ending"])
         terminal = page.evaluate("key => JSON.parse(localStorage.getItem(key))", SAVE + hero)
         assert terminal["records"][-1]["reward"] == f'003:{hero}:{case["ending"]}'
         state = {**state, "attempt": state["attempt"] + "-repeat", "records": terminal["records"]}
@@ -335,9 +339,27 @@ def endings(browser, origin, engine):
         terminal = page.evaluate("key => JSON.parse(localStorage.getItem(key))", SAVE + hero)
         assert len(terminal["records"]) == 2
         assert terminal["records"][0]["reward"] == terminal["records"][1]["reward"]
+        assert page.locator("#finaleArchive").get_attribute("data-status")=="verified"
+        raw=page.evaluate("key=>localStorage.getItem(key)",SAVE+hero)
+        tap(page,".finale-actions button.secondary")
+        assert page.locator(".detective-ui-journal-heading").is_visible()
+        assert page.locator("#toolsReturn").inner_text()=="↑ К ИТОГОВОМУ ОТЧЁТУ"
+        tap(page,"#toolsReturn")
+        assert page.evaluate("document.activeElement.id")== "choicesPanel"
+        assert page.evaluate("key=>localStorage.getItem(key)",SAVE+hero)==raw
+        # The same exact finished record must be confirmed again after a reload.
+        page.reload(wait_until="domcontentloaded");tap(page,"#resume")
+        assert page.locator("#finaleArchive").get_attribute("data-status")=="verified"
+        assert page.locator(".finale-new-reward").count()==0
+        # Cross-tab archive damage is visible and must not rewrite bytes.
+        page.evaluate("""k=>{localStorage.setItem(k,'{broken');window.dispatchEvent(new StorageEvent('storage',{key:k}));}""",SAVE+hero)
+        assert page.locator("#finaleArchive").get_attribute("data-status")=="damaged"
+        assert page.locator("#finaleArchive .finale-archive-check[data-verified=false]").count()==2
+        assert page.evaluate("key=>localStorage.getItem(key)",SAVE+hero)=="{broken"
+        page.evaluate("([key,value])=>localStorage.setItem(key,value)",[SAVE+hero,raw])
     assert not errors, errors
     context.close()
-    print(engine, "PASS 7 final actions on replay-validated scenarios and 7 duplicate checks", flush=True)
+    print(engine,width,"PASS",1 if sample else 7,"final actions on replay-validated scenarios and duplicate checks",flush=True)
 
 
 def offline(browser, engine):
@@ -362,6 +384,8 @@ def run():
     parser = argparse.ArgumentParser()
     parser.add_argument("--system-chromium", action="store_true")
     parser.add_argument("--http-only", action="store_true")
+    parser.add_argument("--finales-only", action="store_true")
+    parser.add_argument("--finale-sample", action="store_true")
     args = parser.parse_args()
     OUT.mkdir(parents=True, exist_ok=True)
     server = DownloadServer(("127.0.0.1", 0), partial(Quiet, directory=str(DIST)))
@@ -372,6 +396,10 @@ def run():
                 opts = {"executable_path": "/usr/bin/chromium"} if args.system_chromium else {}
                 browser = getattr(playwright, name).launch(**opts)
                 origin = f"http://127.0.0.1:{server.server_port}"
+                if args.finales_only or args.finale_sample:
+                    for width in (320,390):endings(browser,origin,name,width,args.finale_sample)
+                    browser.close()
+                    continue
                 for width in (320, 360, 390):
                     route(browser, origin, width, name)
                 endings(browser, origin, name)

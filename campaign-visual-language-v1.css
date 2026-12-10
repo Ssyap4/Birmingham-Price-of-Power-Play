@@ -1497,3 +1497,49 @@ html.case001-dossier-restoring{overflow-anchor:none!important}
 /* A visible briefing is the sole interactive modal. */
 body.case001-briefing-open #heroSelection{pointer-events:none!important}
 body.case001-briefing-open #case001Briefing{z-index:21000!important;pointer-events:auto!important}
+
+/* Detective V6 — common closing report. Archive facts are supplied by each engine. */
+@media(orientation:portrait) and (max-width:700px){
+ :is(#caseGame,#game) .detective-ui-finale{
+  box-sizing:border-box;min-width:0;padding:13px!important;border:1px solid #947044!important;
+  border-radius:7px!important;background:linear-gradient(145deg,#2c2118,#191510)!important;
+  color:#ead5b1!important;overflow-wrap:anywhere;scroll-margin:16px 0 145px;
+ }
+ :is(#caseGame,#game) .detective-ui-finale-eyebrow{display:block;color:#dcb27b!important;font:750 .7rem/1.45 system-ui,sans-serif!important;letter-spacing:.045em}
+ :is(#caseGame,#game) .detective-ui-finale-title{font:700 clamp(1.3rem,5.3vw,1.7rem)/1.25 Georgia,serif!important;color:#f0d7b1!important;margin:8px 0!important}
+ :is(#caseGame,#game) .detective-ui-finale-subtitle{font:.83rem/1.5 system-ui,sans-serif!important;color:#d5bc98!important}
+ :is(#caseGame,#game) .detective-ui-finale-metrics{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:6px!important;margin:12px 0!important}
+ :is(#caseGame,#game) .detective-ui-finale-metric{box-sizing:border-box;min-width:0;display:flex!important;flex-direction:column;justify-content:center;gap:6px;padding:10px 6px!important;text-align:center;border:1px solid #80613d!important;border-radius:5px!important;background:#302219!important}
+ :is(#caseGame,#game) .detective-ui-finale-metric strong{font:700 1.15rem/1.35 Georgia,serif!important;color:#f1d7a5!important}
+ :is(#caseGame,#game) .detective-ui-finale-metric :is(small,span){font:650 .7rem/1.4 system-ui,sans-serif!important;color:#d7b995!important}
+ :is(#caseGame,#game) .detective-ui-finale-archive{display:block!important;box-sizing:border-box;padding:12px!important;margin:12px 0!important;border:1px solid #a17b4e!important;border-radius:6px!important;background:#302219!important;color:#ead5b1!important}
+ :is(#caseGame,#game) .detective-ui-finale-archive[data-status="verified"]{background:linear-gradient(145deg,#293225,#1b2018)!important;border-color:#9caa78!important}
+ :is(#caseGame,#game) .detective-ui-finale-archive-kicker{display:block;font:750 .69rem/1.4 system-ui,sans-serif!important;color:#dcb27b!important}
+ :is(#caseGame,#game) .detective-ui-finale-archive-status{display:block;margin:7px 0;color:#f0d7b1!important;font:750 .83rem/1.4 system-ui,sans-serif!important}
+ :is(#caseGame,#game) .detective-ui-finale-archive[data-status="verified"] .detective-ui-finale-archive-status{color:#d5e7b5!important}
+ :is(#caseGame,#game) .detective-ui-finale-archive-message{font:.8rem/1.5 system-ui,sans-serif!important;margin:7px 0!important}
+ :is(#caseGame,#game) .detective-ui-finale-archive-checks{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:5px;margin:10px 0}
+ :is(#caseGame,#game) .detective-ui-finale-archive-check{display:flex!important;justify-content:space-between;align-items:center;gap:7px;padding:8px!important;border:1px solid #80613d!important;border-radius:4px;background:#201810!important;text-align:left!important}
+ :is(#caseGame,#game) .detective-ui-finale-check-label{font:650 .67rem/1.4 system-ui,sans-serif!important;color:#d5bc98!important;min-width:0}
+ :is(#caseGame,#game) .detective-ui-finale-check-value{font:750 .68rem/1.4 system-ui,sans-serif!important;text-align:right;color:#e5c28b!important;max-width:46%}
+ :is(#caseGame,#game) .detective-ui-finale-archive-check[data-verified="true"] .detective-ui-finale-check-value{color:#d5e7b5!important}
+ :is(#caseGame,#game) .detective-ui-finale-archive-note{font:.72rem/1.45 system-ui,sans-serif!important;color:#d5bc98!important}
+ :is(#caseGame,#game) .detective-ui-finale-actions{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:7px!important;margin:12px 0!important}
+ :is(#caseGame,#game) .detective-ui-finale-action{box-sizing:border-box;min-width:0;min-height:48px!important;display:flex!important;align-items:center;justify-content:center;text-align:center!important;padding:10px!important;border:1px solid #a17b4e!important;border-radius:6px!important;background:#39291b!important;color:#efd2a6!important;font:750 .75rem/1.4 system-ui,sans-serif!important;white-space:normal!important;text-decoration:none}
+ :is(#caseGame,#game) .detective-ui-finale-action:focus-visible{outline:2px solid #f5cc88!important;outline-offset:3px}
+ :is(#caseGame,#game) .detective-ui-finale-detail{box-sizing:border-box;min-width:0;padding:11px!important;border:1px solid #80613d!important;border-radius:6px!important;background:#241b13!important;margin:10px 0!important}
+ :is(#caseGame,#game) .detective-ui-finale-detail summary{font:750 .74rem/1.5 system-ui,sans-serif!important;min-height:44px;cursor:pointer}
+ #game .finale-materials ul{list-style:none;padding:0;display:grid;gap:6px}
+ #game .finale-materials button{width:100%}
+}
+
+/* Narrow archive rows must never split the confirmation into individual letters. */
+@media(orientation:portrait) and (max-width:700px){
+ :is(#caseGame,#game) .detective-ui-finale-archive-check{
+  display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:4px;
+ }
+ :is(#caseGame,#game) .detective-ui-finale-archive-check .detective-ui-finale-check-value{
+  max-width:none!important;text-align:left!important;overflow-wrap:normal!important;word-break:normal!important;
+ }
+ #game .detective-ui-finale-metrics>.detective-ui-finale-metric:last-child:nth-child(odd){grid-column:1/-1}
+}

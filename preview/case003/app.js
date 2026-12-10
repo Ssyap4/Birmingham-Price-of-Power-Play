@@ -53,6 +53,7 @@
   let section = "scene";
   let tool = "evidence";
   let readerY = null;
+  let finaleReturn = false;
   let claimOpen = null;
   let dossierBack = null;
   const pendingFinds = new Set();
@@ -161,6 +162,7 @@
       const target = control.dataset.go;
       if (target === section) control.setAttribute("aria-current", "location");
       else control.removeAttribute("aria-current");
+      if(target==="choices")control.textContent=active?.slot.state.ending?"ИТОГ":"ВЫБОР";
       if (target === "scene") {
         control.dataset.returnPoint = String(showReturn);
         control.textContent = showReturn ? "НАЗАД" : "СЦЕНА";
@@ -168,8 +170,8 @@
     }
     for (const control of tabs) control.setAttribute("aria-pressed", String(control.dataset.tab === tool));
     $("readerReturn").hidden = !showReturn;
-    $("toolsReturn").hidden = !showReturn;
-    $("toolsReturn").textContent = ui.copy.returnReading;
+    $("toolsReturn").hidden = !showReturn&&!finaleReturn;
+    $("toolsReturn").textContent = finaleReturn?"↑ К ИТОГОВОМУ ОТЧЁТУ":ui.copy.returnReading;
   }
 
   function go(target, clue) {
@@ -177,6 +179,8 @@
     if (section === "scene" && target !== "scene") {
       readerY = window.scrollY;
     }
+    if(target==="choices"||target==="scene")finaleReturn=false;
+    else if(section==="choices"&&active.slot.state.ending)finaleReturn=true;
     section = target;
     if (!["evidence", "deductions"].includes(target)) dossierBack = null;
     $("notice").hidden = true;
@@ -342,14 +346,24 @@
     }
   }
 
+  function finaleArchiveStatus(state) {
+    const current=storage.read(store,hero);
+    const same=current.status==="finished"&&current.slot.attempt===active.slot.attempt&&current.slot.state.ending===state.ending;
+    const record=same&&current.slot.records.find(row=>row.attempt===active.slot.attempt&&row.ending===state.ending);
+    const recorded=Boolean(record),reward=Boolean(record&&record.reward==="003:"+hero+":"+state.ending);
+    const status=current.status==="unavailable"?"unavailable":current.status==="damaged"?"damaged":recorded&&reward?"verified":"unconfirmed";
+    return {status,recorded,reward,message:status==="verified"?"Итог и уникальный знак подтверждены в сохранении героя.":status==="damaged"?"Сохранение повреждено. Запись итога и награды не подтверждена.":status==="unavailable"?"Хранилище недоступно. Запись итога и награды не подтверждена.":"Текущая попытка не совпадает с сохранением. Запись итога и награды не подтверждена."};
+  }
   function renderFinale(state, target) {
     const panel = element("section", undefined, "finale-panel");
     panel.id = "finalePanel";
     panel.dataset.ending = state.ending;
+    panel.setAttribute("aria-label","Итог Дела №003");
+    const archiveCheck=finaleArchiveStatus(state);
     panel.append(element("p", "БИРМИНГЕМ · ДЕЛО №003 ЗАКРЫТО", "finale-eyebrow"),
       element("h4", nodes[state.node].title, "finale-title"),
-      element("p", heroes[hero][0], "finale-subtitle"));
-    if (freshReward) {
+      element("p", "Герой: "+heroes[hero][0], "finale-subtitle"));
+    if (freshReward && archiveCheck.status==="verified") {
       const receipt = element("section", undefined, "finale-new-reward");
       receipt.setAttribute("role", "status");
       receipt.append(element("strong", "✦ ПОЛУЧЕНА НОВАЯ УНИКАЛЬНАЯ НАГРАДА", "finale-new-reward-title"),
@@ -364,6 +378,8 @@
       metrics.append(metric);
     }
     panel.append(metrics);
+    const archive=element("section",undefined,"finale-archive");
+    archive.id="finaleArchive";ui.finaleArchive(archive,archiveCheck);panel.append(archive);
     if (state.flags.includes("witnessProtected")) {
       panel.append(element("p", "Свидетель находится под защитой.", "case003-witness-status"));
     }
@@ -375,9 +391,18 @@
     }
     const actions = element("div", undefined, "finale-actions case003-finale-actions");
     actions.append(button("К ВЫБОРУ ГЕРОЯ", "", launch),
-      link("ОБЩИЙ АРХИВ →", "case003-link-button", "../../index.html#campaignAchievements"),
-      link("← К КАРТЕ", "case003-link-button", "../../index.html#district-jewellery"));
-    panel.append(actions);
+      link("ОТКРЫТЬ АРХИВ ДОСТИЖЕНИЙ", "case003-link-button", "../../index.html#campaignAchievements"),
+      link("ВЕРНУТЬСЯ К КАРТЕ", "case003-link-button", "../../index.html#district-jewellery"));
+    actions.append(button("ПРОСМОТРЕТЬ ХОД ДЕЛА","secondary",()=>{section="choices";go("journal")}));
+    archive.after(actions);
+    const materials=element("details",undefined,"finale-materials");
+    materials.append(element("summary","МАТЕРИАЛЫ ДЕЛА · "+state.evidence.length+" УЛИК"));
+    const list=element("ul");
+    for(const id of state.evidence){
+      const row=element("li");row.append(ui.source(button(evidenceTitles[id],"",()=>{section="choices";go("evidence",id)})));list.append(row);
+    }
+    materials.append(list);panel.append(materials);
+    ui.finale(panel,{title:panel.querySelector(".finale-title"),eyebrow:panel.querySelector(".finale-eyebrow"),subtitle:panel.querySelector(".finale-subtitle"),metrics,actions,details:[materials,panel.querySelector(".finale-proved-summary")]});
     target.append(panel);
   }
 
@@ -389,6 +414,7 @@
     section = "scene";
     tool = "evidence";
     readerY = null;
+    finaleReturn = false;
     claimOpen = null;
     dossierBack = null;
     claimSelections.clear();
@@ -745,10 +771,19 @@
   });
 
   $("artRetry").addEventListener("click", () => showArtwork(nodes[active.slot.state.node]));
+  window.addEventListener("storage",event=>{
+    if(!active?.slot.state.ending||event.key!==null&&event.key!==storage.key(hero))return;
+    const archive=$("finaleArchive");if(!archive)return;
+    const status=finaleArchiveStatus(active.slot.state);ui.finaleArchive(archive,status);
+    if(status.status!=="verified"){
+      $("finalePanel")?.querySelector(".finale-new-reward")?.remove();
+      $("caseUnlockToast").hidden=true;
+    }
+  });
   $("readScene").addEventListener("click", () => focusAt($("sceneCast").hidden ? $("sceneText") : $("sceneCast")));
   $("readerBridge").addEventListener("click", () => go("choices"));
   $("readerReturn").addEventListener("click", () => go("scene"));
-  $("toolsReturn").addEventListener("click", () => go("scene"));
+  $("toolsReturn").addEventListener("click", () => go(finaleReturn?"choices":"scene"));
   $("noticeDismiss").addEventListener("click", () => { $("notice").hidden = true; });
   $("rewardOpen").addEventListener("click", () => {
     $("caseUnlockToast").hidden = true;

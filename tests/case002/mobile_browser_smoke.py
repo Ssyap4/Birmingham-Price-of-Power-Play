@@ -261,7 +261,7 @@ def main():
                     assert page.locator("#readerBridgeMarker").count() == 0
                     assert page.locator("#readerBridgeSummary").count() == 0
                     assert page.locator("#readerBridge").locator("button").count() == 1
-                    assert page.locator("#readerToChoices").inner_text() == "ПЕРЕЙТИ К РЕШЕНИЯМ ↓"
+                    assert page.locator("#readerToChoices").inner_text() == "К ВАРИАНТАМ ВЫБОРА ↓"
                     assert page.locator("#sceneDossierUpdates").is_hidden()
                     assert page.locator("#sceneUpdateGroup").is_hidden()
                     assert page.locator('#quickNav [data-go="evidence"]').get_attribute(
@@ -2471,7 +2471,7 @@ def main():
                             "(el) => document.activeElement === el"
                         ), "The reward flyout must point to the durable final receipt"
                         assert full_page.locator("#readerBridge").get_attribute("data-finished") == "true"
-                        assert "ПОСМОТРЕТЬ ИТОГ" in full_page.locator("#readerToChoices").inner_text()
+                        assert "К ОТЧЁТУ РАССЛЕДОВАНИЯ" in full_page.locator("#readerToChoices").inner_text()
                         assert full_page.locator("#notice").is_hidden(), (
                             "Successful finale should not be obscured by a duplicate receipt"
                         )

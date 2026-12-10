@@ -5,6 +5,7 @@
  const game=document.getElementById("caseGame");
  const paper=game?.querySelector(".case-paper");
  if(!game||!paper)return;
+ const ui=window.BirminghamDossierUI;
  const knownLinks=new Set([
   "След склада D-17","Деньги и двойной учёт","Путь груза",
   "Слова Артура","Две версии разговора","Уничтоженные записи"
@@ -41,7 +42,10 @@
    result.status==="damaged"?"Архив требует проверки. Итог или награда не подтверждены; данные не удалены.":
    result.status==="unavailable"?"Хранилище недоступно. Запись итога и награды не подтверждена.":
    "Расследование завершено, но запись итога или уникального знака пока не подтверждена.";
-  if(note.textContent!==message)note.textContent=message;
+  if(note.dataset.renderKey!==JSON.stringify(result)){
+   note.dataset.renderKey=JSON.stringify(result);
+   ui.finaleArchive(note,{status:result.status,recorded:result.recorded,reward:result.rewarded,message});
+  }
  }
  function decorate(){
   const report=paper.querySelector(":scope > .v33-ending-report");
@@ -89,7 +93,7 @@
   if(!evidence.length&&!data.names.length)
    body.append(el("p","","В этом прохождении не сохранены улики или подтверждённые связи."));
   materials.append(body);report.append(materials);
-  const status=el("p","case001-finale-archive-note");
+  const status=el("section","case001-finale-archive-note finale-archive");
   status.setAttribute("role","status");report.append(status);refreshArchive(report,data);
   const actions=el("nav","case001-finale-actions");
   actions.setAttribute("aria-label","После завершения Дела №001");
@@ -104,7 +108,11 @@
    if(!district.classList.contains("selected"))district.click();
    district.focus({preventScroll:true});
   });
-  actions.append(archive,map);report.append(actions);
+  const journal=el("button","case001-finale-journal","ПРОСМОТРЕТЬ ХОД ДЕЛА");
+  journal.type="button";journal.addEventListener("click",()=>document.querySelector('#case001QuickNav [data-go=journal]')?.click());
+  actions.append(archive,journal,map);report.append(actions);
+  ui.finale(report,{title:report.querySelector(".v33-ending-head h3"),eyebrow:kicker,subtitle,metrics,actions,details:[materials]});
+  if(metrics)metrics.after(status,actions,materials);
  }
  new MutationObserver(decorate).observe(paper,{childList:true});
  new MutationObserver(decorate).observe(game,{attributes:true,attributeFilter:["hidden"]});

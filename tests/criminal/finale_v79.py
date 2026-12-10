@@ -52,6 +52,10 @@ def run():
                             page.wait_for_function("document.querySelector('.case001-finale-archive-note')?.dataset.status==='verified'")
                             raw=save(key)
                             tap('#case001QuickNav [data-go=choices]')
+                            report=page.locator('.v33-ending-report.detective-ui-finale')
+                            assert report.locator('.detective-ui-finale-archive .finale-archive-check[data-verified=true]').count()==2
+                            assert report.locator('.detective-ui-finale-action').count()==3
+                            assert report.evaluate("e=>e.querySelector('.detective-ui-finale-archive').compareDocumentPosition(e.querySelector('.detective-ui-finale-actions')) & Node.DOCUMENT_POSITION_FOLLOWING")
                             assert page.locator('.case001-finale-subtitle').inner_text().startswith('\u0413\u0435\u0440\u043e\u0439:')
                             tap('.case001-finale-materials summary')
                             assert page.locator('.case001-finale-materials').get_attribute('open') is not None
@@ -60,6 +64,7 @@ def run():
                             page.evaluate("""()=>{const key='birmingham_campaign_records_v1';localStorage.setItem(key,'{broken');window.dispatchEvent(new StorageEvent('storage',{key}));}""")
                             page.wait_for_function("document.querySelector('.case001-finale-archive-note')?.dataset.status==='damaged'")
                             assert save('birmingham_campaign_records_v1')=='{broken'
+                            assert report.locator('.finale-archive-check[data-kind=result]').get_attribute('data-verified')=='false'
                             tap('.case001-finale-actions button:last-child')
                             assert page.locator('#districts').is_visible()
                             assert save(key)==raw
@@ -87,6 +92,8 @@ def run():
                             order=panel.evaluate("""e=>{const a=[...e.children];return ['.finale-metrics','#finaleArchive','.finale-actions','.finale-detail-heading','.finale-people','#finaleCollectionCompass'].map(s=>a.indexOf(e.querySelector(s)))}""")
                             assert min(order)>=0 and order==sorted(order),order
                             assert panel.locator('.finale-actions').count()==1
+                            assert panel.locator('.detective-ui-finale-archive').count()==1
+                            assert panel.locator('.detective-ui-finale-action').count()==2
                             final=save(key)
                             tap('#quickNav [data-go=choices]');snap('report','#finalePanel');snap('actions','#finaleArchive');fit()
                             tap('.finale-actions button:first-child')
